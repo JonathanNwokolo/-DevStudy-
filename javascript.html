@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript - DevStudy</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/javascript.css" />
+    <link rel="stylesheet" href="css/achievements.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/editor-advanced.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header com navegação -->
+    <header class="header">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">&#60;/&#62;</span>
+          <span class="logo-text">DevStudy</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Início</a></li>
+          <li><a href="index.html#html" class="nav-link">HTML</a></li>
+          <li><a href="index.html#css" class="nav-link">CSS</a></li>
+          <li>
+            <a href="javascript.html" class="nav-link active">JavaScript</a>
+          </li>
+          <li><a href="git.html" class="nav-link">Git</a></li>
+          <li><a href="http.html" class="nav-link">HTTP</a></li>
+        </ul>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Alternar tema"
+        >
+          <span class="sun-icon">☀️</span>
+          <span class="moon-icon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero js-hero">
+      <div class="hero-content">
+        <div class="hero-badge">⚡ Interatividade e Dinamismo</div>
+        <h1 class="hero-title">
+          Aprenda <span class="highlight-js">JavaScript</span>
+        </h1>
+        <p class="hero-description">
+          A linguagem de programação que dá vida às páginas web. Aprenda a criar
+          interações, manipular dados e construir aplicações completas.
+        </p>
+        <div class="hero-buttons">
+          <a href="#fundamentos" class="btn btn-primary btn-js"
+            >Começar Agora</a
+          >
+          <a href="git.html" class="btn btn-secondary">💻 Ver Git</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">40+</span>
+            <span class="stat-label">Conceitos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">30+</span>
+            <span class="stat-label">Exemplos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Desafios</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-window js-window">
+          <div class="code-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="file-name">app.js</span>
+          </div>
+          <pre
+            class="code-content"
+          ><code><span class="js-keyword">const</span> <span class="js-var">mensagem</span> = <span class="js-string">"Olá, Mundo!"</span>;
+
+<span class="js-keyword">function</span> <span class="js-func">saudar</span>(<span class="js-param">nome</span>) {
+    <span class="js-keyword">return</span> <span class="js-string">`Bem-vindo, </span><span class="js-interp">${nome}</span><span class="js-string">!`</span>;
+}
+
+<span class="js-method">console</span>.<span class="js-method">log</span>(<span class="js-func">saudar</span>(<span class="js-string">"Dev"</span>));
+<span class="js-comment">// Output: Bem-vindo, Dev!</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: O que é JavaScript -->
+    <section id="intro" class="section js-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">JavaScript</span>
+          <h2 class="section-title">A Linguagem da Web</h2>
+          <p class="section-description">
+            JavaScript é a linguagem de programação mais popular do mundo,
+            responsável por toda a interatividade nas páginas web modernas.
+          </p>
+        </div>
+
+        <!-- Cards informativos -->
+        <div class="info-cards-grid">
+          <div class="info-card">
+            <div class="info-icon">🌐</div>
+            <div class="info-content">
+              <h3>Executa no Navegador</h3>
+              <p>
+                JavaScript roda diretamente no browser, sem necessidade de
+                instalar nada. Todo navegador moderno já suporta!
+              </p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🎨</div>
+            <div class="info-content">
+              <h3>Manipula o DOM</h3>
+              <p>
+                Permite modificar HTML e CSS dinamicamente, criando interfaces
+                interativas e responsivas.
+              </p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🔄</div>
+            <div class="info-content">
+              <h3>Assíncrono</h3>
+              <p>
+                Executa operações sem travar a página, como carregar dados de
+                APIs ou responder a eventos.
+              </p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🚀</div>
+            <div class="info-content">
+              <h3>Full Stack</h3>
+              <p>
+                Com Node.js, JavaScript também funciona no servidor, permitindo
+                criar aplicações completas!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Fundamentos -->
+    <section id="fundamentos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">📚 Fundamentos</span>
+          <h2 class="section-title">Conceitos Básicos</h2>
+          <p class="section-description">
+            Domine os fundamentos do JavaScript antes de avançar para tópicos
+            mais complexos.
+          </p>
+        </div>
+
+        <!-- Variáveis -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📦</span>
+            Variáveis e Constantes
+          </h3>
+          <p class="topic-description">
+            Variáveis são containers para armazenar dados. Em JavaScript
+            moderno, usamos <code>let</code> e <code>const</code>.
+          </p>
+
+          <div class="comparison-table">
+            <div class="comparison-item">
+              <div class="comparison-header var-let">let</div>
+              <div class="comparison-content">
+                <p>Valor pode ser <strong>alterado</strong></p>
+                <p>Escopo de bloco</p>
+                <p>Ideal para valores que mudam</p>
+              </div>
+            </div>
+            <div class="comparison-item">
+              <div class="comparison-header var-const">const</div>
+              <div class="comparison-content">
+                <p>Valor <strong>não pode ser reatribuído</strong></p>
+                <p>Escopo de bloco</p>
+                <p>Ideal para valores fixos</p>
+              </div>
+            </div>
+            <div class="comparison-item deprecated">
+              <div class="comparison-header var-var">var (evitar)</div>
+              <div class="comparison-content">
+                <p>Escopo de função</p>
+                <p>Sofre "hoisting"</p>
+                <p>⚠️ Pode causar bugs</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Exemplos</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// CONST - para valores que não mudam</span>
+const PI = 3.14159;
+const NOME_SITE = "DevStudy";
+const usuario = { nome: "João", idade: 25 }; <span class="comment">// objetos podem ter propriedades alteradas</span>
+
+<span class="comment">// LET - para valores que podem mudar</span>
+let contador = 0;
+let mensagem = "Olá";
+
+contador = contador + 1; <span class="comment">// ✅ OK</span>
+mensagem = "Bem-vindo!"; <span class="comment">// ✅ OK</span>
+
+<span class="comment">// PI = 3.14; // ❌ ERRO! const não pode ser reatribuído</span>
+
+<span class="comment">// Mas propriedades de objetos const podem ser alteradas:</span>
+usuario.idade = 26; <span class="comment">// ✅ OK</span>
+usuario.email = "joao@email.com"; <span class="comment">// ✅ OK</span></code></pre>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div class="tip-content">
+              <strong>Dica:</strong> Sempre comece com <code>const</code>. Só
+              use <code>let</code> quando realmente precisar mudar o valor.
+              Nunca use <code>var</code> em código moderno.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipos de Dados -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🔤</span>
+            Tipos de Dados
+          </h3>
+          <p class="topic-description">
+            JavaScript tem tipos primitivos e tipos de referência (objetos).
+          </p>
+
+          <div class="types-grid">
+            <div class="type-card">
+              <div class="type-name">String</div>
+              <div class="type-desc">Texto</div>
+              <code>"Olá" ou 'Olá' ou `Olá`</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Number</div>
+              <div class="type-desc">Números</div>
+              <code>42, 3.14, -10</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Boolean</div>
+              <div class="type-desc">Verdadeiro/Falso</div>
+              <code>true, false</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Undefined</div>
+              <div class="type-desc">Não definido</div>
+              <code>undefined</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Null</div>
+              <div class="type-desc">Vazio intencional</div>
+              <code>null</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Array</div>
+              <div class="type-desc">Lista ordenada</div>
+              <code>[1, 2, 3]</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Object</div>
+              <div class="type-desc">Coleção de dados</div>
+              <code>{nome: "João"}</code>
+            </div>
+            <div class="type-card">
+              <div class="type-name">Symbol</div>
+              <div class="type-desc">Identificador único</div>
+              <code>Symbol("id")</code>
+            </div>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Verificando Tipos</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// typeof retorna o tipo de um valor</span>
+console.log(typeof "texto");     <span class="comment">// "string"</span>
+console.log(typeof 42);          <span class="comment">// "number"</span>
+console.log(typeof true);        <span class="comment">// "boolean"</span>
+console.log(typeof undefined);   <span class="comment">// "undefined"</span>
+console.log(typeof null);        <span class="comment">// "object" (bug histórico!)</span>
+console.log(typeof [1, 2, 3]);   <span class="comment">// "object"</span>
+console.log(typeof {a: 1});      <span class="comment">// "object"</span>
+
+<span class="comment">// Para verificar arrays:</span>
+console.log(Array.isArray([1, 2, 3])); <span class="comment">// true</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Operadores -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">➕</span>
+            Operadores
+          </h3>
+
+          <div class="operators-section">
+            <h4>Aritméticos</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>+</code> Adição</div>
+              <div class="operator-item"><code>-</code> Subtração</div>
+              <div class="operator-item"><code>*</code> Multiplicação</div>
+              <div class="operator-item"><code>/</code> Divisão</div>
+              <div class="operator-item"><code>%</code> Resto (módulo)</div>
+              <div class="operator-item"><code>**</code> Exponenciação</div>
+              <div class="operator-item"><code>++</code> Incremento</div>
+              <div class="operator-item"><code>--</code> Decremento</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>Comparação</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>==</code> Igual (valor)</div>
+              <div class="operator-item highlight-op">
+                <code>===</code> Igual (valor e tipo)
+              </div>
+              <div class="operator-item"><code>!=</code> Diferente (valor)</div>
+              <div class="operator-item highlight-op">
+                <code>!==</code> Diferente (valor e tipo)
+              </div>
+              <div class="operator-item"><code>&gt;</code> Maior</div>
+              <div class="operator-item"><code>&lt;</code> Menor</div>
+              <div class="operator-item"><code>&gt;=</code> Maior ou igual</div>
+              <div class="operator-item"><code>&lt;=</code> Menor ou igual</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>Lógicos</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>&&</code> E (AND)</div>
+              <div class="operator-item"><code>||</code> OU (OR)</div>
+              <div class="operator-item"><code>!</code> NÃO (NOT)</div>
+              <div class="operator-item">
+                <code>??</code> Nullish coalescing
+              </div>
+            </div>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">== vs === (Importante!)</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// == compara apenas o VALOR (faz conversão de tipo)</span>
+console.log(5 == "5");    <span class="comment">// true ⚠️</span>
+console.log(0 == false);  <span class="comment">// true ⚠️</span>
+console.log(null == undefined); <span class="comment">// true ⚠️</span>
+
+<span class="comment">// === compara VALOR e TIPO (recomendado!)</span>
+console.log(5 === "5");   <span class="comment">// false ✅</span>
+console.log(0 === false); <span class="comment">// false ✅</span>
+console.log(null === undefined); <span class="comment">// false ✅</span>
+
+<span class="comment">// SEMPRE use === para evitar bugs!</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Strings -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📝</span>
+            Strings (Texto)
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Template Literals (Crase `)</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const nome = "Maria";
+const idade = 28;
+
+<span class="comment">// Forma antiga (concatenação)</span>
+const msg1 = "Olá, " + nome + "! Você tem " + idade + " anos.";
+
+<span class="comment">// Forma moderna (template literals) ✨</span>
+const msg2 = `Olá, ${nome}! Você tem ${idade} anos.`;
+
+<span class="comment">// Múltiplas linhas</span>
+const html = `
+    &lt;div class="card"&gt;
+        &lt;h2&gt;${nome}&lt;/h2&gt;
+        &lt;p&gt;Idade: ${idade}&lt;/p&gt;
+    &lt;/div&gt;
+`;
+
+<span class="comment">// Expressões dentro do ${}</span>
+const preco = 100;
+const desconto = 0.2;
+console.log(`Preço final: R$ ${preco * (1 - desconto)}`); <span class="comment">// R$ 80</span></code></pre>
+          </div>
+
+          <div class="methods-table">
+            <h4>Métodos Úteis de String</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Método</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.length</code></td>
+                  <td>Tamanho da string</td>
+                  <td><code>"Olá".length</code> → 3</td>
+                </tr>
+                <tr>
+                  <td><code>.toUpperCase()</code></td>
+                  <td>Maiúsculas</td>
+                  <td><code>"olá".toUpperCase()</code> → "OLÁ"</td>
+                </tr>
+                <tr>
+                  <td><code>.toLowerCase()</code></td>
+                  <td>Minúsculas</td>
+                  <td><code>"OLÁ".toLowerCase()</code> → "olá"</td>
+                </tr>
+                <tr>
+                  <td><code>.trim()</code></td>
+                  <td>Remove espaços</td>
+                  <td><code>" oi ".trim()</code> → "oi"</td>
+                </tr>
+                <tr>
+                  <td><code>.includes()</code></td>
+                  <td>Contém texto?</td>
+                  <td><code>"Olá".includes("l")</code> → true</td>
+                </tr>
+                <tr>
+                  <td><code>.split()</code></td>
+                  <td>Divide em array</td>
+                  <td><code>"a,b,c".split(",")</code> → ["a","b","c"]</td>
+                </tr>
+                <tr>
+                  <td><code>.replace()</code></td>
+                  <td>Substitui texto</td>
+                  <td><code>"Olá".replace("O", "A")</code> → "Alá"</td>
+                </tr>
+                <tr>
+                  <td><code>.slice()</code></td>
+                  <td>Extrai parte</td>
+                  <td><code>"JavaScript".slice(0,4)</code> → "Java"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Estruturas de Controle -->
+    <section id="controle" class="section alt-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">🔀 Controle de Fluxo</span>
+          <h2 class="section-title">Condicionais e Loops</h2>
+        </div>
+
+        <!-- If/Else -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">❓</span>
+            Condicionais (if/else)
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">If, Else If, Else</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const nota = 85;
+
+if (nota >= 90) {
+    console.log("Excelente! Nota A");
+} else if (nota >= 80) {
+    console.log("Muito bom! Nota B"); <span class="comment">// ← Este será executado</span>
+} else if (nota >= 70) {
+    console.log("Bom! Nota C");
+} else if (nota >= 60) {
+    console.log("Regular. Nota D");
+} else {
+    console.log("Precisa melhorar. Nota F");
+}
+
+<span class="comment">// Operador Ternário (if/else em uma linha)</span>
+const status = nota >= 60 ? "Aprovado" : "Reprovado";
+console.log(status); <span class="comment">// "Aprovado"</span>
+
+<span class="comment">// Múltiplas condições</span>
+const idade = 25;
+const temCNH = true;
+
+if (idade >= 18 && temCNH) {
+    console.log("Pode dirigir!");
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Switch -->
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🔄</span>
+            Switch Case
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Quando usar switch</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const diaSemana = 3;
+let nomeDia;
+
+switch (diaSemana) {
+    case 1:
+        nomeDia = "Segunda-feira";
+        break;
+    case 2:
+        nomeDia = "Terça-feira";
+        break;
+    case 3:
+        nomeDia = "Quarta-feira";
+        break;
+    case 4:
+        nomeDia = "Quinta-feira";
+        break;
+    case 5:
+        nomeDia = "Sexta-feira";
+        break;
+    case 6:
+    case 7:
+        nomeDia = "Fim de semana! 🎉";
+        break;
+    default:
+        nomeDia = "Dia inválido";
+}
+
+console.log(nomeDia); <span class="comment">// "Quarta-feira"</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Loops -->
+        <div class="topic-card highlight-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🔁</span>
+            Loops (Repetição)
+          </h3>
+
+          <div class="loops-comparison">
+            <div class="loop-type">
+              <h4>for</h4>
+              <p>Quando sabe quantas vezes repetir</p>
+              <pre><code>for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+<span class="comment">// 0, 1, 2, 3, 4</span></code></pre>
+            </div>
+            <div class="loop-type">
+              <h4>for...of</h4>
+              <p>Para iterar arrays (valores)</p>
+              <pre><code>const frutas = ["🍎", "🍌", "🍇"];
+for (const fruta of frutas) {
+    console.log(fruta);
+}
+<span class="comment">// 🍎, 🍌, 🍇</span></code></pre>
+            </div>
+            <div class="loop-type">
+              <h4>for...in</h4>
+              <p>Para iterar objetos (chaves)</p>
+              <pre><code>const pessoa = {nome: "Ana", idade: 25};
+for (const chave in pessoa) {
+    console.log(chave, pessoa[chave]);
+}
+<span class="comment">// nome Ana, idade 25</span></code></pre>
+            </div>
+            <div class="loop-type">
+              <h4>while</h4>
+              <p>Enquanto condição for verdadeira</p>
+              <pre><code>let x = 0;
+while (x < 3) {
+    console.log(x);
+    x++;
+}
+<span class="comment">// 0, 1, 2</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Funções -->
+    <section id="funcoes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">⚙️ Funções</span>
+          <h2 class="section-title">Blocos de Código Reutilizáveis</h2>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📦</span>
+            Declarando Funções
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Diferentes formas de criar funções</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// 1. Function Declaration (tradicional)</span>
+function somar(a, b) {
+    return a + b;
+}
+
+<span class="comment">// 2. Function Expression</span>
+const subtrair = function(a, b) {
+    return a - b;
+};
+
+<span class="comment">// 3. Arrow Function (ES6) ✨ - Mais usada atualmente</span>
+const multiplicar = (a, b) => {
+    return a * b;
+};
+
+<span class="comment">// Arrow Function simplificada (retorno implícito)</span>
+const dividir = (a, b) => a / b;
+
+<span class="comment">// Com um parâmetro, parênteses são opcionais</span>
+const dobrar = n => n * 2;
+
+<span class="comment">// Usando as funções</span>
+console.log(somar(5, 3));       <span class="comment">// 8</span>
+console.log(multiplicar(4, 2)); <span class="comment">// 8</span>
+console.log(dobrar(10));        <span class="comment">// 20</span></code></pre>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🎯</span>
+            Parâmetros e Valores Padrão
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Parâmetros avançados</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Valores padrão</span>
+function saudar(nome = "Visitante", saudacao = "Olá") {
+    return `${saudacao}, ${nome}!`;
+}
+
+console.log(saudar());              <span class="comment">// "Olá, Visitante!"</span>
+console.log(saudar("Maria"));       <span class="comment">// "Olá, Maria!"</span>
+console.log(saudar("João", "Oi"));  <span class="comment">// "Oi, João!"</span>
+
+<span class="comment">// Rest parameters (...) - recebe múltiplos argumentos</span>
+function somarTodos(...numeros) {
+    return numeros.reduce((total, n) => total + n, 0);
+}
+
+console.log(somarTodos(1, 2, 3, 4, 5)); <span class="comment">// 15</span>
+
+<span class="comment">// Destructuring em parâmetros</span>
+function mostrarPessoa({ nome, idade, cidade = "Não informada" }) {
+    console.log(`${nome}, ${idade} anos, mora em ${cidade}`);
+}
+
+mostrarPessoa({ nome: "Ana", idade: 30, cidade: "SP" });
+<span class="comment">// "Ana, 30 anos, mora em SP"</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Arrays -->
+    <section id="arrays" class="section alt-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">📚 Arrays</span>
+          <h2 class="section-title">Trabalhando com Listas</h2>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📋</span>
+            Métodos Essenciais de Array
+          </h3>
+
+          <div class="methods-visual">
+            <div class="method-card">
+              <div class="method-name">.map()</div>
+              <div class="method-desc">Transforma cada elemento</div>
+              <code>[1,2,3].map(x => x * 2)</code>
+              <div class="method-result">→ [2, 4, 6]</div>
+            </div>
+            <div class="method-card">
+              <div class="method-name">.filter()</div>
+              <div class="method-desc">Filtra elementos</div>
+              <code>[1,2,3,4].filter(x => x > 2)</code>
+              <div class="method-result">→ [3, 4]</div>
+            </div>
+            <div class="method-card">
+              <div class="method-name">.reduce()</div>
+              <div class="method-desc">Reduz a um valor</div>
+              <code>[1,2,3].reduce((a,b) => a+b, 0)</code>
+              <div class="method-result">→ 6</div>
+            </div>
+            <div class="method-card">
+              <div class="method-name">.find()</div>
+              <div class="method-desc">Encontra primeiro match</div>
+              <code>[1,2,3].find(x => x > 1)</code>
+              <div class="method-result">→ 2</div>
+            </div>
+            <div class="method-card">
+              <div class="method-name">.some()</div>
+              <div class="method-desc">Algum passa no teste?</div>
+              <code>[1,2,3].some(x => x > 2)</code>
+              <div class="method-result">→ true</div>
+            </div>
+            <div class="method-card">
+              <div class="method-name">.every()</div>
+              <div class="method-desc">Todos passam no teste?</div>
+              <code>[1,2,3].every(x => x > 0)</code>
+              <div class="method-result">→ true</div>
+            </div>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Exemplos Práticos</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const produtos = [
+    { nome: "Camiseta", preco: 50, categoria: "roupa" },
+    { nome: "Calça", preco: 120, categoria: "roupa" },
+    { nome: "Tênis", preco: 200, categoria: "calçado" },
+    { nome: "Boné", preco: 35, categoria: "acessório" }
+];
+
+<span class="comment">// Filtrar apenas roupas</span>
+const roupas = produtos.filter(p => p.categoria === "roupa");
+<span class="comment">// [{nome: "Camiseta"...}, {nome: "Calça"...}]</span>
+
+<span class="comment">// Pegar apenas os nomes</span>
+const nomes = produtos.map(p => p.nome);
+<span class="comment">// ["Camiseta", "Calça", "Tênis", "Boné"]</span>
+
+<span class="comment">// Soma total dos preços</span>
+const total = produtos.reduce((soma, p) => soma + p.preco, 0);
+<span class="comment">// 405</span>
+
+<span class="comment">// Encadeamento de métodos (muito comum!)</span>
+const totalRoupas = produtos
+    .filter(p => p.categoria === "roupa")
+    .map(p => p.preco)
+    .reduce((soma, preco) => soma + preco, 0);
+<span class="comment">// 170</span>
+
+<span class="comment">// Encontrar produto mais caro</span>
+const maisCaro = produtos.reduce((max, p) => 
+    p.preco > max.preco ? p : max
+);
+<span class="comment">// {nome: "Tênis", preco: 200, ...}</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: DOM -->
+    <section id="dom" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">🌐 DOM</span>
+          <h2 class="section-title">Manipulando a Página</h2>
+          <p class="section-description">
+            O DOM (Document Object Model) permite que JavaScript interaja com
+            HTML e CSS.
+          </p>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🔍</span>
+            Selecionando Elementos
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Métodos de Seleção</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Por ID (retorna um elemento)</span>
+const header = document.getElementById("header");
+
+<span class="comment">// Por classe (retorna coleção)</span>
+const botoes = document.getElementsByClassName("btn");
+
+<span class="comment">// Por tag (retorna coleção)</span>
+const paragrafos = document.getElementsByTagName("p");
+
+<span class="comment">// querySelector - MAIS USADO! (retorna primeiro match)</span>
+const titulo = document.querySelector("h1");
+const btnPrimario = document.querySelector(".btn-primary");
+const inputEmail = document.querySelector("#email");
+const primeiroLink = document.querySelector("nav a");
+
+<span class="comment">// querySelectorAll (retorna todos os matches)</span>
+const todosLinks = document.querySelectorAll("a");
+const todasCards = document.querySelectorAll(".card");</code></pre>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">✏️</span>
+            Modificando Elementos
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Alterando conteúdo e estilos</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const elemento = document.querySelector("#meuElemento");
+
+<span class="comment">// Alterar texto</span>
+elemento.textContent = "Novo texto";
+
+<span class="comment">// Alterar HTML interno</span>
+elemento.innerHTML = "&lt;strong&gt;Texto em negrito&lt;/strong&gt;";
+
+<span class="comment">// Alterar atributos</span>
+elemento.setAttribute("data-id", "123");
+elemento.id = "novoId";
+elemento.src = "imagem.jpg"; <span class="comment">// para imgs</span>
+
+<span class="comment">// Manipular classes</span>
+elemento.classList.add("ativo");
+elemento.classList.remove("inativo");
+elemento.classList.toggle("visivel"); <span class="comment">// adiciona/remove</span>
+elemento.classList.contains("ativo"); <span class="comment">// true/false</span>
+
+<span class="comment">// Alterar estilos diretamente</span>
+elemento.style.backgroundColor = "#667eea";
+elemento.style.padding = "20px";
+elemento.style.display = "none"; <span class="comment">// esconde elemento</span></code></pre>
+          </div>
+        </div>
+
+        <div class="topic-card highlight-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🎯</span>
+            Eventos
+          </h3>
+          <p class="topic-description">
+            Eventos permitem responder a ações do usuário como cliques, teclas,
+            scroll, etc.
+          </p>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">addEventListener</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">const botao = document.querySelector("#meuBotao");
+const input = document.querySelector("#meuInput");
+
+<span class="comment">// Evento de clique</span>
+botao.addEventListener("click", function(event) {
+    console.log("Botão clicado!");
+    console.log(event.target); <span class="comment">// elemento clicado</span>
+});
+
+<span class="comment">// Com arrow function</span>
+botao.addEventListener("click", (e) => {
+    e.preventDefault(); <span class="comment">// previne comportamento padrão</span>
+    alert("Clicou!");
+});
+
+<span class="comment">// Evento de input (digitação)</span>
+input.addEventListener("input", (e) => {
+    console.log("Digitou:", e.target.value);
+});
+
+<span class="comment">// Evento de submit (formulário)</span>
+const form = document.querySelector("form");
+form.addEventListener("submit", (e) => {
+    e.preventDefault(); <span class="comment">// previne reload da página</span>
+    const dados = new FormData(form);
+    console.log("Formulário enviado!", Object.fromEntries(dados));
+});
+
+<span class="comment">// Eventos comuns:</span>
+<span class="comment">// click, dblclick, mouseenter, mouseleave</span>
+<span class="comment">// keydown, keyup, keypress</span>
+<span class="comment">// submit, change, input, focus, blur</span>
+<span class="comment">// scroll, resize, load</span></code></pre>
+          </div>
+
+          <!-- Live Demo -->
+          <div class="live-demo">
+            <h4>🎮 Teste ao Vivo</h4>
+            <div class="demo-area">
+              <button
+                id="demoBtn"
+                class="btn btn-primary"
+                style="margin-right: 10px"
+              >
+                Clique em mim!
+              </button>
+              <input
+                type="text"
+                id="demoInput"
+                placeholder="Digite algo..."
+                class="demo-input"
+                style="
+                  padding: 10px;
+                  border-radius: 8px;
+                  border: 2px solid #ddd;
+                "
+              />
+              <p
+                id="demoOutput"
+                style="margin-top: 15px; color: var(--text-muted)"
+              >
+                Resultado aparece aqui...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Async/Promises -->
+    <section id="async" class="section alt-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">⏱️ Assíncrono</span>
+          <h2 class="section-title">Promises e Async/Await</h2>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🔄</span>
+            Fetch API - Consumindo APIs
+          </h3>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Buscando dados de uma API</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Usando Promises (.then)</span>
+fetch("https://api.exemplo.com/dados")
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+    })
+    .catch(error => {
+        console.error("Erro:", error);
+    });
+
+<span class="comment">// Usando async/await (mais moderno e legível)</span>
+async function buscarDados() {
+    try {
+        const response = await fetch("https://api.exemplo.com/dados");
+        const data = await response.json();
+        console.log(data);
+        return data;
+    } catch (error) {
+        console.error("Erro:", error);
+    }
+}
+
+<span class="comment">// Exemplo prático: buscar usuários do GitHub</span>
+async function buscarUsuario(username) {
+    try {
+        const response = await fetch(`https://api.github.com/users/${username}`);
+        
+        if (!response.ok) {
+            throw new Error("Usuário não encontrado");
+        }
+        
+        const usuario = await response.json();
+        console.log(`Nome: ${usuario.name}`);
+        console.log(`Repositórios: ${usuario.public_repos}`);
+        return usuario;
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+buscarUsuario("octocat");</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Dicas e Boas Práticas -->
+    <section id="dicas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">💡 Dicas</span>
+          <h2 class="section-title">Boas Práticas</h2>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-number">01</div>
+            <h4>Use const por padrão</h4>
+            <p>
+              Declare variáveis com <code>const</code>. Use
+              <code>let</code> apenas quando precisar reatribuir.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-number">02</div>
+            <h4>Sempre use ===</h4>
+            <p>
+              Comparação estrita evita bugs. <code>===</code> compara valor e
+              tipo.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-number">03</div>
+            <h4>Nomes descritivos</h4>
+            <p>
+              Use <code>usuarioAtivo</code> em vez de <code>ua</code>. Código é
+              lido mais do que escrito.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-number">04</div>
+            <h4>Funções pequenas</h4>
+            <p>
+              Cada função deve fazer uma coisa. Se tem mais de 20 linhas,
+              considere dividir.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-number">05</div>
+            <h4>Evite var</h4>
+            <p>
+              <code>var</code> tem escopo de função e hoisting.
+              <code>let</code> e <code>const</code> são mais seguros.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-number">06</div>
+            <h4>Console é seu amigo</h4>
+            <p>
+              Use <code>console.log()</code>, <code>console.table()</code>,
+              <code>console.dir()</code> para debugar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Pronto para Mais?</h2>
+        <p>Continue aprendendo com nossos outros conteúdos!</p>
+        <a href="git.html" class="btn btn-primary btn-lg"> 💻 Ver Git </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span class="logo-icon">&#60;/&#62;</span>
+            <span class="logo-text">DevStudy</span>
+          </div>
+          <p>Aprenda desenvolvimento web de forma interativa e divertida.</p>
+          <div class="footer-links">
+            <a href="index.html">HTML</a>
+            <a href="index.html#css">CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="git.html">Git</a>
+            <a href="http.html">HTTP</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 DevStudy. Feito com ❤️ para estudantes.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
+      ↑
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/achievements.js"></script>
+    <script>
+      // Demo Event Listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        const demoBtn = document.getElementById("demoBtn");
+        const demoInput = document.getElementById("demoInput");
+        const demoOutput = document.getElementById("demoOutput");
+
+        if (demoBtn && demoOutput) {
+          let clickCount = 0;
+          demoBtn.addEventListener("click", () => {
+            clickCount++;
+            demoOutput.innerHTML = `🎉 Você clicou <strong>${clickCount}</strong> vez${clickCount > 1 ? "es" : ""}!`;
+            demoOutput.style.color = "#667eea";
+          });
+        }
+
+        if (demoInput && demoOutput) {
+          demoInput.addEventListener("input", (e) => {
+            const texto = e.target.value;
+            if (texto) {
+              demoOutput.innerHTML = `📝 Você digitou: <strong>"${texto}"</strong> (${texto.length} caracteres)`;
+              demoOutput.style.color = "#48bb78";
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
