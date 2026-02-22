@@ -96,7 +96,8 @@ Este projeto é de código aberto e foi criado para fins educacionais.
 </p>
 
 
-<img width="2038" height="976" alt="image" src="https://github.com/user-attachments/assets/cbb51c96-805e-4452-8e6d-875396149f8c" />
+<img width="1550" height="899" alt="image" src="https://github.com/user-attachments/assets/b4c78c67-f1a7-4245-8770-d843cc94fb90" />
+
 
 https://dev-study-rho.vercel.app/index.html
 
