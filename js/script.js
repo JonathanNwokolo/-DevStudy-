@@ -450,6 +450,445 @@ document.head.insertAdjacentHTML('beforeend', `
 `);
 
 // ==========================================
+// TOAST NOTIFICATIONS SYSTEM
+// ==========================================
+const Toast = {
+    container: null,
+    
+    init() {
+        if (!this.container) {
+            this.container = document.createElement('div');
+            this.container.id = 'toast-container';
+            this.container.className = 'toast-container';
+            document.body.appendChild(this.container);
+        }
+    },
+    
+    show(message, type = 'success', duration = 3000) {
+        this.init();
+        
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        
+        const icon = {
+            success: '✓',
+            error: '✗',
+            info: 'ℹ',
+            warning: '⚠'
+        }[type] || 'ℹ';
+        
+        toast.innerHTML = `
+            <span class="toast-icon">${icon}</span>
+            <span class="toast-message">${message}</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+        `;
+        
+        this.container.appendChild(toast);
+        
+        // Animação de entrada
+        setTimeout(() => toast.classList.add('toast-show'), 10);
+        
+        // Remove após duração
+        setTimeout(() => {
+            toast.classList.remove('toast-show');
+            setTimeout(() => toast.remove(), 300);
+        }, duration);
+    },
+    
+    success(message, duration) {
+        this.show(message, 'success', duration);
+    },
+    
+    error(message, duration) {
+        this.show(message, 'error', duration);
+    },
+    
+    info(message, duration) {
+        this.show(message, 'info', duration);
+    },
+    
+    warning(message, duration) {
+        this.show(message, 'warning', duration);
+    }
+};
+
+// Torna Toast global
+window.Toast = Toast;
+
+// ==========================================
+// SEARCH SYSTEM (Para Cheat Sheets e Erros)
+// ==========================================
+function initializeSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchableCards = document.querySelectorAll('.cheat-card, .erro-card, .topic-card');
+    
+    if (!searchInput || searchableCards.length === 0) return;
+    
+    function performSearch() {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+        
+        if (!query) {
+            // Mostra todos se busca vazia
+            searchableCards.forEach(card => {
+                card.style.display = '';
+                card.classList.remove('search-highlight');
+            });
+            return;
+        }
+        
+        searchableCards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            const title = card.querySelector('h3, .cheat-card-title, .erro-title');
+            const titleText = title ? title.textContent.toLowerCase() : '';
+            
+            if (text.includes(query) || titleText.includes(query)) {
+                card.style.display = '';
+                card.classList.add('search-highlight');
+                visibleCount++;
+                
+                // Highlight no título se encontrar
+                if (title && titleText.includes(query)) {
+                    const regex = new RegExp(`(${query})`, 'gi');
+                    const highlightedText = title.textContent.replace(regex, '<mark>$1</mark>');
+                    title.innerHTML = highlightedText;
+                }
+            } else {
+                card.style.display = 'none';
+                card.classList.remove('search-highlight');
+            }
+        });
+        
+        // Mostra toast com resultado
+        if (visibleCount === 0) {
+            Toast.warning(`Nenhum resultado para "${query}"`);
+        } else {
+            Toast.success(`${visibleCount} resultado${visibleCount > 1 ? 's' : ''} encontrado${visibleCount > 1 ? 's' : ''}`);
+        }
+    }
+    
+    // Event listeners
+    searchInput.addEventListener('input', debounce(performSearch, 300));
+    if (searchBtn) {
+        searchBtn.addEventListener('click', performSearch);
+    }
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch();
+    });
+    
+    // Função debounce
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+    
+    // Botão de limpar busca
+    const clearSearchBtn = document.createElement('button');
+    clearSearchBtn.className = 'clear-search-btn';
+    clearSearchBtn.innerHTML = '×';
+    clearSearchBtn.title = 'Limpar busca';
+    clearSearchBtn.style.display = 'none';
+    searchInput.parentElement.appendChild(clearSearchBtn);
+    
+    searchInput.addEventListener('input', () => {
+        clearSearchBtn.style.display = searchInput.value ? 'flex' : 'none';
+    });
+    
+    clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.style.display = 'none';
+        performSearch();
+    });
+}
+
+// ==========================================
+// PROGRESS TRACKER (Para erros comuns)
+// ==========================================
+const ProgressTracker = {
+    storageKey: 'devstudy-progress',
+    
+    init() {
+        this.loadProgress();
+        this.addCheckboxes();
+        this.updateProgressBar();
+    },
+    
+    loadProgress() {
+        const saved = localStorage.getItem(this.storageKey);
+        return saved ? JSON.parse(saved) : {};
+    },
+    
+    saveProgress(progress) {
+        localStorage.setItem(this.storageKey, JSON.stringify(progress));
+    },
+    
+    addCheckboxes() {
+        document.querySelectorAll('.erro-card').forEach((card, index) => {
+            const progress = this.loadProgress();
+            const id = `erro-${index}`;
+            const isChecked = progress[id] || false;
+            
+            // Adiciona checkbox no header do card
+            const header = card.querySelector('.erro-header');
+            if (header && !header.querySelector('.erro-checkbox')) {
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'erro-checkbox';
+                checkbox.id = id;
+                checkbox.checked = isChecked;
+                checkbox.title = 'Marcar como visto';
+                
+                if (isChecked) {
+                    card.classList.add('erro-viewed');
+                }
+                
+                checkbox.addEventListener('change', (e) => {
+                    const progress = this.loadProgress();
+                    progress[id] = e.target.checked;
+                    this.saveProgress(progress);
+                    
+                    if (e.target.checked) {
+                        card.classList.add('erro-viewed');
+                        Toast.success('Erro marcado como visto!');
+                    } else {
+                        card.classList.remove('erro-viewed');
+                    }
+                    
+                    this.updateProgressBar();
+                });
+                
+                header.insertBefore(checkbox, header.firstChild);
+            }
+        });
+    },
+    
+    updateProgressBar() {
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        
+        if (!progressBar) return;
+        
+        const total = document.querySelectorAll('.erro-card').length;
+        const progress = this.loadProgress();
+        const completed = Object.values(progress).filter(Boolean).length;
+        const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+        
+        progressBar.style.width = `${percentage}%`;
+        if (progressText) {
+            progressText.textContent = `${completed}/${total} erros vistos (${percentage}%)`;
+        }
+    }
+};
+
+// ==========================================
+// COPY CODE ENHANCED (com toast)
+// ==========================================
+function enhanceCopyButtons() {
+    // Adiciona botões de copiar em todos os blocos de código
+    document.querySelectorAll('pre code').forEach((codeBlock, index) => {
+        const pre = codeBlock.parentElement;
+        
+        // Se já tem botão, pula
+        if (pre.querySelector('.copy-btn')) return;
+        
+        const button = document.createElement('button');
+        button.className = 'copy-btn';
+        button.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copiar</span>
+        `;
+        button.title = 'Copiar código';
+        
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(codeBlock.textContent);
+                button.classList.add('copied');
+                button.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Copiado!</span>
+                `;
+                Toast.success('Código copiado!');
+                
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.innerHTML = `
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span>Copiar</span>
+                    `;
+                }, 2000);
+            } catch (err) {
+                console.error('Erro ao copiar:', err);
+                Toast.error('Erro ao copiar código');
+            }
+        });
+        
+        pre.style.position = 'relative';
+        pre.appendChild(button);
+    });
+}
+
+// ==========================================
+// SCROLL TO TOP BUTTON (cria se não existir)
+// ==========================================
+function ensureScrollToTop() {
+    let btn = document.getElementById('backToTop');
+    
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'backToTop';
+        btn.className = 'back-to-top';
+        btn.innerHTML = '↑';
+        btn.title = 'Voltar ao topo';
+        document.body.appendChild(btn);
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+        
+        btn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+}
+
+// ==========================================
+// BREADCRUMBS (adiciona automaticamente)
+// ==========================================
+function addBreadcrumbs() {
+    const main = document.querySelector('main, .container');
+    if (!main || document.querySelector('.breadcrumbs')) return;
+    
+    const path = window.location.pathname;
+    const pageName = document.title.split('-')[0].trim();
+    
+    // Não adiciona breadcrumbs na home
+    if (path === '/' || path.endsWith('index.html')) return;
+    
+    const breadcrumbs = document.createElement('nav');
+    breadcrumbs.className = 'breadcrumbs';
+    breadcrumbs.setAttribute('aria-label', 'Breadcrumb');
+    
+    breadcrumbs.innerHTML = `
+        <a href="index.html">Início</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">${pageName}</span>
+    `;
+    
+    // Insere antes do primeiro hero ou seção
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        hero.parentNode.insertBefore(breadcrumbs, hero.nextSibling);
+    } else if (main.firstChild) {
+        main.insertBefore(breadcrumbs, main.firstChild);
+    }
+}
+
+// ==========================================
+// KEYBOARD SHORTCUTS
+// ==========================================
+function initializeKeyboardShortcuts() {
+    document.addEventListener('keydown', (e) => {
+        // Ctrl/Cmd + K para focar na busca
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.focus();
+                Toast.info('Digite para buscar');
+            }
+        }
+        
+        // Esc para limpar busca
+        if (e.key === 'Escape') {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput && searchInput.value) {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+            }
+        }
+    });
+}
+
+// ==========================================
+// AUTOCOMPLETE (para busca)
+// ==========================================
+function initializeAutocomplete() {
+    const searchInput = document.getElementById('searchInput');
+    if (!searchInput) return;
+    
+    // Coleta todas as palavras-chave dos cards
+    const keywords = new Set();
+    document.querySelectorAll('.cheat-card h3, .erro-title, .topic-card h3').forEach(title => {
+        title.textContent.split(' ').forEach(word => {
+            if (word.length > 3) {
+                keywords.add(word.toLowerCase());
+            }
+        });
+    });
+    
+    const datalist = document.createElement('datalist');
+    datalist.id = 'search-suggestions';
+    keywords.forEach(keyword => {
+        const option = document.createElement('option');
+        option.value = keyword;
+        datalist.appendChild(option);
+    });
+    
+    searchInput.setAttribute('list', 'search-suggestions');
+    searchInput.parentNode.appendChild(datalist);
+}
+
+// ==========================================
+// INICIALIZAÇÃO DAS NOVAS FUNCIONALIDADES
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializa tudo existente primeiro
+    initializeTheme();
+    initializeNavigation();
+    initializeBackToTop();
+    initializeCopyButtons();
+    initializeColorPicker();
+    initializeFlexPlayground();
+    initializeLiveEditor();
+    initializeSmoothScroll();
+    initializeIntersectionObserver();
+    
+    // Novas funcionalidades
+    setTimeout(() => {
+        enhanceCopyButtons();
+        initializeSearch();
+        ProgressTracker.init();
+        ensureScrollToTop();
+        addBreadcrumbs();
+        initializeKeyboardShortcuts();
+        initializeAutocomplete();
+    }, 500);
+});
+
+// ==========================================
 // Tag Demo (ao clicar nas tags)
 // ==========================================
 window.showTagDemo = function(tagName) {

@@ -451,6 +451,83 @@
     color: #667eea;
 }
 
+/* Precedence Table */
+.precedence-table {
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.precedence-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.precedence-table th,
+.precedence-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.precedence-table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.precedence-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.precedence-table tbody tr:hover {
+    background: #f7fafc;
+}
+
+.precedence-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.precedence-table td:first-child {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.precedence-table code {
+    background: rgba(102, 126, 234, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.precedence-table .precedence-high {
+    background: rgba(72, 187, 120, 0.05);
+    border-left: 3px solid #48bb78;
+}
+
+.precedence-table .precedence-high td:first-child {
+    color: #48bb78;
+    font-weight: 700;
+}
+
+.precedence-table .precedence-low {
+    background: rgba(237, 137, 54, 0.05);
+    border-left: 3px solid #ed8936;
+}
+
+.precedence-table .precedence-low td:first-child {
+    color: #ed8936;
+    font-weight: 700;
+}
+
 /* CTA Section */
 .cta-section {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);

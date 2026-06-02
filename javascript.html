@@ -1,51 +1,206 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JavaScript - DevStudy</title>
+    <meta
+      name="description"
+      content="Aprenda JavaScript do zero: variáveis, funções, arrays, objetos, DOM e código assíncrono, com exemplos interativos e didáticos."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/advanced-navigation.css" />
+    <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/javascript.css" />
-    <link rel="stylesheet" href="css/achievements.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="stylesheet" href="css/editor-advanced.css" />
+    <link rel="stylesheet" href="css/conteudos.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
   </head>
   <body>
     <!-- Header com navegação -->
     <header class="header">
-      <nav class="navbar">
-        <a href="index.html" class="logo">
-          <span class="logo-icon">&#60;/&#62;</span>
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="index.html" class="logo" aria-label="DevStudy - Página inicial">
+          <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
           <span class="logo-text">DevStudy</span>
         </a>
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Início</a></li>
-          <li><a href="index.html#html" class="nav-link">HTML</a></li>
-          <li><a href="index.html#css" class="nav-link">CSS</a></li>
-          <li>
-            <a href="javascript.html" class="nav-link active">JavaScript</a>
+
+        <div class="search-container">
+          <button class="search-toggle" id="searchToggle" aria-label="Abrir busca">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="globalSearch" placeholder="Buscar conteúdo... (Ctrl+K)" aria-label="Campo de busca" autocomplete="off" />
+              <button class="search-close" id="searchClose" aria-label="Fechar busca">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" class="nav-link" role="menuitem">Início</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="index.html#html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              HTML
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Fundamentos</h4>
+                  <a href="index.html#html-estrutura" role="menuitem">Estrutura Básica</a>
+                  <a href="index.html#html-texto" role="menuitem">Tags de Texto</a>
+                  <a href="index.html#html-listas" role="menuitem">Listas</a>
+                  <a href="index.html#html-links" role="menuitem">Links e Imagens</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Formulários</h4>
+                  <a href="index.html#html-formularios" role="menuitem">Inputs</a>
+                  <a href="index.html#html-formularios" role="menuitem">Validação</a>
+                  <a href="index.html#html-formularios" role="menuitem">Elementos de Formulário</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Semântica</h4>
+                  <a href="index.html#html-semantica" role="menuitem">HTML5 Semântico</a>
+                  <a href="acessibilidade.html" role="menuitem">Acessibilidade</a>
+                  <a href="index.html#html-semantica" role="menuitem">SEO</a>
+                </div>
+              </div>
+            </div>
           </li>
-          <li><a href="git.html" class="nav-link">Git</a></li>
-          <li><a href="http.html" class="nav-link">HTTP</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="css.html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              CSS
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Básico</h4>
+                  <a href="css.html#css-seletores" role="menuitem">Seletores</a>
+                  <a href="css.html#css-boxmodel" role="menuitem">Box Model</a>
+                  <a href="css.html#css-cores" role="menuitem">Cores e Tipografia</a>
+                  <a href="css.html#css-unidades" role="menuitem">Unidades</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Layout</h4>
+                  <a href="css.html#css-flexbox" role="menuitem">Flexbox</a>
+                  <a href="css.html#css-grid" role="menuitem">Grid</a>
+                  <a href="css.html#css-position" role="menuitem">Position</a>
+                  <a href="css.html#css-display" role="menuitem">Display</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Avançado</h4>
+                  <a href="css.html#css-animacoes" role="menuitem">Animações</a>
+                  <a href="css.html#css-animacoes" role="menuitem">Transitions</a>
+                  <a href="css.html#css-responsivo" role="menuitem">Responsivo</a>
+                  <a href="css.html#css-variaveis" role="menuitem">Variáveis CSS</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none">
+            <a href="javascript.html" class="nav-link js-link" role="menuitem">JavaScript</a>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Linguagens &amp; Frameworks
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Linguagens</h4>
+                  <a href="javascript.html" role="menuitem">&#x26A1; JavaScript</a>
+                  <a href="typescript.html" role="menuitem">&#x1F537; TypeScript</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Front-end</h4>
+                  <a href="react.html" role="menuitem">&#x269B;&#xFE0F; React</a>
+                  <a href="vuejs.html" role="menuitem">&#x1F49A; Vue.js</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Back-end</h4>
+                  <a href="backend.html" role="menuitem">&#x1F7E2; Node.js</a>
+                  <a href="postgresql.html" role="menuitem">&#x1F418; PostgreSQL</a>
+                  <a href="apis.html" role="menuitem">&#x1F310; APIs &amp; Fetch</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Recursos
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Aprender</h4>
+                  <a href="roadmap.html" role="menuitem">&#x1F5FA;&#xFE0F; Trilha de Estudos</a>
+                  <a href="quiz.html" role="menuitem">&#x1F9E0; Quiz Interativo</a>
+                  <a href="glossario.html" role="menuitem">&#x1F4D6; Glossário</a>
+                  <a href="terminal.html" role="menuitem">&#x2328;&#xFE0F; Terminal &amp; npm</a>
+                  <a href="acessibilidade.html" role="menuitem">&#x267F; Acessibilidade</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Ferramentas</h4>
+                  <a href="cheatsheets.html" role="menuitem">&#x1F4CB; Cheat Sheets</a>
+                  <a href="erros-comuns.html" role="menuitem">&#x1F41B; Erros Comuns</a>
+                  <a href="topicos.html" role="menuitem">&#x1F4DA; Tópicos</a>
+                  <a href="http.html" role="menuitem">&#x1F310; HTTP</a>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          aria-label="Alternar tema"
-        >
-          <span class="sun-icon">☀️</span>
-          <span class="moon-icon">🌙</span>
-        </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema (T)">
+            <span class="sun-icon" aria-hidden="true">&#x2600;&#xFE0F;</span>
+            <span class="moon-icon" aria-hidden="true">&#x1F319;</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </nav>
+      <!-- Progress Bar -->
+      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
     </header>
 
     <!-- Hero Section -->
@@ -371,6 +526,326 @@ console.log(Array.isArray([1, 2, 3])); <span class="comment">// true</span></cod
             </div>
           </div>
 
+          <div class="operators-section">
+            <h4>Atribuição</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>=</code> Atribuição simples</div>
+              <div class="operator-item"><code>+=</code> Adição e atribuição</div>
+              <div class="operator-item"><code>-=</code> Subtração e atribuição</div>
+              <div class="operator-item"><code>*=</code> Multiplicação e atribuição</div>
+              <div class="operator-item"><code>/=</code> Divisão e atribuição</div>
+              <div class="operator-item"><code>%=</code> Módulo e atribuição</div>
+              <div class="operator-item"><code>**=</code> Exponenciação e atribuição</div>
+              <div class="operator-item"><code>&amp;&amp;=</code> AND lógico e atribuição</div>
+              <div class="operator-item"><code>||=</code> OR lógico e atribuição</div>
+              <div class="operator-item"><code>??=</code> Nullish e atribuição</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>Bit a Bit (Bitwise)</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>&amp;</code> AND bit a bit</div>
+              <div class="operator-item"><code>|</code> OR bit a bit</div>
+              <div class="operator-item"><code>^</code> XOR bit a bit</div>
+              <div class="operator-item"><code>~</code> NOT bit a bit</div>
+              <div class="operator-item"><code>&lt;&lt;</code> Deslocamento à esquerda</div>
+              <div class="operator-item"><code>&gt;&gt;</code> Deslocamento à direita</div>
+              <div class="operator-item"><code>&gt;&gt;&gt;</code> Deslocamento à direita (sem sinal)</div>
+              <div class="operator-item"><code>&amp;=</code> AND bit a bit e atribuição</div>
+              <div class="operator-item"><code>|=</code> OR bit a bit e atribuição</div>
+              <div class="operator-item"><code>^=</code> XOR bit a bit e atribuição</div>
+              <div class="operator-item"><code>&lt;&lt;=</code> Deslocamento esq. e atribuição</div>
+              <div class="operator-item"><code>&gt;&gt;=</code> Deslocamento dir. e atribuição</div>
+              <div class="operator-item"><code>&gt;&gt;&gt;=</code> Desloc. dir. (sem sinal) e atrib.</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>Tipo e Objeto</h4>
+            <div class="operators-grid">
+              <div class="operator-item"><code>typeof</code> Retorna o tipo</div>
+              <div class="operator-item"><code>instanceof</code> Verifica instância</div>
+              <div class="operator-item"><code>in</code> Propriedade existe no objeto</div>
+              <div class="operator-item"><code>delete</code> Remove propriedade</div>
+              <div class="operator-item"><code>new</code> Cria nova instância</div>
+              <div class="operator-item"><code>void</code> Retorna undefined</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>Especiais</h4>
+            <div class="operators-grid">
+              <div class="operator-item highlight-op"><code>? :</code> Ternário (condicional)</div>
+              <div class="operator-item highlight-op"><code>?.</code> Optional chaining</div>
+              <div class="operator-item"><code>...</code> Spread/Rest</div>
+              <div class="operator-item"><code>,</code> Vírgula (sequência)</div>
+            </div>
+          </div>
+
+          <div class="operators-section">
+            <h4>⚡ Ordem de Precedência</h4>
+            <p class="topic-description" style="margin-bottom: 1rem;">
+              A ordem em que os operadores são avaliados (do maior para o menor):
+            </p>
+            
+            <div class="precedence-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Precedência</th>
+                    <th>Operador</th>
+                    <th>Descrição</th>
+                    <th>Exemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="precedence-high">
+                    <td>1 (mais alta)</td>
+                    <td><code>( )</code></td>
+                    <td>Agrupamento</td>
+                    <td><code>(2 + 3) * 4</code> → 20</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td><code>++ --</code></td>
+                    <td>Incremento/Decremento</td>
+                    <td><code>x++</code>, <code>--y</code></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td><code>! ~ + -</code></td>
+                    <td>Negação, NOT, Unário</td>
+                    <td><code>!true</code>, <code>-5</code></td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td><code>**</code></td>
+                    <td>Exponenciação</td>
+                    <td><code>2 ** 3</code> → 8</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td><code>* / %</code></td>
+                    <td>Multiplicação, Divisão, Módulo</td>
+                    <td><code>10 % 3</code> → 1</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td><code>+ -</code></td>
+                    <td>Adição, Subtração</td>
+                    <td><code>5 + 3</code> → 8</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td><code>&lt; &lt;= &gt; &gt;=</code></td>
+                    <td>Comparação</td>
+                    <td><code>5 > 3</code> → true</td>
+                  </tr>
+                  <tr>
+                    <td>8</td>
+                    <td><code>== != === !==</code></td>
+                    <td>Igualdade</td>
+                    <td><code>5 === 5</code> → true</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td><code>&&</code></td>
+                    <td>AND lógico</td>
+                    <td><code>true && false</code> → false</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td><code>||</code></td>
+                    <td>OR lógico</td>
+                    <td><code>true || false</code> → true</td>
+                  </tr>
+                  <tr>
+                    <td>11</td>
+                    <td><code>??</code></td>
+                    <td>Nullish coalescing</td>
+                    <td><code>null ?? 5</code> → 5</td>
+                  </tr>
+                  <tr>
+                    <td>12</td>
+                    <td><code>? :</code></td>
+                    <td>Ternário (condicional)</td>
+                    <td><code>x > 5 ? "sim" : "não"</code></td>
+                  </tr>
+                  <tr class="precedence-low">
+                    <td>13 (mais baixa)</td>
+                    <td><code>= += -= *= /=</code></td>
+                    <td>Atribuição</td>
+                    <td><code>x = 10</code>, <code>y += 5</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Operadores de Atribuição Compostos</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript">let num = 10;
+
+num += 5;   <span class="comment">// num = num + 5  → 15</span>
+num -= 3;   <span class="comment">// num = num - 3  → 12</span>
+num *= 2;   <span class="comment">// num = num * 2  → 24</span>
+num /= 4;   <span class="comment">// num = num / 4  → 6</span>
+num %= 4;   <span class="comment">// num = num % 4  → 2</span>
+num **= 3;  <span class="comment">// num = num ** 3 → 8</span>
+
+<span class="comment">// Operadores lógicos com atribuição (ES2021)</span>
+let valor = 0;
+valor ||= 10;  <span class="comment">// Se falsy, atribui 10 → valor = 10</span>
+valor &&= 5;   <span class="comment">// Se truthy, atribui 5 → valor = 5</span>
+
+let data = null;
+data ??= "Padrão"; <span class="comment">// Se null/undefined, atribui → data = "Padrão"</span></code></pre>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Operadores Especiais</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Operador Ternário (if/else em uma linha)</span>
+const idade = 20;
+const categoria = idade >= 18 ? "adulto" : "menor";
+console.log(categoria); <span class="comment">// "adulto"</span>
+
+<span class="comment">// Optional Chaining (?.) - evita erros com null/undefined</span>
+const usuario = { nome: "Ana", endereco: { cidade: "São Paulo" } };
+console.log(usuario?.endereco?.cidade);  <span class="comment">// "São Paulo"</span>
+console.log(usuario?.telefone?.numero);  <span class="comment">// undefined (sem erro!)</span>
+
+<span class="comment">// Spread Operator (...) - expandir arrays/objetos</span>
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; <span class="comment">// [1, 2, 3, 4, 5]</span>
+
+const obj1 = { nome: "João" };
+const obj2 = { ...obj1, idade: 25 }; <span class="comment">// { nome: "João", idade: 25 }</span>
+
+<span class="comment">// Rest Operator (...) - coletar argumentos</span>
+function somar(...numeros) {
+    return numeros.reduce((acc, n) => acc + n, 0);
+}
+console.log(somar(1, 2, 3, 4)); <span class="comment">// 10</span></code></pre>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Operadores de Tipo</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// typeof - retorna o tipo da variável</span>
+console.log(typeof "texto");      <span class="comment">// "string"</span>
+console.log(typeof 42);           <span class="comment">// "number"</span>
+console.log(typeof true);         <span class="comment">// "boolean"</span>
+console.log(typeof undefined);    <span class="comment">// "undefined"</span>
+console.log(typeof null);         <span class="comment">// "object" ⚠️ (bug histórico!)</span>
+console.log(typeof {});           <span class="comment">// "object"</span>
+console.log(typeof []);           <span class="comment">// "object"</span>
+console.log(typeof function(){}); <span class="comment">// "function"</span>
+
+<span class="comment">// instanceof - verifica se objeto é instância de uma classe</span>
+const data = new Date();
+console.log(data instanceof Date);  <span class="comment">// true</span>
+console.log([] instanceof Array);   <span class="comment">// true</span>
+console.log([] instanceof Object);  <span class="comment">// true (Array herda de Object)</span>
+
+<span class="comment">// in - verifica se propriedade existe no objeto</span>
+const pessoa = { nome: "Maria", idade: 30 };
+console.log("nome" in pessoa);    <span class="comment">// true</span>
+console.log("email" in pessoa);   <span class="comment">// false</span>
+
+<span class="comment">// delete - remove propriedade de objeto</span>
+delete pessoa.idade;
+console.log(pessoa); <span class="comment">// { nome: "Maria" }</span></code></pre>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Operadores Bit a Bit (Bitwise)</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Operadores bit a bit trabalham com representação binária</span>
+
+<span class="comment">// AND (&) - retorna 1 se ambos bits são 1</span>
+console.log(5 & 3);  <span class="comment">// 1 (101 & 011 = 001)</span>
+
+<span class="comment">// OR (|) - retorna 1 se pelo menos um bit é 1</span>
+console.log(5 | 3);  <span class="comment">// 7 (101 | 011 = 111)</span>
+
+<span class="comment">// XOR (^) - retorna 1 se os bits são diferentes</span>
+console.log(5 ^ 3);  <span class="comment">// 6 (101 ^ 011 = 110)</span>
+
+<span class="comment">// NOT (~) - inverte todos os bits</span>
+console.log(~5);     <span class="comment">// -6 (~101 = ...11111010)</span>
+
+<span class="comment">// Deslocamento à esquerda (<<) - multiplica por 2^n</span>
+console.log(5 << 1); <span class="comment">// 10 (101 << 1 = 1010)</span>
+console.log(5 << 2); <span class="comment">// 20 (101 << 2 = 10100)</span>
+
+<span class="comment">// Deslocamento à direita (>>) - divide por 2^n</span>
+console.log(20 >> 1); <span class="comment">// 10 (10100 >> 1 = 1010)</span>
+console.log(20 >> 2); <span class="comment">// 5  (10100 >> 2 = 101)</span>
+
+<span class="comment">// Uso prático: verificar permissões (flags)</span>
+const READ = 1;    <span class="comment">// 001</span>
+const WRITE = 2;   <span class="comment">// 010</span>
+const EXECUTE = 4; <span class="comment">// 100</span>
+
+let permissoes = READ | WRITE; <span class="comment">// 011 (pode ler e escrever)</span>
+console.log(permissoes & READ);  <span class="comment">// 1 (tem permissão de leitura)</span>
+console.log(permissoes & EXECUTE); <span class="comment">// 0 (não tem permissão de execução)</span></code></pre>
+          </div>
+
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">Exemplos de Precedência</span>
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copiar
+              </button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Sem parênteses - segue a precedência natural</span>
+let resultado1 = 2 + 3 * 4;     <span class="comment">// 14 (não 20!) - multiplicação primeiro</span>
+let resultado2 = 10 / 2 + 3;    <span class="comment">// 8 (5 + 3) - divisão primeiro</span>
+let resultado3 = 5 + 3 > 4 * 2; <span class="comment">// false (8 > 8) - aritmética antes de comparação</span>
+
+<span class="comment">// Com parênteses - altera a ordem</span>
+let resultado4 = (2 + 3) * 4;   <span class="comment">// 20 - parênteses têm prioridade máxima</span>
+let resultado5 = 10 / (2 + 3);  <span class="comment">// 2 (10 / 5)</span>
+
+<span class="comment">// Múltiplos operadores</span>
+let x = 5;
+let y = 10;
+let z = x++ + ++y;    <span class="comment">// 16 (5 + 11) - incremento pré-fixo executa primeiro</span>
+console.log(x, y, z); <span class="comment">// 6, 11, 16</span>
+
+<span class="comment">// AND tem precedência sobre OR</span>
+let logico1 = true || false && false; <span class="comment">// true (|| executa depois do &&)</span>
+let logico2 = (true || false) && false; <span class="comment">// false (parênteses mudam a ordem)</span></code></pre>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div class="tip-content">
+              <strong>Dica:</strong> Quando em dúvida, use <strong>parênteses ( )</strong>! 
+              Eles tornam o código mais legível e deixam a intenção clara, mesmo que não sejam necessários.
+            </div>
+          </div>
+
           <div class="code-example">
             <div class="code-header">
               <span class="code-label">== vs === (Importante!)</span>
@@ -554,14 +1029,14 @@ if (idade >= 18 && temCNH) {
             <pre><code class="language-javascript">const diaSemana = 3;
 let nomeDia;
 
-switch (diaSemana) {
+switch (diaSemana) {       <span class="comment">// switch compara diaSemana com cada case</span>
     case 1:
         nomeDia = "Segunda-feira";
-        break;
+        break;             <span class="comment">// break impede de executar os cases seguintes</span>
     case 2:
         nomeDia = "Terça-feira";
         break;
-    case 3:
+    case 3:                <span class="comment">// ← diaSemana === 3, este case será executado</span>
         nomeDia = "Quarta-feira";
         break;
     case 4:
@@ -571,10 +1046,10 @@ switch (diaSemana) {
         nomeDia = "Sexta-feira";
         break;
     case 6:
-    case 7:
+    case 7:                <span class="comment">// dois cases sem break = ambos executam o mesmo bloco</span>
         nomeDia = "Fim de semana! 🎉";
         break;
-    default:
+    default:               <span class="comment">// executado se nenhum case casar</span>
         nomeDia = "Dia inválido";
 }
 
@@ -593,10 +1068,10 @@ console.log(nomeDia); <span class="comment">// "Quarta-feira"</span></code></pre
             <div class="loop-type">
               <h4>for</h4>
               <p>Quando sabe quantas vezes repetir</p>
-              <pre><code>for (let i = 0; i < 5; i++) {
+              <pre><code>for (let i = 0; i < 5; i++) {  <span class="comment">// i=0: início; i&lt;5: condição; i++: passo</span>
     console.log(i);
 }
-<span class="comment">// 0, 1, 2, 3, 4</span></code></pre>
+<span class="comment">// Saída: 0, 1, 2, 3, 4</span></code></pre>
             </div>
             <div class="loop-type">
               <h4>for...of</h4>
@@ -812,6 +1287,146 @@ const maisCaro = produtos.reduce((max, p) =>
     p.preco > max.preco ? p : max
 );
 <span class="comment">// {nome: "Tênis", preco: 200, ...}</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Objetos -->
+    <section id="objetos" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">🧩 Objetos</span>
+          <h2 class="section-title">Objetos &amp; Sintaxe Moderna</h2>
+          <p class="section-description">
+            Objetos guardam dados em pares chave/valor. A sintaxe moderna (ES6+)
+            deixa o trabalho com eles muito mais limpo.
+          </p>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📦</span>
+            Objetos: o básico
+          </h3>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">JavaScript</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript">const usuario = {
+    nome: "Ana",
+    idade: 30,
+    saudar() {                       <span class="comment">// método (função no objeto)</span>
+        return `Oi, sou ${this.nome}`;
+    }
+};
+
+usuario.nome;          <span class="comment">// "Ana" (notação ponto)</span>
+usuario["idade"];      <span class="comment">// 30 (notação colchete)</span>
+usuario.email = "a@x.com"; <span class="comment">// adiciona propriedade</span>
+usuario.saudar();      <span class="comment">// "Oi, sou Ana"</span>
+
+Object.keys(usuario);    <span class="comment">// ["nome", "idade", ...]</span>
+Object.values(usuario);  <span class="comment">// ["Ana", 30, ...]</span></code></pre>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">🎁</span>
+            Destructuring (desestruturação)
+          </h3>
+          <p class="topic-description">
+            Extraia valores de objetos e arrays direto para variáveis.
+          </p>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">JavaScript</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// De objeto</span>
+const { nome, idade } = usuario;
+console.log(nome);  <span class="comment">// "Ana"</span>
+
+<span class="comment">// Com valor padrão e renomeando</span>
+const { email = "sem email", nome: nomeUsuario } = usuario;
+
+<span class="comment">// De array (por posição)</span>
+const [primeiro, segundo] = ["a", "b", "c"];
+console.log(primeiro); <span class="comment">// "a"</span>
+
+<span class="comment">// Muito usado em parâmetros de função</span>
+function exibir({ nome, idade }) {
+    return `${nome}, ${idade} anos`;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">✨</span>
+            Spread &amp; Rest (...)
+          </h3>
+          <p class="topic-description">
+            O mesmo <code>...</code> "espalha" valores ou "junta" vários em um.
+          </p>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">JavaScript</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// SPREAD: copiar/combinar (sem alterar o original)</span>
+const arr = [1, 2, 3];
+const copia = [...arr, 4];        <span class="comment">// [1, 2, 3, 4]</span>
+
+const base = { nome: "Ana", idade: 30 };
+const novo = { ...base, idade: 31 }; <span class="comment">// sobrescreve idade</span>
+
+<span class="comment">// REST: juntar o "resto" em um array</span>
+function somar(...numeros) {
+    return numeros.reduce((a, b) => a + b, 0);
+}
+somar(1, 2, 3, 4); <span class="comment">// 10</span></code></pre>
+          </div>
+          <div class="callout callout-tip">
+            <span class="callout-icon">💡</span>
+            <div class="callout-body">
+              <strong>Imutabilidade</strong>
+              Espalhar com <code>...</code> cria uma cópia nova em vez de
+              alterar o original — padrão essencial em React e em código moderno.
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">💬</span>
+            Template Literals
+          </h3>
+          <p class="topic-description">
+            Strings com crases permitem interpolar variáveis e quebrar linhas.
+          </p>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">JavaScript</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript">const nome = "Ana";
+const idade = 30;
+
+<span class="comment">// Interpolação com ${}</span>
+const msg = `${nome} tem ${idade} anos`;
+
+<span class="comment">// Múltiplas linhas, sem \n</span>
+const html = `
+    &lt;div&gt;
+        &lt;h1&gt;${nome}&lt;/h1&gt;
+    &lt;/div&gt;
+`;
+
+<span class="comment">// Pode conter expressões</span>
+const status = `Maior de idade: ${idade >= 18 ? "Sim" : "Não"}`;</code></pre>
           </div>
         </div>
       </div>
@@ -1055,6 +1670,71 @@ buscarUsuario("octocat");</code></pre>
       </div>
     </section>
 
+    <!-- Seção: Módulos -->
+    <section id="modulos" class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge js-badge">📦 Módulos</span>
+          <h2 class="section-title">Módulos ES6 (import / export)</h2>
+          <p class="section-description">
+            Em vez de um arquivo gigante, divida o código em arquivos que
+            exportam e importam funções entre si.
+          </p>
+        </div>
+
+        <div class="topic-card">
+          <h3 class="topic-title">
+            <span class="topic-icon">📤</span>
+            Exportar e importar
+          </h3>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">matematica.js</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Export nomeado (vários por arquivo)</span>
+export function somar(a, b) { return a + b; }
+export const PI = 3.14;
+
+<span class="comment">// Export default (um por arquivo)</span>
+export default function multiplicar(a, b) { return a * b; }</code></pre>
+          </div>
+          <div class="code-example">
+            <div class="code-header">
+              <span class="code-label">app.js</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+            </div>
+            <pre><code class="language-javascript"><span class="comment">// Nomeados vêm entre chaves; o default, sem chaves</span>
+import multiplicar, { somar, PI } from "./matematica.js";
+
+somar(2, 3);       <span class="comment">// 5</span>
+multiplicar(2, 3); <span class="comment">// 6</span>
+
+<span class="comment">// Importar tudo num objeto</span>
+import * as mat from "./matematica.js";
+mat.somar(1, 1);</code></pre>
+          </div>
+          <div class="callout callout-info">
+            <span class="callout-icon">🌐</span>
+            <div class="callout-body">
+              <strong>No navegador</strong>
+              Para usar <code>import</code> no HTML, marque o script como módulo:
+              <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code>.
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">🔗</span>
+          <div class="callout-body">
+            <strong>É a base de tudo</strong>
+            React, Vue, Node — todos usam módulos. Dominar
+            <code>import/export</code> é pré-requisito para qualquer framework.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Seção: Dicas e Boas Práticas -->
     <section id="dicas" class="section">
       <div class="container">
@@ -1136,7 +1816,7 @@ buscarUsuario("octocat");</code></pre>
           <p>Aprenda desenvolvimento web de forma interativa e divertida.</p>
           <div class="footer-links">
             <a href="index.html">HTML</a>
-            <a href="index.html#css">CSS</a>
+            <a href="css.html">CSS</a>
             <a href="javascript.html">JavaScript</a>
             <a href="git.html">Git</a>
             <a href="http.html">HTTP</a>
@@ -1154,9 +1834,8 @@ buscarUsuario("octocat");</code></pre>
     </button>
 
     <!-- Scripts -->
-    <script src="js/utils.js"></script>
+    <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
-    <script src="js/achievements.js"></script>
     <script>
       // Demo Event Listeners
       document.addEventListener("DOMContentLoaded", function () {
@@ -1183,6 +1862,22 @@ buscarUsuario("octocat");</code></pre>
           });
         }
       });
+    </script>
+    <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script>
+    // Highlight only clean code blocks (no custom comment spans)
+    document.querySelectorAll('code[class*="language-"]').forEach(function(el) {
+      if (!el.querySelector('.comment, .js-comment')) {
+        Prism.highlightElement(el);
+      }
+    });
     </script>
   </body>
 </html>

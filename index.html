@@ -1,56 +1,253 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DevStudy - Aprenda HTML, CSS & JavaScript</title>
+    <meta
+      name="description"
+      content="DevStudy: plataforma gratuita e interativa para aprender desenvolvimento web do zero — HTML, CSS, JavaScript, TypeScript, React, Vue, Node.js, Git e mais."
+    />
+    <meta property="og:title" content="DevStudy - Plataforma de Estudos para Devs" />
+    <meta
+      property="og:description"
+      content="Aprenda desenvolvimento web do zero ao avançado com exemplos práticos, quiz interativo e uma trilha de estudos."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/editor-advanced.css" />
-    <link rel="stylesheet" href="css/achievements.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/advanced-navigation.css" />
+    <link rel="stylesheet" href="css/mobile-enhanced.css" />
+    <link rel="stylesheet" href="css/animations.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
   </head>
   <body>
-    <!-- Header com navegação -->
-    <header class="header">
-      <nav class="navbar">
-        <div class="logo">
-          <span class="logo-icon">&#60;/&#62;</span>
+    <!-- Header com navegação avançada -->
+    <header class="header" role="banner">
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="#home" class="logo" aria-label="DevStudy - Página inicial">
+          <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
           <span class="logo-text">DevStudy</span>
+        </a>
+
+        <!-- Busca Global -->
+        <div class="search-container">
+          <button class="search-toggle" id="searchToggle" aria-label="Abrir busca">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input 
+                type="search" 
+                id="globalSearch" 
+                placeholder="Buscar conteúdo... (Ctrl+K)"
+                aria-label="Campo de busca"
+                autocomplete="off"
+              />
+              <button class="search-close" id="searchClose" aria-label="Fechar busca">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
         </div>
-        <ul class="nav-links">
-          <li><a href="#home" class="nav-link active">Início</a></li>
-          <li><a href="#html" class="nav-link">HTML</a></li>
-          <li><a href="#css" class="nav-link">CSS</a></li>
-          <li>
-            <a href="javascript.html" class="nav-link js-link">JavaScript</a>
-          </li>
-          <li><a href="git.html" class="nav-link git-link">Git</a></li>
-          <li><a href="http.html" class="nav-link http-link">HTTP</a></li>
+
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="#home" class="nav-link active" role="menuitem">Início</a></li>
           
+          <!-- HTML com mega menu -->
+          <li class="nav-item-dropdown" role="none">
+            <a href="#html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              HTML
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Fundamentos</h4>
+                  <a href="#html-estrutura" role="menuitem">Estrutura Básica</a>
+                  <a href="#html-texto" role="menuitem">Tags de Texto</a>
+                  <a href="#html-listas" role="menuitem">Listas</a>
+                  <a href="#html-links" role="menuitem">Links e Imagens</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Formulários</h4>
+                  <a href="#html-formularios" role="menuitem">Inputs</a>
+                  <a href="#html-formularios" role="menuitem">Validação</a>
+                  <a href="#html-formularios" role="menuitem">Elementos de Formulário</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Semântica</h4>
+                  <a href="#html-semantica" role="menuitem">HTML5 Semântico</a>
+                  <a href="acessibilidade.html" role="menuitem">Acessibilidade</a>
+                  <a href="#html-semantica" role="menuitem">SEO</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- CSS com mega menu -->
+          <li class="nav-item-dropdown" role="none">
+            <a href="css.html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              CSS
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Básico</h4>
+                  <a href="css.html#css-seletores" role="menuitem">Seletores</a>
+                  <a href="css.html#css-boxmodel" role="menuitem">Box Model</a>
+                  <a href="css.html#css-cores" role="menuitem">Cores e Tipografia</a>
+                  <a href="css.html#css-unidades" role="menuitem">Unidades</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Layout</h4>
+                  <a href="css.html#css-flexbox" role="menuitem">Flexbox</a>
+                  <a href="css.html#css-grid" role="menuitem">Grid</a>
+                  <a href="css.html#css-position" role="menuitem">Position</a>
+                  <a href="css.html#css-display" role="menuitem">Display</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Avançado</h4>
+                  <a href="css.html#css-animacoes" role="menuitem">Animações</a>
+                  <a href="css.html#css-animacoes" role="menuitem">Transitions</a>
+                  <a href="css.html#css-responsivo" role="menuitem">Responsivo</a>
+                  <a href="css.html#css-variaveis" role="menuitem">Variáveis CSS</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none">
+            <a href="javascript.html" class="nav-link js-link" role="menuitem">JavaScript</a>
+          </li>
+          
+          <!-- Linguagens & Frameworks -->
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Linguagens &amp; Frameworks
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Linguagens</h4>
+                  <a href="javascript.html" role="menuitem">⚡ JavaScript</a>
+                  <a href="typescript.html" role="menuitem">🔷 TypeScript</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Front-end</h4>
+                  <a href="react.html" role="menuitem">⚛️ React</a>
+                  <a href="vuejs.html" role="menuitem">💚 Vue.js</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Back-end</h4>
+                  <a href="backend.html" role="menuitem">🟢 Node.js</a>
+                  <a href="postgresql.html" role="menuitem">🐘 PostgreSQL</a>
+                  <a href="apis.html" role="menuitem">🌐 APIs &amp; Fetch</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
+          
+          <!-- Recursos -->
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Recursos
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Aprender</h4>
+                  <a href="roadmap.html" role="menuitem">🗺️ Trilha de Estudos</a>
+                  <a href="quiz.html" role="menuitem">🧠 Quiz Interativo</a>
+                  <a href="glossario.html" role="menuitem">📖 Glossário</a>
+                  <a href="terminal.html" role="menuitem">⌨️ Terminal &amp; npm</a>
+                  <a href="acessibilidade.html" role="menuitem">♿ Acessibilidade</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Ferramentas</h4>
+                  <a href="cheatsheets.html" role="menuitem">📋 Cheat Sheets</a>
+                  <a href="erros-comuns.html" role="menuitem">🐛 Erros Comuns</a>
+                  <a href="topicos.html" role="menuitem">📚 Tópicos</a>
+                  <a href="http.html" role="menuitem">🌐 HTTP</a>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          aria-label="Alternar tema"
-        >
-          <span class="sun-icon">☀️</span>
-          <span class="moon-icon">🌙</span>
-        </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Alternar entre tema claro e escuro"
+            title="Alternar tema (T)"
+          >
+            <span class="sun-icon" aria-hidden="true">☀️</span>
+            <span class="moon-icon" aria-hidden="true">🌙</span>
+          </button>
+          
+          <button 
+            class="bookmark-toggle" 
+            id="bookmarkToggle" 
+            aria-label="Meus favoritos"
+            title="Favoritos (B)"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 2h10a1 1 0 0 1 1 1v16l-6-4-6 4V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="bookmark-count" id="bookmarkCount">0</span>
+          </button>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </nav>
+
+      <!-- Progress Bar -->
+      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
     </header>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Skip to main content (accessibility) -->
+    <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
+
     <!-- Hero Section -->
+    <main>
     <section id="home" class="hero">
-      <div class="hero-content">
+      <div id="main-content" class="hero-content">
         <div class="hero-badge">🚀 Aprenda do Zero ao Avançado</div>
         <h1 class="hero-title">
           Domine <span class="highlight">HTML</span>,
@@ -60,11 +257,11 @@
         <p class="hero-description">
           Guia completo e interativo para você aprender desenvolvimento web.
           Exemplos práticos, explicações claras e exercícios para fixar o
-          conteúdo. Agora com sistema de conquistas e gamificação!
+          conteúdo.
         </p>
         <div class="hero-buttons">
           <a href="#html" class="btn btn-primary">Começar com HTML</a>
-          <a href="#css" class="btn btn-secondary">Explorar CSS</a>
+          <a href="css.html" class="btn btn-secondary">Explorar CSS</a>
           <a href="javascript.html" class="btn btn-js">Aprender JavaScript</a>
         </div>
         <div class="hero-stats">
@@ -161,7 +358,7 @@
         </div>
 
         <!-- Estrutura Básica -->
-        <div class="topic-card">
+        <div class="topic-card" id="html-estrutura">
           <h3 class="topic-title">
             <span class="topic-icon">🏗️</span>
             Estrutura Básica do HTML
@@ -187,7 +384,7 @@
         </div>
 
         <!-- Tags de Texto -->
-        <div class="topic-card">
+        <div class="topic-card" id="html-texto">
           <h3 class="topic-title">
             <span class="topic-icon">📝</span>
             Tags de Texto
@@ -274,19 +471,19 @@
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-html">&lt;h1&gt;Título Principal&lt;/h1&gt;
-&lt;h2&gt;Subtítulo&lt;/h2&gt;
-&lt;h3&gt;Título de Seção&lt;/h3&gt;
+            <pre><code class="language-html">&lt;h1&gt;Título Principal&lt;/h1&gt;   <span class="comment">← Maior título da página (use só 1 por página)</span>
+&lt;h2&gt;Subtítulo&lt;/h2&gt;          <span class="comment">← Subtítulo (nível 2)</span>
+&lt;h3&gt;Título de Seção&lt;/h3&gt;    <span class="comment">← Título de seção (nível 3, h4-h6 seguem a mesma lógica)</span>
 
-&lt;p&gt;Este é um parágrafo com &lt;strong&gt;texto importante&lt;/strong&gt; 
-   e &lt;em&gt;texto com ênfase&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Este é um parágrafo com &lt;strong&gt;texto importante&lt;/strong&gt;   <span class="comment">← strong = negrito semântico</span>
+   e &lt;em&gt;texto com ênfase&lt;/em&gt;.&lt;/p&gt;                           <span class="comment">← em = itálico semântico</span>
 
-&lt;p&gt;Fórmula da água: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
-&lt;p&gt;Matemática: x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt; = z&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Fórmula da água: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;                       <span class="comment">← sub = subscrito (abaixo)</span>
+&lt;p&gt;Matemática: x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt; = z&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt; <span class="comment">← sup = sobrescrito (acima)</span>
 
-&lt;blockquote&gt;
+&lt;blockquote&gt;                  <span class="comment">← Citação longa com destaque visual</span>
     "A única maneira de fazer um ótimo trabalho é amar o que você faz."
-    &lt;cite&gt;— Steve Jobs&lt;/cite&gt;
+    &lt;cite&gt;— Steve Jobs&lt;/cite&gt; <span class="comment">← cite = fonte/autor da citação</span>
 &lt;/blockquote&gt;</code></pre>
           </div>
 
@@ -318,7 +515,7 @@
         </div>
 
         <!-- Tags Semânticas -->
-        <div class="topic-card highlight-card">
+        <div class="topic-card highlight-card" id="html-semantica">
           <h3 class="topic-title">
             <span class="topic-icon">🎯</span>
             Tags Semânticas (HTML5)
@@ -415,8 +612,8 @@
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-html">&lt;header&gt;
-    &lt;nav&gt;
+            <pre><code class="language-html">&lt;header&gt;                            <span class="comment">← Cabeçalho: logo, navegação, busca</span>
+    &lt;nav&gt;                           <span class="comment">← nav = bloco de navegação principal</span>
         &lt;a href="#"&gt;Logo&lt;/a&gt;
         &lt;ul&gt;
             &lt;li&gt;&lt;a href="#"&gt;Início&lt;/a&gt;&lt;/li&gt;
@@ -426,29 +623,29 @@
     &lt;/nav&gt;
 &lt;/header&gt;
 
-&lt;main&gt;
-    &lt;article&gt;
+&lt;main&gt;                              <span class="comment">← main = conteúdo principal (único na página)</span>
+    &lt;article&gt;                       <span class="comment">← article = conteúdo autônomo (blog, notícia)</span>
         &lt;h1&gt;Título do Artigo&lt;/h1&gt;
-        &lt;time datetime="2026-02-17"&gt;17 de Fevereiro, 2026&lt;/time&gt;
-        
-        &lt;section&gt;
+        &lt;time datetime="2026-02-17"&gt;17 de Fevereiro, 2026&lt;/time&gt;  <span class="comment">← datetime = formato legível por máquina</span>
+
+        &lt;section&gt;                   <span class="comment">← section = seção temática do artigo</span>
             &lt;h2&gt;Introdução&lt;/h2&gt;
             &lt;p&gt;Conteúdo da seção...&lt;/p&gt;
         &lt;/section&gt;
-        
-        &lt;figure&gt;
-            &lt;img src="imagem.jpg" alt="Descrição"&gt;
-            &lt;figcaption&gt;Legenda da imagem&lt;/figcaption&gt;
+
+        &lt;figure&gt;                    <span class="comment">← figure = agrupa imagem + legenda</span>
+            &lt;img src="imagem.jpg" alt="Descrição"&gt;  <span class="comment">← alt obrigatório para acessibilidade</span>
+            &lt;figcaption&gt;Legenda da imagem&lt;/figcaption&gt;  <span class="comment">← legenda visível da figura</span>
         &lt;/figure&gt;
     &lt;/article&gt;
-    
-    &lt;aside&gt;
+
+    &lt;aside&gt;                         <span class="comment">← aside = conteúdo lateral/relacionado</span>
         &lt;h3&gt;Artigos Relacionados&lt;/h3&gt;
         &lt;ul&gt;...&lt;/ul&gt;
     &lt;/aside&gt;
 &lt;/main&gt;
 
-&lt;footer&gt;
+&lt;footer&gt;                            <span class="comment">← footer = rodapé: copyright, links, contato</span>
     &lt;p&gt;&copy; 2026 Meu Site. Todos os direitos reservados.&lt;/p&gt;
 &lt;/footer&gt;</code></pre>
           </div>
@@ -467,7 +664,7 @@
         </div>
 
         <!-- Tags de Links e Mídia -->
-        <div class="topic-card">
+        <div class="topic-card" id="html-links">
           <h3 class="topic-title">
             <span class="topic-icon">🔗</span>
             Links, Imagens e Mídia
@@ -537,7 +734,7 @@
         </div>
 
         <!-- Listas -->
-        <div class="topic-card">
+        <div class="topic-card" id="html-listas">
           <h3 class="topic-title">
             <span class="topic-icon">📋</span>
             Listas
@@ -646,7 +843,7 @@
         </div>
 
         <!-- Formulários -->
-        <div class="topic-card">
+        <div class="topic-card" id="html-formularios">
           <h3 class="topic-title">
             <span class="topic-icon">📝</span>
             Formulários
@@ -703,40 +900,40 @@
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-html">&lt;form action="/enviar" method="POST"&gt;
-    &lt;fieldset&gt;
-        &lt;legend&gt;Dados Pessoais&lt;/legend&gt;
-        
-        &lt;label for="nome"&gt;Nome:&lt;/label&gt;
-        &lt;input type="text" id="nome" name="nome" required&gt;
-        
+            <pre><code class="language-html">&lt;form action="/enviar" method="POST"&gt;  <span class="comment">← action=URL destino, method=GET ou POST</span>
+    &lt;fieldset&gt;                          <span class="comment">← agrupa campos relacionados visualmente</span>
+        &lt;legend&gt;Dados Pessoais&lt;/legend&gt; <span class="comment">← título do grupo de campos</span>
+
+        &lt;label for="nome"&gt;Nome:&lt;/label&gt; <span class="comment">← for="id" vincula o label ao input</span>
+        &lt;input type="text" id="nome" name="nome" required&gt;  <span class="comment">← required = obrigatório</span>
+
         &lt;label for="email"&gt;Email:&lt;/label&gt;
-        &lt;input type="email" id="email" name="email" required&gt;
-        
+        &lt;input type="email" id="email" name="email" required&gt;  <span class="comment">← valida formato de e-mail</span>
+
         &lt;label for="senha"&gt;Senha:&lt;/label&gt;
-        &lt;input type="password" id="senha" name="senha" minlength="8"&gt;
-        
+        &lt;input type="password" id="senha" name="senha" minlength="8"&gt;  <span class="comment">← esconde o texto, mín. 8 chars</span>
+
         &lt;label for="data"&gt;Data de Nascimento:&lt;/label&gt;
-        &lt;input type="date" id="data" name="data"&gt;
-        
+        &lt;input type="date" id="data" name="data"&gt;  <span class="comment">← abre seletor de data nativo</span>
+
         &lt;label for="cidade"&gt;Cidade:&lt;/label&gt;
-        &lt;select id="cidade" name="cidade"&gt;
-            &lt;option value=""&gt;Selecione...&lt;/option&gt;
+        &lt;select id="cidade" name="cidade"&gt;           <span class="comment">← lista suspensa (dropdown)</span>
+            &lt;option value=""&gt;Selecione...&lt;/option&gt;   <span class="comment">← value="" = opção padrão vazia</span>
             &lt;option value="sp"&gt;São Paulo&lt;/option&gt;
             &lt;option value="rj"&gt;Rio de Janeiro&lt;/option&gt;
         &lt;/select&gt;
-        
+
         &lt;label&gt;
-            &lt;input type="checkbox" name="termos"&gt;
+            &lt;input type="checkbox" name="termos"&gt;    <span class="comment">← checkbox = caixa de marcação</span>
             Aceito os termos de uso
         &lt;/label&gt;
-        
+
         &lt;label for="bio"&gt;Biografia:&lt;/label&gt;
-        &lt;textarea id="bio" name="bio" rows="4"&gt;&lt;/textarea&gt;
+        &lt;textarea id="bio" name="bio" rows="4"&gt;&lt;/textarea&gt;  <span class="comment">← rows = linhas visíveis</span>
     &lt;/fieldset&gt;
-    
-    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
-    &lt;button type="reset"&gt;Limpar&lt;/button&gt;
+
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;  <span class="comment">← envia os dados do formulário</span>
+    &lt;button type="reset"&gt;Limpar&lt;/button&gt;   <span class="comment">← apaga todos os campos</span>
 &lt;/form&gt;</code></pre>
           </div>
 
@@ -886,7 +1083,7 @@
         </div>
 
         <!-- Sintaxe CSS -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-sintaxe">
           <h3 class="topic-title">
             <span class="topic-icon">✍️</span>
             Sintaxe do CSS
@@ -1049,7 +1246,7 @@
         </div>
 
         <!-- Classes e IDs -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-seletores">
           <h3 class="topic-title">
             <span class="topic-icon">🏷️</span>
             Classes vs IDs
@@ -1097,7 +1294,7 @@
         </div>
 
         <!-- Cores -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-cores">
           <h3 class="topic-title">
             <span class="topic-icon">🌈</span>
             Cores no CSS
@@ -1305,7 +1502,7 @@ text-shadow: 2px 2px 4px rgba(0,0,0,0.3);</code></pre>
         </div>
 
         <!-- Box Model -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-boxmodel">
           <h3 class="topic-title">
             <span class="topic-icon">📦</span>
             Box Model (Modelo de Caixa)
@@ -1386,7 +1583,7 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
         </div>
 
         <!-- Display -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-display">
           <h3 class="topic-title">
             <span class="topic-icon">📐</span>
             Display - Comportamento do Elemento
@@ -1433,7 +1630,7 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
         </div>
 
         <!-- Flexbox -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-flexbox">
           <h3 class="topic-title">
             <span class="topic-icon">🧩</span>
             Display: Flex (Flexbox)
@@ -1592,7 +1789,7 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
         </div>
 
         <!-- CSS Grid -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-grid">
           <h3 class="topic-title">
             <span class="topic-icon">🔲</span>
             Display: Grid (CSS Grid)
@@ -1692,7 +1889,7 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
         </div>
 
         <!-- Position -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-position">
           <h3 class="topic-title">
             <span class="topic-icon">📍</span>
             Position - Posicionamento
@@ -1750,11 +1947,11 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-css">/* Relative - move em relação a si mesmo */
+            <pre><code class="language-css">/* Relative - move em relação à posição original sem sair do fluxo */
 .relative {
     position: relative;
-    top: 20px;
-    left: 10px;
+    top: 20px;                   <span class="comment">/* Desloca 20px para baixo */</span>
+    left: 10px;                  <span class="comment">/* Desloca 10px para direita */</span>
 }
 
 /* Absolute - posição exata dentro do pai */
@@ -1785,7 +1982,7 @@ box-sizing: border-box;             <span class="comment">/* Inclui padding/bord
         </div>
 
         <!-- Unidades CSS -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-unidades">
           <h3 class="topic-title">
             <span class="topic-icon">📏</span>
             Unidades de Medida
@@ -1964,7 +2161,7 @@ input::placeholder {
         </div>
 
         <!-- Transitions e Animations -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-animacoes">
           <h3 class="topic-title">
             <span class="topic-icon">🎬</span>
             Transições e Animações
@@ -1978,19 +2175,19 @@ input::placeholder {
               </button>
             </div>
             <pre><code class="language-css">.button {
-    background: blue;
-    transition: all 0.3s ease;      <span class="comment">/* Propriedade, duração, curva */</span>
-    
+    background: blue;               <span class="comment">/* Cor inicial */</span>
+    transition: all 0.3s ease;      <span class="comment">/* Shorthand: propriedade, duração, curva */</span>
+
     /* Ou propriedades separadas */
-    transition-property: background, transform;
-    transition-duration: 0.3s;
-    transition-timing-function: ease-in-out;
-    transition-delay: 0s;
+    transition-property: background, transform;  <span class="comment">/* Quais props animar */</span>
+    transition-duration: 0.3s;      <span class="comment">/* Duração da transição */</span>
+    transition-timing-function: ease-in-out;     <span class="comment">/* Curva: ease, linear, cubic-bezier */</span>
+    transition-delay: 0s;           <span class="comment">/* Espera antes de iniciar */</span>
 }
 
 .button:hover {
-    background: purple;
-    transform: scale(1.1);
+    background: purple;             <span class="comment">/* Animado pelo transition */</span>
+    transform: scale(1.1);          <span class="comment">/* Aumenta 10% com transição suave */</span>
 }</code></pre>
           </div>
 
@@ -2008,30 +2205,30 @@ input::placeholder {
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-css">/* Definir a animação */
+            <pre><code class="language-css">/* Definir a animação com @keyframes */
 @keyframes pulse {
     0% {
-        transform: scale(1);
+        transform: scale(1);        /* Tamanho normal no início */
     }
     50% {
-        transform: scale(1.1);
+        transform: scale(1.1);      /* 110% no meio */
     }
     100% {
-        transform: scale(1);
+        transform: scale(1);        /* Volta ao normal no fim */
     }
 }
 
-/* Aplicar a animação */
+/* Aplicar a animação ao elemento */
 .element {
-    animation: pulse 2s ease-in-out infinite;
-    
+    animation: pulse 2s ease-in-out infinite;  /* Shorthand completo */
+
     /* Ou propriedades separadas */
-    animation-name: pulse;
-    animation-duration: 2s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    animation-fill-mode: forwards;
+    animation-name: pulse;              /* Nome do @keyframes */
+    animation-duration: 2s;            /* Duração de um ciclo */
+    animation-timing-function: ease-in-out; /* Curva de aceleração */
+    animation-iteration-count: infinite;    /* Repetições: número ou infinite */
+    animation-direction: alternate;     /* alternate = vai e volta */
+    animation-fill-mode: forwards;      /* Mantém o estado final após terminar */
 }</code></pre>
           </div>
 
@@ -2075,8 +2272,8 @@ transform: rotate(-90deg);          <span class="comment">/* Gira contra-relógi
 transform: skewX(10deg);            <span class="comment">/* Inclina horizontalmente */</span>
 transform: skew(10deg, 5deg);       <span class="comment">/* Inclina X e Y */</span>
 
-/* Múltiplas transformações */
-transform: translate(50px, 0) rotate(45deg) scale(1.2);
+/* Múltiplas transformações (aplicadas da direita para esquerda) */
+transform: translate(50px, 0) rotate(45deg) scale(1.2);  <span class="comment">/* Move → Gira → Escala */</span>
 
 /* Ponto de origem */
 transform-origin: center;           <span class="comment">/* center, top left, 50% 50% */</span></code></pre>
@@ -2092,7 +2289,7 @@ transform-origin: center;           <span class="comment">/* center, top left, 5
         </div>
 
         <!-- Media Queries -->
-        <div class="topic-card highlight-card css-highlight">
+        <div class="topic-card highlight-card css-highlight" id="css-responsivo">
           <h3 class="topic-title">
             <span class="topic-icon">📱</span>
             Media Queries (Responsividade)
@@ -2157,7 +2354,7 @@ transform-origin: center;           <span class="comment">/* center, top left, 5
         </div>
 
         <!-- Variáveis CSS -->
-        <div class="topic-card">
+        <div class="topic-card" id="css-variaveis">
           <h3 class="topic-title">
             <span class="topic-icon">🎛️</span>
             Variáveis CSS (Custom Properties)
@@ -2170,31 +2367,31 @@ transform-origin: center;           <span class="comment">/* center, top left, 5
                 📋 Copiar
               </button>
             </div>
-            <pre><code class="language-css">/* Definir variáveis (geralmente no :root) */
+            <pre><code class="language-css">/* Definir variáveis no :root = disponível em toda a página */
 :root {
-    --cor-primaria: #667eea;
-    --cor-secundaria: #764ba2;
-    --cor-texto: #333;
-    --espacamento: 1rem;
-    --borda-radius: 8px;
-    --sombra: 0 4px 6px rgba(0,0,0,0.1);
+    --cor-primaria: #667eea;        /* Cor principal do tema */
+    --cor-secundaria: #764ba2;      /* Cor de destaque/hover */
+    --cor-texto: #333;              /* Cor padrão de texto */
+    --espacamento: 1rem;            /* Espaçamento base (16px) */
+    --borda-radius: 8px;            /* Arredondamento padrão */
+    --sombra: 0 4px 6px rgba(0,0,0,0.1); /* Sombra sutil */
 }
 
-/* Usar variáveis */
+/* Usar variáveis com var() */
 .button {
-    background: var(--cor-primaria);
+    background: var(--cor-primaria);     /* Referencia a variável */
     color: white;
-    padding: var(--espacamento);
-    border-radius: var(--borda-radius);
+    padding: var(--espacamento);         /* 1rem do :root */
+    border-radius: var(--borda-radius);  /* 8px do :root */
     box-shadow: var(--sombra);
 }
 
 .button:hover {
-    background: var(--cor-secundaria);
+    background: var(--cor-secundaria);   /* Basta mudar o :root para recolorir tudo */
 }
 
 /* Variável com fallback */
-color: var(--cor-inexistente, black);  <span class="comment">/* Usa black se não existir */</span></code></pre>
+color: var(--cor-inexistente, black);  <span class="comment">/* Usa black se a variável não existir */</span></code></pre>
           </div>
 
           <div class="variables-demo">
@@ -2387,6 +2584,125 @@ button:hover {
       </div>
     </section>
 
+    <!-- Seção: Frameworks e Bibliotecas -->
+    <section class="section bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">⚛️ Frameworks</span>
+          <h2 class="section-title">Aprenda Frameworks Populares</h2>
+          <p class="section-description">
+            Depois de dominar JavaScript, explore frameworks e bibliotecas
+            modernas para desenvolvimento frontend.
+          </p>
+        </div>
+
+        <div
+          class="frameworks-grid"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+          "
+        >
+          <!-- React Card -->
+          <div
+            class="framework-card"
+            style="
+              background: linear-gradient(
+                135deg,
+                rgba(97, 218, 251, 0.1),
+                rgba(33, 161, 196, 0.05)
+              );
+              padding: 2rem;
+              border-radius: 12px;
+              border: 1px solid rgba(97, 218, 251, 0.3);
+              transition: all 0.3s ease;
+            "
+          >
+            <div style="font-size: 3rem; margin-bottom: 1rem">⚛️</div>
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: #61dafb">
+              React
+            </h3>
+            <p style="margin-bottom: 1.5rem; line-height: 1.6">
+              Biblioteca JavaScript para construir interfaces de usuário com
+              componentes reutilizáveis e estado reativo.
+            </p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem">
+              <li style="padding: 0.5rem 0">✓ Componentes e Props</li>
+              <li style="padding: 0.5rem 0">✓ Hooks (useState, useEffect)</li>
+              <li style="padding: 0.5rem 0">✓ Virtual DOM</li>
+              <li style="padding: 0.5rem 0">✓ JSX</li>
+            </ul>
+            <a
+              href="react.html"
+              class="btn"
+              style="
+                display: inline-block;
+                padding: 0.75rem 1.5rem;
+                background: linear-gradient(135deg, #61dafb, #21a1c4);
+                color: #1a1a1a;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+              "
+            >
+              Aprender React →
+            </a>
+          </div>
+
+          <!-- Vue.js Card -->
+          <div
+            class="framework-card"
+            style="
+              background: linear-gradient(
+                135deg,
+                rgba(66, 184, 131, 0.1),
+                rgba(53, 73, 94, 0.05)
+              );
+              padding: 2rem;
+              border-radius: 12px;
+              border: 1px solid rgba(66, 184, 131, 0.3);
+              transition: all 0.3s ease;
+            "
+          >
+            <div style="font-size: 3rem; margin-bottom: 1rem">💚</div>
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: #42b883">
+              Vue.js
+            </h3>
+            <p style="margin-bottom: 1.5rem; line-height: 1.6">
+              Framework progressivo para construir interfaces de usuário de
+              forma incremental e intuitiva.
+            </p>
+            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem">
+              <li style="padding: 0.5rem 0">✓ Templates Declarativos</li>
+              <li style="padding: 0.5rem 0">✓ Composition API</li>
+              <li style="padding: 0.5rem 0">✓ Reatividade</li>
+              <li style="padding: 0.5rem 0">✓ Single File Components</li>
+            </ul>
+            <a
+              href="vuejs.html"
+              class="btn"
+              style="
+                display: inline-block;
+                padding: 0.75rem 1.5rem;
+                background: linear-gradient(135deg, #42b883, #35495e);
+                color: #ffffff;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+              "
+            >
+              Aprender Vue.js →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
       <div class="container">
@@ -2401,29 +2717,181 @@ button:hover {
       </div>
     </footer>
 
+    <!-- Quick Access Sidebar -->
+    <aside class="quick-access-sidebar" id="quickAccessSidebar" role="complementary" aria-label="Acesso rápido">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Alternar barra lateral" title="Atalhos (S)">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M3 3h14M3 7h14M3 11h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      
+      <div class="sidebar-content" id="sidebarContent">
+        <div class="sidebar-header">
+          <h3>Índice</h3>
+          <button class="sidebar-close" id="sidebarClose" aria-label="Fechar barra lateral">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab active" data-tab="toc" aria-label="Tabela de conteúdos">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M5 4h8M5 8h8M5 12h8M2 4h.01M2 8h.01M2 12h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Índice
+          </button>
+          <button class="sidebar-tab" data-tab="bookmarks" aria-label="Favoritos">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 2h8a1 1 0 0 1 1 1v12l-5-3-5 3V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            Favoritos
+          </button>
+        </div>
+        
+        <div class="sidebar-body">
+          <div class="sidebar-tab-content active" id="tocContent">
+            <nav id="tableOfContents" aria-label="Tabela de conteúdos"></nav>
+          </div>
+          <div class="sidebar-tab-content" id="bookmarksContent">
+            <div id="bookmarksList" class="bookmarks-list">
+              <p class="empty-state">Nenhum favorito adicionado ainda.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sidebar-footer">
+          <div class="reading-stats">
+            <div class="stat-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span id="sectionCount">0</span> seções
+            </div>
+            <div class="stat-item">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M7 4v3l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span id="readingTime">0</span> min
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bookmarks Panel -->
+    <div class="bookmarks-panel" id="bookmarksPanel" role="dialog" aria-label="Painel de favoritos">
+      <div class="panel-overlay" id="panelOverlay"></div>
+      <div class="panel-content">
+        <div class="panel-header">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 2h10a1 1 0 0 1 1 1v16l-6-4-6 4V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            Meus Favoritos
+          </h3>
+          <button class="panel-close" id="panelClose" aria-label="Fechar painel">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="panel-body" id="panelBookmarksList"></div>
+      </div>
+    </div>
+
+    <!-- Breadcrumbs (added dynamically by JS) -->
+    <nav class="breadcrumbs-container" id="breadcrumbsContainer" aria-label="Caminho de navegação">
+      <div class="container">
+        <ol class="breadcrumbs" id="breadcrumbs"></ol>
+      </div>
+    </nav>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="shortcuts-help" id="shortcutsHelp" role="dialog" aria-label="Atalhos de teclado">
+      <div class="shortcuts-overlay"></div>
+      <div class="shortcuts-content">
+        <div class="shortcuts-header">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M6 8h.01M10 8h.01M14 8h.01M6 12h.01M10 12h.01M14 12h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Atalhos de Teclado
+          </h3>
+          <button class="shortcuts-close" aria-label="Fechar atalhos">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="shortcuts-body">
+          <div class="shortcut-group">
+            <h4>Navegação</h4>
+            <div class="shortcut-item">
+              <kbd>Ctrl</kbd> + <kbd>K</kbd>
+              <span>Abrir busca</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>S</kbd>
+              <span>Alternar sidebar</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>T</kbd>
+              <span>Alternar tema</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>B</kbd>
+              <span>Abrir favoritos</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>?</kbd>
+              <span>Mostrar atalhos</span>
+            </div>
+          </div>
+          <div class="shortcut-group">
+            <h4>Conteúdo</h4>
+            <div class="shortcut-item">
+              <kbd>↑</kbd> / <kbd>↓</kbd>
+              <span>Navegar seções</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Home</kbd>
+              <span>Ir para início</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>End</kbd>
+              <span>Ir para fim</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
       ↑
     </button>
 
-    <script src="js/utils.js"></script>
+    <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
-    <script src="js/editor-advanced.js"></script>
-    <script src="js/achievements.js"></script>
+    <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
     <script>
-      // Verificar se usuário está logado
-      document.addEventListener("DOMContentLoaded", function () {
-        const currentUser = localStorage.getItem("devstudy_current_user");
-        if (!currentUser && !window.location.pathname.includes("login.html")) {
-          // Descomentar linha abaixo para forçar login
-          // window.location.href = 'login.html';
-        }
-
-        // Inicializar sistema de gamificação
-        if (window.GamificationSystem) {
-          window.gamification = new GamificationSystem();
-        }
-      });
+    // Highlight only clean code blocks (no custom comment spans)
+    document.querySelectorAll('code[class*="language-"]').forEach(function(el) {
+      if (!el.querySelector('.comment, .js-comment')) {
+        Prism.highlightElement(el);
+      }
+    });
     </script>
   </body>
 </html>

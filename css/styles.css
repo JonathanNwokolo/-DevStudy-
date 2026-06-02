@@ -1882,42 +1882,42 @@ code {
 }
 
 .anim-box.bounce {
-  animation: bounce 1s infinite;
+  animation: demo-bounce 0.8s ease-in-out infinite !important;
 }
 
 .anim-box.pulse {
-  animation: pulse 1.5s ease-in-out infinite;
+  animation: demo-pulse 1.2s ease-in-out infinite !important;
 }
 
 .anim-box.spin {
-  animation: spin 2s linear infinite;
+  animation: demo-spin 1.5s linear infinite !important;
 }
 
 .anim-box.shake {
-  animation: shake 0.5s ease-in-out infinite;
+  animation: demo-shake 0.6s ease-in-out infinite !important;
 }
 
-@keyframes bounce {
-  0%,
-  100% {
+@keyframes demo-bounce {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-24px);
   }
 }
 
-@keyframes pulse {
-  0%,
-  100% {
+@keyframes demo-pulse {
+  0%, 100% {
     transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.5);
   }
   50% {
-    transform: scale(1.1);
+    transform: scale(1.15);
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
   }
 }
 
-@keyframes spin {
+@keyframes demo-spin {
   from {
     transform: rotate(0deg);
   }
@@ -1926,17 +1926,14 @@ code {
   }
 }
 
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  75% {
-    transform: translateX(5px);
-  }
+@keyframes demo-shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-8px) rotate(-2deg); }
+  30%       { transform: translateX(8px) rotate(2deg); }
+  45%       { transform: translateX(-6px); }
+  60%       { transform: translateX(6px); }
+  75%       { transform: translateX(-3px); }
+  90%       { transform: translateX(3px); }
 }
 
 /* ==========================================
