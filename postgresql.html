@@ -1,0 +1,556 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PostgreSQL para iniciantes: o que é banco de dados relacional, SELECT, INSERT, UPDATE, DELETE, WHERE, JOIN, SERIAL e dicas práticas com o banco open source mais avançado."
+    />
+    <title>PostgreSQL - DevStudy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/advanced-navigation.css" />
+    <link rel="stylesheet" href="css/mobile-enhanced.css" />
+    <link rel="stylesheet" href="css/conteudos.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="index.html" class="logo" aria-label="DevStudy - Página inicial">
+          <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
+          <span class="logo-text">DevStudy</span>
+        </a>
+
+        <div class="search-container">
+          <button class="search-toggle" id="searchToggle" aria-label="Abrir busca">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="globalSearch" placeholder="Buscar conteúdo... (Ctrl+K)" aria-label="Campo de busca" autocomplete="off" />
+              <button class="search-close" id="searchClose" aria-label="Fechar busca">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" class="nav-link" role="menuitem">Início</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="index.html#html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              HTML
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Fundamentos</h4>
+                  <a href="index.html#html-estrutura" role="menuitem">Estrutura Básica</a>
+                  <a href="index.html#html-texto" role="menuitem">Tags de Texto</a>
+                  <a href="index.html#html-listas" role="menuitem">Listas</a>
+                  <a href="index.html#html-links" role="menuitem">Links e Imagens</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Formulários</h4>
+                  <a href="index.html#html-formularios" role="menuitem">Inputs</a>
+                  <a href="index.html#html-formularios" role="menuitem">Validação</a>
+                  <a href="index.html#html-formularios" role="menuitem">Elementos de Formulário</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Semântica</h4>
+                  <a href="index.html#html-semantica" role="menuitem">HTML5 Semântico</a>
+                  <a href="acessibilidade.html" role="menuitem">Acessibilidade</a>
+                  <a href="index.html#html-semantica" role="menuitem">SEO</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="css.html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              CSS
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Básico</h4>
+                  <a href="css.html#css-seletores" role="menuitem">Seletores</a>
+                  <a href="css.html#css-boxmodel" role="menuitem">Box Model</a>
+                  <a href="css.html#css-cores" role="menuitem">Cores e Tipografia</a>
+                  <a href="css.html#css-unidades" role="menuitem">Unidades</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Layout</h4>
+                  <a href="css.html#css-flexbox" role="menuitem">Flexbox</a>
+                  <a href="css.html#css-grid" role="menuitem">Grid</a>
+                  <a href="css.html#css-position" role="menuitem">Position</a>
+                  <a href="css.html#css-display" role="menuitem">Display</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Avançado</h4>
+                  <a href="css.html#css-animacoes" role="menuitem">Animações</a>
+                  <a href="css.html#css-animacoes" role="menuitem">Transitions</a>
+                  <a href="css.html#css-responsivo" role="menuitem">Responsivo</a>
+                  <a href="css.html#css-variaveis" role="menuitem">Variáveis CSS</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none">
+            <a href="javascript.html" class="nav-link js-link" role="menuitem">JavaScript</a>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Linguagens &amp; Frameworks
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Linguagens</h4>
+                  <a href="javascript.html" role="menuitem">&#x26A1; JavaScript</a>
+                  <a href="typescript.html" role="menuitem">&#x1F537; TypeScript</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Front-end</h4>
+                  <a href="react.html" role="menuitem">&#x269B;&#xFE0F; React</a>
+                  <a href="vuejs.html" role="menuitem">&#x1F49A; Vue.js</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Back-end</h4>
+                  <a href="backend.html" role="menuitem">&#x1F7E2; Node.js</a>
+                  <a href="postgresql.html" role="menuitem">&#x1F418; PostgreSQL</a>
+                  <a href="apis.html" role="menuitem">&#x1F310; APIs &amp; Fetch</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Recursos
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Aprender</h4>
+                  <a href="roadmap.html" role="menuitem">&#x1F5FA;&#xFE0F; Trilha de Estudos</a>
+                  <a href="quiz.html" role="menuitem">&#x1F9E0; Quiz Interativo</a>
+                  <a href="glossario.html" role="menuitem">&#x1F4D6; Glossário</a>
+                  <a href="terminal.html" role="menuitem">&#x2328;&#xFE0F; Terminal &amp; npm</a>
+                  <a href="acessibilidade.html" role="menuitem">&#x267F; Acessibilidade</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Ferramentas</h4>
+                  <a href="cheatsheets.html" role="menuitem">&#x1F4CB; Cheat Sheets</a>
+                  <a href="erros-comuns.html" role="menuitem">&#x1F41B; Erros Comuns</a>
+                  <a href="topicos.html" role="menuitem">&#x1F4DA; Tópicos</a>
+                  <a href="http.html" role="menuitem">&#x1F310; HTTP</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema (T)">
+            <span class="sun-icon" aria-hidden="true">&#x2600;&#xFE0F;</span>
+            <span class="moon-icon" aria-hidden="true">&#x1F319;</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+      <!-- Progress Bar -->
+      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-badge">🐘 Onde os dados moram</div>
+          <h1><span class="accent-sql">PostgreSQL</span></h1>
+          <p class="hero-description">
+            Toda aplicação séria guarda dados em algum lugar. O PostgreSQL é o
+            banco de dados relacional open source mais avançado do mundo — e você
+            conversa com ele usando a linguagem SQL, que é mais simples do que
+            parece.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="info-card">
+            <div class="info-icon">🐘</div>
+            <div>
+              <h3>O que é o PostgreSQL?</h3>
+              <p>
+                É um <strong>banco de dados relacional</strong> gratuito e open
+                source, conhecido por ser robusto e seguir os padrões. Pense em
+                planilhas conectadas: cada <strong>tabela</strong> tem colunas
+                (campos) e linhas (registros) — como uma tabela
+                <code>usuarios</code> com colunas <code>id</code>,
+                <code>nome</code> e <code>email</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-icon">⚙️</span>
+            <div class="callout-body">
+              <strong>Como rodar</strong>
+              Instale o PostgreSQL e use o terminal <code>psql</code> para se
+              conectar: <code>psql -U postgres -d meu_banco</code>. Ferramentas
+              visuais como o <strong>pgAdmin</strong> ou o <strong>DBeaver</strong>
+              também ajudam quem está começando.
+            </div>
+          </div>
+
+          <!-- SELECT -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🔍</span> SELECT — consultar dados</h3>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Todas as colunas de todos os usuários
+SELECT * FROM usuarios;
+
+-- Só nome e email
+SELECT nome, email FROM usuarios;
+
+-- Com filtro e ordenação
+SELECT nome FROM usuarios
+WHERE idade &gt;= 18
+ORDER BY nome ASC
+LIMIT 10;</code></pre>
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div class="callout-body">
+                <strong>WHERE é seu melhor amigo</strong>
+                É a cláusula que filtra linhas. Combine com
+                <code>AND</code>, <code>OR</code> e <code>LIKE '%texto%'</code>
+                para buscas mais espertas.
+              </div>
+            </div>
+          </div>
+
+          <!-- INSERT/UPDATE/DELETE -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">✏️</span> INSERT, UPDATE &amp; DELETE</h3>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Criar um registro
+INSERT INTO usuarios (nome, email)
+VALUES ('Ana', 'ana@email.com');
+
+-- Atualizar (SEMPRE com WHERE!)
+UPDATE usuarios SET email = 'novo@email.com'
+WHERE id = 1;
+
+-- Apagar (SEMPRE com WHERE!)
+DELETE FROM usuarios WHERE id = 1;</code></pre>
+            </div>
+            <div class="callout callout-danger">
+              <span class="callout-icon">⚠️</span>
+              <div class="callout-body">
+                <strong>O erro clássico</strong>
+                Esquecer o <code>WHERE</code> em um UPDATE ou DELETE altera/apaga
+                <em>todas</em> as linhas da tabela. Sempre confira antes de
+                executar!
+              </div>
+            </div>
+          </div>
+
+          <!-- CRUD mapping -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🔄</span> SQL é o CRUD</h3>
+            <p class="topic-description">
+              Os 4 comandos acima são as operações básicas de qualquer sistema.
+            </p>
+            <table class="ref-table">
+              <thead>
+                <tr><th>CRUD</th><th>SQL</th><th>HTTP</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Create</td><td><code>INSERT</code></td><td>POST</td></tr>
+                <tr><td>Read</td><td><code>SELECT</code></td><td>GET</td></tr>
+                <tr><td>Update</td><td><code>UPDATE</code></td><td>PUT/PATCH</td></tr>
+                <tr><td>Delete</td><td><code>DELETE</code></td><td>DELETE</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- JOIN -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🔗</span> JOIN — juntando tabelas</h3>
+            <p class="topic-description">
+              O "relacional" vem daqui: conectar dados de tabelas diferentes.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Pedidos com o nome do usuário que fez
+SELECT pedidos.id, usuarios.nome, pedidos.total
+FROM pedidos
+JOIN usuarios ON pedidos.usuario_id = usuarios.id;</code></pre>
+            </div>
+          </div>
+
+          <!-- Tipos de JOIN -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🧬</span> Os tipos de JOIN</h3>
+            <p class="topic-description">
+              A diferença está em <em>quais</em> linhas aparecem quando não há
+              correspondência entre as tabelas.
+            </p>
+            <table class="ref-table">
+              <thead>
+                <tr><th>JOIN</th><th>Traz...</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>INNER JOIN</code></td><td>Só linhas com correspondência nas duas tabelas</td></tr>
+                <tr><td><code>LEFT JOIN</code></td><td>Todas da esquerda + as que casam da direita (resto vira <code>NULL</code>)</td></tr>
+                <tr><td><code>RIGHT JOIN</code></td><td>Todas da direita + as que casam da esquerda</td></tr>
+                <tr><td><code>FULL JOIN</code></td><td>Todas das duas, casando quando possível</td></tr>
+              </tbody>
+            </table>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div class="callout-body">
+                <strong>LEFT JOIN é o mais usado</strong>
+                Quer "todos os usuários, tenham eles pedidos ou não"? Use
+                <code>LEFT JOIN</code> — os sem pedido aparecem com colunas
+                <code>NULL</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- CREATE TABLE / chaves -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🏗️</span> Criar tabelas &amp; chaves</h3>
+            <p class="topic-description">
+              Antes de inserir dados, você define a estrutura. As
+              <strong>chaves</strong> são o que conecta as tabelas.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,        -- SERIAL: auto-incremento do PostgreSQL
+  nome VARCHAR(100) NOT NULL,   -- texto obrigatório
+  email VARCHAR(150) UNIQUE,    -- não pode repetir
+  criado_em TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE pedidos (
+  id SERIAL PRIMARY KEY,
+  total NUMERIC(10,2),          -- NUMERIC para valores monetários
+  usuario_id INTEGER REFERENCES usuarios(id) -- chave estrangeira
+);</code></pre>
+            </div>
+            <div class="callout callout-info">
+              <span class="callout-icon">🔑</span>
+              <div class="callout-body">
+                <strong>PK x FK</strong>
+                A <strong>chave primária (PK)</strong> identifica unicamente cada
+                linha. A <strong>chave estrangeira (FK)</strong> aponta para a PK
+                de outra tabela — é o que torna o banco "relacional".
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP BY / agregações -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">📊</span> Agrupar &amp; somar (GROUP BY)</h3>
+            <p class="topic-description">
+              Funções de agregação resumem várias linhas em um valor: total,
+              média, contagem...
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Quantos usuários existem?
+SELECT COUNT(*) FROM usuarios;
+
+-- Valores únicos (sem repetir)
+SELECT DISTINCT cidade FROM usuarios;
+
+-- Total gasto por usuário
+SELECT usuario_id, SUM(total) AS gasto_total
+FROM pedidos
+GROUP BY usuario_id
+HAVING SUM(total) &gt; 100   -- filtra grupos (WHERE não funciona aqui)
+ORDER BY gasto_total DESC;</code></pre>
+            </div>
+            <table class="ref-table">
+              <thead>
+                <tr><th>Função</th><th>Retorna</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>COUNT()</code></td><td>Quantidade de linhas</td></tr>
+                <tr><td><code>SUM()</code></td><td>Soma dos valores</td></tr>
+                <tr><td><code>AVG()</code></td><td>Média</td></tr>
+                <tr><td><code>MAX()</code> / <code>MIN()</code></td><td>Maior / menor valor</td></tr>
+              </tbody>
+            </table>
+            <div class="callout callout-warning">
+              <span class="callout-icon">⚠️</span>
+              <div class="callout-body">
+                <strong>WHERE x HAVING</strong>
+                <code>WHERE</code> filtra linhas <em>antes</em> de agrupar;
+                <code>HAVING</code> filtra os grupos <em>depois</em> do
+                <code>GROUP BY</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Recursos do PostgreSQL -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🐘</span> O que torna o PostgreSQL especial</h3>
+            <p class="topic-description">
+              Além do SQL padrão, o Postgres traz recursos poderosos que outros
+              bancos não têm de forma tão completa.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Coluna JSONB: guarda JSON com índice e consulta rápida
+CREATE TABLE eventos (
+  id SERIAL PRIMARY KEY,
+  dados JSONB
+);
+
+INSERT INTO eventos (dados)
+VALUES ('{"tipo": "clique", "x": 10}');
+
+-- Consultar dentro do JSON
+SELECT dados-&gt;&gt;'tipo' FROM eventos
+WHERE dados-&gt;&gt;'tipo' = 'clique';
+
+-- RETURNING devolve a linha recém-criada (recurso do Postgres)
+INSERT INTO usuarios (nome) VALUES ('Ana') RETURNING id;</code></pre>
+            </div>
+            <table class="ref-table">
+              <thead>
+                <tr><th>Recurso</th><th>Para quê</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>JSONB</code></td><td>Guardar dados flexíveis (estilo NoSQL) dentro do SQL</td></tr>
+                <tr><td><code>SERIAL</code></td><td>Coluna auto-incrementada (IDs)</td></tr>
+                <tr><td><code>RETURNING</code></td><td>Obter os dados inseridos/atualizados na mesma query</td></tr>
+                <tr><td><code>ILIKE</code></td><td>Busca de texto ignorando maiúsculas/minúsculas</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-icon">🧠</span>
+            <div class="callout-body">
+              <strong>SQL x NoSQL</strong>
+              Bancos <strong>SQL</strong> como o PostgreSQL usam tabelas e esquema
+              definido. Bancos <strong>NoSQL</strong> (MongoDB) guardam documentos
+              flexíveis tipo JSON. O bacana é que o Postgres faz os dois: com
+              <code>JSONB</code> você tem a flexibilidade do NoSQL sem abrir mão
+              do SQL.
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 3rem">Continue aprendendo</h2>
+          <div class="related-grid">
+            <a class="related-card" href="backend.html">
+              <span class="emoji">🟢</span>
+              <h4>Backend</h4>
+              <p>Conecte o banco a uma API Node.js.</p>
+            </a>
+            <a class="related-card" href="glossario.html">
+              <span class="emoji">📖</span>
+              <h4>Glossário</h4>
+              <p>CRUD, REST, endpoint e mais termos.</p>
+            </a>
+            <a class="related-card" href="roadmap.html">
+              <span class="emoji">🗺️</span>
+              <h4>Trilha</h4>
+              <p>Veja onde o backend entra na jornada.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Feito com 💜 para estudantes, por estudantes. — DevStudy</p>
+      </div>
+    </footer>
+
+    <script src="js/advanced-navigation.js"></script>
+    <script src="js/script.js"></script>
+    <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script>
+    // Highlight only clean code blocks (no custom comment spans)
+    document.querySelectorAll('code[class*="language-"]').forEach(function(el) {
+      if (!el.querySelector('.comment, .js-comment')) {
+        Prism.highlightElement(el);
+      }
+    });
+    </script>
+  </body>
+</html>

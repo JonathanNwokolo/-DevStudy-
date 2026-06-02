@@ -1,0 +1,474 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Acessibilidade web (a11y) na prática: HTML semântico, texto alternativo, navegação por teclado, contraste, labels e ARIA para iniciantes."
+    />
+    <title>Acessibilidade (a11y) - DevStudy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/advanced-navigation.css" />
+    <link rel="stylesheet" href="css/mobile-enhanced.css" />
+    <link rel="stylesheet" href="css/conteudos.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="index.html" class="logo" aria-label="DevStudy - Página inicial">
+          <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
+          <span class="logo-text">DevStudy</span>
+        </a>
+
+        <div class="search-container">
+          <button class="search-toggle" id="searchToggle" aria-label="Abrir busca">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="globalSearch" placeholder="Buscar conteúdo... (Ctrl+K)" aria-label="Campo de busca" autocomplete="off" />
+              <button class="search-close" id="searchClose" aria-label="Fechar busca">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" class="nav-link" role="menuitem">Início</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="index.html#html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              HTML
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Fundamentos</h4>
+                  <a href="index.html#html-estrutura" role="menuitem">Estrutura Básica</a>
+                  <a href="index.html#html-texto" role="menuitem">Tags de Texto</a>
+                  <a href="index.html#html-listas" role="menuitem">Listas</a>
+                  <a href="index.html#html-links" role="menuitem">Links e Imagens</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Formulários</h4>
+                  <a href="index.html#html-formularios" role="menuitem">Inputs</a>
+                  <a href="index.html#html-formularios" role="menuitem">Validação</a>
+                  <a href="index.html#html-formularios" role="menuitem">Elementos de Formulário</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Semântica</h4>
+                  <a href="index.html#html-semantica" role="menuitem">HTML5 Semântico</a>
+                  <a href="acessibilidade.html" role="menuitem">Acessibilidade</a>
+                  <a href="index.html#html-semantica" role="menuitem">SEO</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="css.html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              CSS
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Básico</h4>
+                  <a href="css.html#css-seletores" role="menuitem">Seletores</a>
+                  <a href="css.html#css-boxmodel" role="menuitem">Box Model</a>
+                  <a href="css.html#css-cores" role="menuitem">Cores e Tipografia</a>
+                  <a href="css.html#css-unidades" role="menuitem">Unidades</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Layout</h4>
+                  <a href="css.html#css-flexbox" role="menuitem">Flexbox</a>
+                  <a href="css.html#css-grid" role="menuitem">Grid</a>
+                  <a href="css.html#css-position" role="menuitem">Position</a>
+                  <a href="css.html#css-display" role="menuitem">Display</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Avançado</h4>
+                  <a href="css.html#css-animacoes" role="menuitem">Animações</a>
+                  <a href="css.html#css-animacoes" role="menuitem">Transitions</a>
+                  <a href="css.html#css-responsivo" role="menuitem">Responsivo</a>
+                  <a href="css.html#css-variaveis" role="menuitem">Variáveis CSS</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none">
+            <a href="javascript.html" class="nav-link js-link" role="menuitem">JavaScript</a>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Linguagens &amp; Frameworks
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Linguagens</h4>
+                  <a href="javascript.html" role="menuitem">&#x26A1; JavaScript</a>
+                  <a href="typescript.html" role="menuitem">&#x1F537; TypeScript</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Front-end</h4>
+                  <a href="react.html" role="menuitem">&#x269B;&#xFE0F; React</a>
+                  <a href="vuejs.html" role="menuitem">&#x1F49A; Vue.js</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Back-end</h4>
+                  <a href="backend.html" role="menuitem">&#x1F7E2; Node.js</a>
+                  <a href="postgresql.html" role="menuitem">&#x1F418; PostgreSQL</a>
+                  <a href="apis.html" role="menuitem">&#x1F310; APIs &amp; Fetch</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Recursos
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Aprender</h4>
+                  <a href="roadmap.html" role="menuitem">&#x1F5FA;&#xFE0F; Trilha de Estudos</a>
+                  <a href="quiz.html" role="menuitem">&#x1F9E0; Quiz Interativo</a>
+                  <a href="glossario.html" role="menuitem">&#x1F4D6; Glossário</a>
+                  <a href="terminal.html" role="menuitem">&#x2328;&#xFE0F; Terminal &amp; npm</a>
+                  <a href="acessibilidade.html" role="menuitem">&#x267F; Acessibilidade</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Ferramentas</h4>
+                  <a href="cheatsheets.html" role="menuitem">&#x1F4CB; Cheat Sheets</a>
+                  <a href="erros-comuns.html" role="menuitem">&#x1F41B; Erros Comuns</a>
+                  <a href="topicos.html" role="menuitem">&#x1F4DA; Tópicos</a>
+                  <a href="http.html" role="menuitem">&#x1F310; HTTP</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema (T)">
+            <span class="sun-icon" aria-hidden="true">&#x2600;&#xFE0F;</span>
+            <span class="moon-icon" aria-hidden="true">&#x1F319;</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+      <!-- Progress Bar -->
+      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-badge">♿ Web para todas as pessoas</div>
+          <h1><span class="accent-a11y">Acessibilidade</span> (a11y)</h1>
+          <p class="hero-description">
+            Acessibilidade é construir sites que qualquer pessoa consiga usar —
+            inclusive quem enxerga pouco, usa leitor de tela ou navega só pelo
+            teclado. Bônus: também melhora o SEO e a experiência de todos.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="info-card">
+            <div class="info-icon">🌍</div>
+            <div>
+              <h3>Por que isso importa?</h3>
+              <p>
+                Mais de 1 bilhão de pessoas no mundo têm alguma deficiência. Um
+                site acessível não é "extra" — é o básico bem feito. E a maioria
+                das melhorias é simples de aplicar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Semântica -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🏷️</span> Use HTML semântico</h3>
+            <p class="topic-description">
+              Tags com significado ajudam leitores de tela a entender a página.
+            </p>
+            <div class="do-dont">
+              <div class="card do">
+                <h4>✅ Faça</h4>
+                <pre>&lt;button&gt;Enviar&lt;/button&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;h1&gt;Título&lt;/h1&gt;</pre>
+              </div>
+              <div class="card dont">
+                <h4>❌ Evite</h4>
+                <pre>&lt;div onclick="..."&gt;Enviar&lt;/div&gt;
+&lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;div class="title"&gt;Título&lt;/div&gt;</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagens -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🖼️</span> Texto alternativo (alt)</h3>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">HTML</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>&lt;!-- Descreva o conteúdo da imagem --&gt;
+&lt;img src="grafico.png" alt="Vendas cresceram 30% em 2024" /&gt;
+
+&lt;!-- Imagem só decorativa? alt vazio --&gt;
+&lt;img src="enfeite.svg" alt="" /&gt;</code></pre>
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div class="callout-body">
+                <strong>Regra do alt</strong>
+                Descreva a informação, não a aparência. "Logo da empresa" é
+                melhor que "imagem azul". Decoração pura usa
+                <code>alt=""</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Teclado -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">⌨️</span> Navegação por teclado</h3>
+            <p class="topic-description">
+              Teste: navegue no seu site só com a tecla <code>Tab</code>. Tudo
+              clicável deve ser alcançável e ter foco visível.
+            </p>
+            <div class="callout callout-warning">
+              <span class="callout-icon">🚫</span>
+              <div class="callout-body">
+                <strong>Nunca remova o foco</strong>
+                Evite <code>outline: none;</code> sem colocar um foco
+                alternativo. Quem usa teclado precisa enxergar onde está.
+              </div>
+            </div>
+          </div>
+
+          <!-- Labels -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">📝</span> Formulários com label</h3>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">HTML</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>&lt;label for="email"&gt;E-mail&lt;/label&gt;
+&lt;input id="email" type="email" /&gt;
+
+&lt;!-- Ícone sem texto? Use aria-label --&gt;
+&lt;button aria-label="Fechar"&gt;✕&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- Contraste -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🎨</span> Contraste de cores</h3>
+            <p class="topic-description">
+              Texto precisa de contraste suficiente com o fundo (mínimo 4.5:1
+              para texto normal, segundo a WCAG).
+            </p>
+            <table class="ref-table">
+              <thead>
+                <tr><th>Recurso</th><th>Para quê</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Lighthouse (DevTools)</td><td>Auditoria de acessibilidade no Chrome</td></tr>
+                <tr><td>WebAIM Contrast Checker</td><td>Conferir contraste de cores</td></tr>
+                <tr><td>axe DevTools</td><td>Encontrar problemas de a11y na página</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Hierarquia de headings -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">📑</span> Hierarquia de títulos</h3>
+            <p class="topic-description">
+              Leitores de tela navegam pelos títulos. A ordem
+              (<code>h1 → h2 → h3</code>) deve ser lógica, sem pular níveis.
+            </p>
+            <div class="do-dont">
+              <div class="card do">
+                <h4>✅ Faça</h4>
+                <pre>&lt;h1&gt;Título da página&lt;/h1&gt;
+  &lt;h2&gt;Seção&lt;/h2&gt;
+    &lt;h3&gt;Subseção&lt;/h3&gt;
+  &lt;h2&gt;Outra seção&lt;/h2&gt;</pre>
+              </div>
+              <div class="card dont">
+                <h4>❌ Evite</h4>
+                <pre>&lt;h1&gt;Título&lt;/h1&gt;
+  &lt;h4&gt;Pulou h2 e h3&lt;/h4&gt;
+&lt;!-- h grande só por
+     causa do tamanho --&gt;</pre>
+              </div>
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div class="callout-body">
+                <strong>Tamanho é trabalho do CSS</strong>
+                Escolha o nível do título pelo significado, não pela aparência.
+                Para deixar maior ou menor, use CSS.
+              </div>
+            </div>
+          </div>
+
+          <!-- Landmarks / roles -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🗺️</span> Landmarks &amp; roles ARIA</h3>
+            <p class="topic-description">
+              Tags semânticas criam "regiões" que o leitor de tela usa para pular
+              direto ao conteúdo.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">HTML</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>&lt;header&gt;...&lt;/header&gt;   &lt;!-- role="banner" --&gt;
+&lt;nav&gt;...&lt;/nav&gt;         &lt;!-- role="navigation" --&gt;
+&lt;main&gt;...&lt;/main&gt;       &lt;!-- role="main" --&gt;
+&lt;footer&gt;...&lt;/footer&gt;   &lt;!-- role="contentinfo" --&gt;
+
+&lt;!-- Estado dinâmico para leitores de tela --&gt;
+&lt;button aria-expanded="false"&gt;Menu&lt;/button&gt;
+&lt;div aria-live="polite"&gt;Salvo!&lt;/div&gt; &lt;!-- anuncia mudanças --&gt;</code></pre>
+            </div>
+            <div class="callout callout-info">
+              <span class="callout-icon">📢</span>
+              <div class="callout-body">
+                <strong>aria-live</strong>
+                Avisos que aparecem sem recarregar a página (ex: "item adicionado
+                ao carrinho") precisam de <code>aria-live</code> para serem
+                anunciados a quem usa leitor de tela.
+              </div>
+            </div>
+          </div>
+
+          <!-- Foco -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🎯</span> Gerenciar o foco</h3>
+            <p class="topic-description">
+              Ao abrir um modal ou enviar um formulário, mova o foco para o lugar
+              certo — não deixe o usuário perdido.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">HTML / JS</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>&lt;!-- Link "pular para o conteúdo" (some até receber foco) --&gt;
+&lt;a href="#main" class="skip-link"&gt;Pular para o conteúdo&lt;/a&gt;
+
+// Ao abrir um modal, foque nele:
+modal.querySelector("h2").focus();</code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-icon">🧭</span>
+            <div class="callout-body">
+              <strong>WCAG &amp; ARIA</strong>
+              A <strong>WCAG</strong> é o guia oficial de acessibilidade. O
+              <strong>ARIA</strong> adiciona informação para leitores de tela —
+              mas a primeira regra do ARIA é: <em>se dá pra usar HTML
+              semântico, use HTML semântico</em>.
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 3rem">Continue aprendendo</h2>
+          <div class="related-grid">
+            <a class="related-card" href="index.html#html-semantica">
+              <span class="emoji">🏗️</span>
+              <h4>HTML Semântico</h4>
+              <p>A base da acessibilidade.</p>
+            </a>
+            <a class="related-card" href="css.html">
+              <span class="emoji">🎨</span>
+              <h4>CSS</h4>
+              <p>Foco visível e contraste.</p>
+            </a>
+            <a class="related-card" href="erros-comuns.html">
+              <span class="emoji">🐛</span>
+              <h4>Erros Comuns</h4>
+              <p>Evite as armadilhas mais frequentes.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Feito com 💜 para estudantes, por estudantes. — DevStudy</p>
+      </div>
+    </footer>
+
+    <script src="js/advanced-navigation.js"></script>
+    <script src="js/script.js"></script>
+    <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script>
+    // Highlight only clean code blocks (no custom comment spans)
+    document.querySelectorAll('code[class*="language-"]').forEach(function(el) {
+      if (!el.querySelector('.comment, .js-comment')) {
+        Prism.highlightElement(el);
+      }
+    });
+    </script>
+  </body>
+</html>

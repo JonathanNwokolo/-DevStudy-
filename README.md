@@ -15,11 +15,29 @@ O **DevStudy** foi desenvolvido por um grupo de amigos da faculdade como uma fer
 
 ### 📖 Conteúdo Educacional
 
+**Fundamentos**
 - **HTML** - Elementos, atributos, semântica, formulários e mais
 - **CSS** - Seletores, Flexbox, Grid, animações e responsividade
 - **JavaScript** - Fundamentos, DOM, funções, arrays, objetos e assíncrono
+- **TypeScript** - Tipos, interfaces, funções tipadas e generics
+
+**Ferramentas & Web**
 - **Git** - Comandos, branches, merge, rebase e boas práticas
+- **Terminal & npm** - Linha de comando, package.json e scripts
 - **HTTP** - Métodos, status codes, headers e exemplos práticos
+- **APIs, Fetch & Async** - Consumo de APIs REST, JSON e `async/await`
+
+**Frameworks & Back-end**
+- **React** e **Vue.js** - Componentes, estado e reatividade
+- **Backend (Node.js)** - Servidor HTTP, API REST com Express
+- **PostgreSQL** - SELECT, INSERT, JOIN, SERIAL, JSONB e o conceito de CRUD
+
+**Boas práticas & Recursos**
+- **Acessibilidade (a11y)** - HTML semântico, contraste e navegação por teclado
+- **Quiz Interativo** - Perguntas com feedback imediato por tema
+- **Trilha de Aprendizado** - A ordem ideal para estudar do zero ao avançado
+- **Glossário** - Termos essenciais do dev explicados de forma simples
+- **Cheat Sheets**, **Erros Comuns** e **Tópicos Complementares**
 
 ## 🚀 Como Usar
 
@@ -37,33 +55,34 @@ git clone https://github.com/seu-usuario/devstudy.git
 
 ```
 DevStudy/
-├── index.html          # Página principal (HTML/CSS)
-├── javascript.html     # Conteúdo JavaScript
-├── git.html           # Conteúdo Git
-├── http.html          # Conteúdo HTTP
-├── flashcards.html    # Sistema de Flashcards
-├── login.html         # Página de autenticação
+├── index.html            # Página principal (HTML/CSS + hub)
+├── javascript.html       # Conteúdo JavaScript
+├── typescript.html       # Conteúdo TypeScript
+├── react.html            # Conteúdo React
+├── vuejs.html            # Conteúdo Vue.js
+├── backend.html          # Backend com Node.js
+├── postgresql.html       # PostgreSQL & Bancos de Dados
+├── terminal.html         # Terminal & npm
+├── apis.html             # APIs, Fetch & Async
+├── git.html              # Conteúdo Git
+├── http.html             # Conteúdo HTTP
+├── acessibilidade.html   # Acessibilidade (a11y)
+├── quiz.html             # Quiz interativo
+├── roadmap.html          # Trilha de aprendizado
+├── glossario.html        # Glossário de termos
+├── cheatsheets.html      # Cheat Sheets
+├── erros-comuns.html     # Erros comuns
+├── topicos.html          # Tópicos complementares
 ├── css/
-│   ├── styles.css      # Estilos principais
-│   ├── responsive.css  # Media queries
-│   ├── achievements.css # Estilos de conquistas
-│   ├── flashcards.css  # Estilos dos flashcards
-│   ├── pomodoro.css    # Estilos do timer
-│   ├── notes.css       # Estilos das notas
-│   ├── quiz.css        # Estilos do quiz
-│   ├── progress.css    # Estilos da barra de progresso
-│   └── ...
-├── js/
-│   ├── script.js       # Script principal
-│   ├── auth.js         # Sistema de autenticação
-│   ├── achievements.js # Sistema de conquistas
-│   ├── flashcards.js   # Lógica dos flashcards
-│   ├── pomodoro.js     # Timer Pomodoro
-│   ├── notes.js        # Sistema de notas
-│   ├── quiz.js         # Quiz interativo
-│   ├── progress.js     # Tracking de progresso
-│   └── ...
-└── assets/             # Recursos estáticos
+│   ├── styles.css        # Estilos principais (+ tema escuro)
+│   ├── conteudos.css     # Estilos das páginas novas, quiz, roadmap, glossário
+│   ├── advanced-navigation.css  # Mega-menu, busca e sidebar
+│   ├── animations.css    # Animações e micro-interações
+│   └── ...               # CSS por página (javascript.css, git.css, etc.)
+└── js/
+    ├── script.js         # Script principal (tema, copiar código, navegação)
+    ├── advanced-navigation.js  # Busca global, mega-menu, favoritos
+    └── quiz.js           # Lógica do quiz interativo
 ```
 
 ## 🛠️ Tecnologias Utilizadas
@@ -71,8 +90,7 @@ DevStudy/
 - **HTML5** - Estrutura semântica
 - **CSS3** - Variáveis CSS, Flexbox, Grid, Animações
 - **JavaScript Vanilla** - Sem frameworks, código moderno ES6+
-- **LocalStorage** - Persistência de dados no navegador
-- **Algoritmo SM-2** - Sistema de repetição espaçada
+- **LocalStorage** - Persistência de preferências (ex: tema claro/escuro)
 
 
 ## 🤝 Contribuindo

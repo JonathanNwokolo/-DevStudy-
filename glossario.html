@@ -1,0 +1,446 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Glossário de desenvolvimento web: termos essenciais (API, DOM, HTTP, CRUD, responsivo e mais) explicados de forma simples e pesquisável."
+    />
+    <title>Glossário Dev - DevStudy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/advanced-navigation.css" />
+    <link rel="stylesheet" href="css/mobile-enhanced.css" />
+    <link rel="stylesheet" href="css/conteudos.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="index.html" class="logo" aria-label="DevStudy - Página inicial">
+          <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
+          <span class="logo-text">DevStudy</span>
+        </a>
+
+        <div class="search-container">
+          <button class="search-toggle" id="searchToggle" aria-label="Abrir busca">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="globalSearch" placeholder="Buscar conteúdo... (Ctrl+K)" aria-label="Campo de busca" autocomplete="off" />
+              <button class="search-close" id="searchClose" aria-label="Fechar busca">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" class="nav-link" role="menuitem">Início</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="index.html#html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              HTML
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Fundamentos</h4>
+                  <a href="index.html#html-estrutura" role="menuitem">Estrutura Básica</a>
+                  <a href="index.html#html-texto" role="menuitem">Tags de Texto</a>
+                  <a href="index.html#html-listas" role="menuitem">Listas</a>
+                  <a href="index.html#html-links" role="menuitem">Links e Imagens</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Formulários</h4>
+                  <a href="index.html#html-formularios" role="menuitem">Inputs</a>
+                  <a href="index.html#html-formularios" role="menuitem">Validação</a>
+                  <a href="index.html#html-formularios" role="menuitem">Elementos de Formulário</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Semântica</h4>
+                  <a href="index.html#html-semantica" role="menuitem">HTML5 Semântico</a>
+                  <a href="acessibilidade.html" role="menuitem">Acessibilidade</a>
+                  <a href="index.html#html-semantica" role="menuitem">SEO</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="css.html" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              CSS
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Básico</h4>
+                  <a href="css.html#css-seletores" role="menuitem">Seletores</a>
+                  <a href="css.html#css-boxmodel" role="menuitem">Box Model</a>
+                  <a href="css.html#css-cores" role="menuitem">Cores e Tipografia</a>
+                  <a href="css.html#css-unidades" role="menuitem">Unidades</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Layout</h4>
+                  <a href="css.html#css-flexbox" role="menuitem">Flexbox</a>
+                  <a href="css.html#css-grid" role="menuitem">Grid</a>
+                  <a href="css.html#css-position" role="menuitem">Position</a>
+                  <a href="css.html#css-display" role="menuitem">Display</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Avançado</h4>
+                  <a href="css.html#css-animacoes" role="menuitem">Animações</a>
+                  <a href="css.html#css-animacoes" role="menuitem">Transitions</a>
+                  <a href="css.html#css-responsivo" role="menuitem">Responsivo</a>
+                  <a href="css.html#css-variaveis" role="menuitem">Variáveis CSS</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none">
+            <a href="javascript.html" class="nav-link js-link" role="menuitem">JavaScript</a>
+          </li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Linguagens &amp; Frameworks
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Linguagens</h4>
+                  <a href="javascript.html" role="menuitem">&#x26A1; JavaScript</a>
+                  <a href="typescript.html" role="menuitem">&#x1F537; TypeScript</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Front-end</h4>
+                  <a href="react.html" role="menuitem">&#x269B;&#xFE0F; React</a>
+                  <a href="vuejs.html" role="menuitem">&#x1F49A; Vue.js</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Back-end</h4>
+                  <a href="backend.html" role="menuitem">&#x1F7E2; Node.js</a>
+                  <a href="postgresql.html" role="menuitem">&#x1F418; PostgreSQL</a>
+                  <a href="apis.html" role="menuitem">&#x1F310; APIs &amp; Fetch</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
+
+          <li class="nav-item-dropdown" role="none">
+            <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Recursos
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Aprender</h4>
+                  <a href="roadmap.html" role="menuitem">&#x1F5FA;&#xFE0F; Trilha de Estudos</a>
+                  <a href="quiz.html" role="menuitem">&#x1F9E0; Quiz Interativo</a>
+                  <a href="glossario.html" role="menuitem">&#x1F4D6; Glossário</a>
+                  <a href="terminal.html" role="menuitem">&#x2328;&#xFE0F; Terminal &amp; npm</a>
+                  <a href="acessibilidade.html" role="menuitem">&#x267F; Acessibilidade</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Ferramentas</h4>
+                  <a href="cheatsheets.html" role="menuitem">&#x1F4CB; Cheat Sheets</a>
+                  <a href="erros-comuns.html" role="menuitem">&#x1F41B; Erros Comuns</a>
+                  <a href="topicos.html" role="menuitem">&#x1F4DA; Tópicos</a>
+                  <a href="http.html" role="menuitem">&#x1F310; HTTP</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema (T)">
+            <span class="sun-icon" aria-hidden="true">&#x2600;&#xFE0F;</span>
+            <span class="moon-icon" aria-hidden="true">&#x1F319;</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navegação" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+      <!-- Progress Bar -->
+      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-badge">📖 Dicionário do Dev</div>
+          <h1>Glossário <span class="highlight">Dev</span></h1>
+          <p class="hero-description">
+            Aquele termo que todo mundo usa e ninguém explica? Está aqui.
+            Pesquise ou filtre por categoria.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="glossary-search">
+            <input
+              type="search"
+              id="glossarySearch"
+              placeholder="🔍 Buscar termo... (ex: API, DOM, CRUD)"
+              aria-label="Buscar termo no glossário"
+            />
+          </div>
+
+          <div class="glossary-filters" id="glossaryFilters">
+            <button class="glossary-filter active" data-cat="all">Todos</button>
+            <button class="glossary-filter" data-cat="web">Web</button>
+            <button class="glossary-filter" data-cat="frontend">Front-end</button>
+            <button class="glossary-filter" data-cat="backend">Back-end</button>
+            <button class="glossary-filter" data-cat="ferramentas">Ferramentas</button>
+          </div>
+
+          <div class="glossary-grid" id="glossaryGrid">
+            <div class="glossary-item" data-cat="web">
+              <h3>API <span class="cat-badge">Web</span></h3>
+              <p>
+                Application Programming Interface. Um "contrato" que permite dois
+                sistemas conversarem. Ex: seu site pede dados a um servidor via
+                API e recebe JSON de volta.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>DOM <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Document Object Model. A representação em árvore da página que o
+                JavaScript manipula para mudar textos, estilos e elementos.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="web">
+              <h3>HTTP <span class="cat-badge">Web</span></h3>
+              <p>
+                Protocolo que define como navegador e servidor trocam mensagens
+                (requisições e respostas) na web.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="web">
+              <h3>JSON <span class="cat-badge">Web</span></h3>
+              <p>
+                JavaScript Object Notation. Formato leve de texto para trocar
+                dados entre sistemas. Ex: <code>{ "nome": "Ana" }</code>.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="backend">
+              <h3>CRUD <span class="cat-badge">Back-end</span></h3>
+              <p>
+                Create, Read, Update, Delete — as quatro operações básicas sobre
+                dados. A base de quase todo sistema.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>Responsivo <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Layout que se adapta a qualquer tamanho de tela (celular, tablet,
+                desktop), geralmente com Media Queries em CSS.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>Framework <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Conjunto de ferramentas e regras que acelera o desenvolvimento.
+                Ex: React e Vue para interfaces.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>Componente <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Pedaço reutilizável e independente de interface (ex: um botão ou
+                um card) que pode ser combinado para formar telas.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="backend">
+              <h3>Backend <span class="cat-badge">Back-end</span></h3>
+              <p>
+                O "lado servidor" da aplicação: lógica de negócio, banco de dados
+                e APIs. Não é visível diretamente pelo usuário.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="backend">
+              <h3>PostgreSQL <span class="cat-badge">Back-end</span></h3>
+              <p>
+                Banco de dados relacional open source. Você conversa com ele
+                usando <strong>SQL</strong> (Structured Query Language), a
+                linguagem para consultar e manipular dados em tabelas.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="ferramentas">
+              <h3>Git <span class="cat-badge">Ferramentas</span></h3>
+              <p>
+                Sistema de controle de versão: guarda o histórico do seu código e
+                permite trabalhar em equipe sem sobrescrever o trabalho alheio.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="ferramentas">
+              <h3>npm <span class="cat-badge">Ferramentas</span></h3>
+              <p>
+                Node Package Manager. Gerenciador de pacotes do Node.js, usado
+                para instalar bibliotecas e rodar scripts do projeto.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="ferramentas">
+              <h3>CLI <span class="cat-badge">Ferramentas</span></h3>
+              <p>
+                Command Line Interface. Interface de texto onde você digita
+                comandos — o terminal. Rápida e poderosa.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>TypeScript <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Superset do JavaScript que adiciona tipagem estática, ajudando a
+                pegar erros antes mesmo de rodar o código.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="web">
+              <h3>localStorage <span class="cat-badge">Web</span></h3>
+              <p>
+                Armazenamento do navegador que guarda dados (como texto) mesmo
+                após fechar a página. Útil para preferências e estado simples.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>Promise <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Objeto que representa um valor que estará disponível no futuro —
+                a base do código assíncrono em JavaScript.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="web">
+              <h3>Endpoint <span class="cat-badge">Web</span></h3>
+              <p>
+                Uma URL específica de uma API que responde a um pedido. Ex:
+                <code>/api/usuarios</code> retorna a lista de usuários.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="ferramentas">
+              <h3>Deploy <span class="cat-badge">Ferramentas</span></h3>
+              <p>
+                Publicar a aplicação em um servidor para que fique acessível na
+                internet (ex: Vercel, Netlify, Render).
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="frontend">
+              <h3>Acessibilidade (a11y) <span class="cat-badge">Front-end</span></h3>
+              <p>
+                Prática de tornar sites usáveis por todas as pessoas, incluindo
+                quem usa leitores de tela ou navega só pelo teclado.
+              </p>
+            </div>
+            <div class="glossary-item" data-cat="backend">
+              <h3>REST <span class="cat-badge">Back-end</span></h3>
+              <p>
+                Estilo de arquitetura para APIs que usa os métodos HTTP (GET,
+                POST, PUT, DELETE) sobre recursos identificados por URLs.
+              </p>
+            </div>
+          </div>
+
+          <p class="glossary-empty" id="glossaryEmpty">
+            Nenhum termo encontrado. Tente outra palavra. 🔍
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Feito com 💜 para estudantes, por estudantes. — DevStudy</p>
+      </div>
+    </footer>
+
+    <script src="js/advanced-navigation.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+      // Filtro + busca do glossário
+      (function () {
+        const search = document.getElementById("glossarySearch");
+        const filters = document.querySelectorAll(".glossary-filter");
+        const items = document.querySelectorAll(".glossary-item");
+        const empty = document.getElementById("glossaryEmpty");
+        let activeCat = "all";
+
+        function apply() {
+          const term = search.value.trim().toLowerCase();
+          let visible = 0;
+          items.forEach((item) => {
+            const matchesCat =
+              activeCat === "all" || item.dataset.cat === activeCat;
+            const matchesText = item.textContent.toLowerCase().includes(term);
+            const show = matchesCat && matchesText;
+            item.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+          empty.style.display = visible === 0 ? "block" : "none";
+        }
+
+        search.addEventListener("input", apply);
+        filters.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filters.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeCat = btn.dataset.cat;
+            apply();
+          });
+        });
+      })();
+    </script>
+    <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script>
+    // Highlight only clean code blocks (no custom comment spans)
+    document.querySelectorAll('code[class*="language-"]').forEach(function(el) {
+      if (!el.querySelector('.comment, .js-comment')) {
+        Prism.highlightElement(el);
+      }
+    });
+    </script>
+  </body>
+</html>
