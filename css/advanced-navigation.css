@@ -310,18 +310,6 @@
   visibility: visible;
 }
 
-/* ==========================================
-   Reading Progress Bar
-   ========================================== */
-.reading-progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  background: linear-gradient(90deg, #667eea, #764ba2);
-  transition: width 0.2s ease;
-}
 
 /* ==========================================
    Quick Access Sidebar
