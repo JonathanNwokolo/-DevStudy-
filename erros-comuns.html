@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -157,6 +157,30 @@
 
           <li role="none"><a href="git.html" class="nav-link git-link" role="menuitem">Git</a></li>
 
+          <!-- IA -->
+          <li class="nav-item-dropdown" role="none">
+            <a href="ia-fundamentos.html" class="nav-link ia-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              IA
+              <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="menu">
+              <div class="mega-menu-content">
+                <div class="mega-menu-column">
+                  <h4>Comece aqui</h4>
+                  <a href="ia-fundamentos.html" role="menuitem">&#x1F9E0; Fundamentos de IA/ML</a>
+                  <a href="glossario.html" role="menuitem">&#x1F4D6; Gloss&#225;rio</a>
+                </div>
+                <div class="mega-menu-column">
+                  <h4>Na pr&#225;tica</h4>
+                  <a href="ia-devs.html" role="menuitem">&#x1F916; IA para Devs</a>
+                  <a href="ia-apis.html" role="menuitem">&#x1F50C; APIs de IA</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
           <li class="nav-item-dropdown" role="none">
             <a href="#" class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
               Recursos
@@ -199,7 +223,6 @@
         </div>
       </nav>
       <!-- Progress Bar -->
-      <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
     </header>
 
     <!-- Hero Section -->
@@ -265,6 +288,7 @@ items.map(item => ...)</span></code></pre>
           <button class="category-btn" data-category="debug">
             🔧 Debugging
           </button>
+          <button class="category-btn" data-category="ia">🤖 IA</button>
         </div>
 
         <!-- Barra de Busca -->
@@ -1963,6 +1987,128 @@ git push origin --force --all
 
 # ⚠️ TROQUE TODAS AS SENHAS EXPOSTAS!</code></pre>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Erros ao usar IA -->
+    <section class="section erros-section" data-category="ia">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🤖 IA</span>
+          <h2 class="section-title">Erros Comuns ao Programar com IA</h2>
+          <p class="section-description">
+            A IA acelera, mas tem armadilhas. Veja os deslizes mais frequentes
+            de quem usa ChatGPT, Claude e Copilot no código.
+          </p>
+        </div>
+
+        <div class="erros-grid">
+          <!-- IA Erro 1 -->
+          <div class="erro-card">
+            <div class="erro-header">
+              <span class="erro-numero">01</span>
+              <span class="erro-severity high">Alta Frequência</span>
+            </div>
+            <h3 class="erro-title">Colar a API key no front-end</h3>
+            <div class="erro-exemplo wrong">
+              <span class="exemplo-label">❌ Errado</span>
+              <pre><code>// script.js no navegador — QUALQUER um vê a chave!
+const openai = new OpenAI({ apiKey: "sk-abc123..." });</code></pre>
+            </div>
+            <div class="erro-exemplo correct">
+              <span class="exemplo-label">✅ Correto</span>
+              <pre><code>// A chave fica no back-end, em variável de ambiente
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+// O front chama o SEU servidor, nunca a API direto</code></pre>
+            </div>
+          </div>
+
+          <!-- IA Erro 2 -->
+          <div class="erro-card">
+            <div class="erro-header">
+              <span class="erro-numero">02</span>
+              <span class="erro-severity high">Alta Frequência</span>
+            </div>
+            <h3 class="erro-title">Confiar em bibliotecas que não existem</h3>
+            <div class="erro-exemplo wrong">
+              <span class="exemplo-label">❌ Situação</span>
+              <pre><code># A IA sugeriu um pacote convincente... que não existe
+npm install super-react-magic-hooks
+# npm error 404 Not Found</code></pre>
+            </div>
+            <div class="erro-exemplo correct">
+              <span class="exemplo-label">✅ Solução</span>
+              <pre><code># Confira o pacote no npmjs.com / na doc oficial
+# antes de instalar. A IA às vezes "inventa" libs.</code></pre>
+            </div>
+          </div>
+
+          <!-- IA Erro 3 -->
+          <div class="erro-card">
+            <div class="erro-header">
+              <span class="erro-numero">03</span>
+              <span class="erro-severity medium">Média Frequência</span>
+            </div>
+            <h3 class="erro-title">Aceitar código que você não entende</h3>
+            <div class="erro-exemplo wrong">
+              <span class="exemplo-label">❌ Errado</span>
+              <pre><code>// "Funciona, mas não sei por quê" → cola e commita</code></pre>
+            </div>
+            <div class="erro-exemplo correct">
+              <span class="exemplo-label">✅ Correto</span>
+              <pre><code>// Peça à IA: "explique linha por linha o que isso faz".
+// Código que você não entende é dívida técnica.</code></pre>
+            </div>
+          </div>
+
+          <!-- IA Erro 4 -->
+          <div class="erro-card">
+            <div class="erro-header">
+              <span class="erro-numero">04</span>
+              <span class="erro-severity medium">Média Frequência</span>
+            </div>
+            <h3 class="erro-title">Tratar alucinação como verdade</h3>
+            <div class="erro-exemplo wrong">
+              <span class="exemplo-label">❌ Situação</span>
+              <pre><code>// A IA citou um método/API que não existe,
+// com toda a confiança do mundo.</code></pre>
+            </div>
+            <div class="erro-exemplo correct">
+              <span class="exemplo-label">✅ Solução</span>
+              <pre><code>// Verifique fatos, nomes de métodos e versões na
+// documentação oficial. Soar confiante ≠ estar certo.</code></pre>
+            </div>
+          </div>
+
+          <!-- IA Erro 5 -->
+          <div class="erro-card">
+            <div class="erro-header">
+              <span class="erro-numero">05</span>
+              <span class="erro-severity low">Boa Prática</span>
+            </div>
+            <h3 class="erro-title">Prompt vago demais</h3>
+            <div class="erro-exemplo wrong">
+              <span class="exemplo-label">❌ Errado</span>
+              <pre><code>faz um formulário de login</code></pre>
+            </div>
+            <div class="erro-exemplo correct">
+              <span class="exemplo-label">✅ Correto</span>
+              <pre><code>Crie um formulário de login em HTML + CSS puro,
+acessível (labels ligados aos inputs), com email e
+senha required. Comente as partes principais.</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-tip" style="margin-top: 2rem">
+          <span class="callout-icon">🔗</span>
+          <div class="callout-body">
+            <strong>Aprofunde-se</strong>
+            Veja boas práticas completas em
+            <a href="ia-devs.html">IA para Devs</a> e como proteger a chave em
+            <a href="ia-apis.html">APIs de IA</a>.
           </div>
         </div>
       </div>

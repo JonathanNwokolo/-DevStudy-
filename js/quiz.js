@@ -274,6 +274,96 @@ const QUIZZES = {
       },
     ],
   },
+  ia: {
+    label: "IA",
+    emoji: "🤖",
+    questions: [
+      {
+        q: "O que significa a sigla LLM?",
+        options: [
+          "Large Language Model",
+          "Linear Learning Machine",
+          "Local Logic Module",
+          "Long Loop Method",
+        ],
+        answer: 0,
+        explanation:
+          "LLM = Large Language Model (Grande Modelo de Linguagem). É o que está por trás de ChatGPT, Claude e Gemini.",
+      },
+      {
+        q: "O que é um 'token' no contexto de LLMs?",
+        options: [
+          "Uma senha de acesso",
+          "Um pedaço de texto que o modelo processa",
+          "Um tipo de erro",
+          "A resposta final",
+        ],
+        answer: 1,
+        explanation:
+          "Token é o 'pedaço' de texto (≈ 4 caracteres) que o modelo lê/gera. Você paga por token nas APIs de IA.",
+      },
+      {
+        q: "Por que uma IA às vezes 'inventa' informações falsas?",
+        options: [
+          "Porque está com bug",
+          "Porque prevê o texto mais provável, que nem sempre é verdade",
+          "Porque a internet caiu",
+          "Porque ficou sem memória",
+        ],
+        answer: 1,
+        explanation:
+          "Isso se chama alucinação: o modelo prevê o texto mais provável, não consulta um banco de fatos. Sempre verifique.",
+      },
+      {
+        q: "Onde você deve guardar a API key de um serviço de IA?",
+        options: [
+          "No código do front-end",
+          "Em uma variável de ambiente no back-end",
+          "Em um comentário do HTML",
+          "Em uma imagem",
+        ],
+        answer: 1,
+        explanation:
+          "A chave fica em variável de ambiente no servidor. Nunca no front-end — qualquer pessoa veria o código.",
+      },
+      {
+        q: "Qual a relação entre IA, Machine Learning e Deep Learning?",
+        options: [
+          "São sinônimos",
+          "Deep Learning ⊂ Machine Learning ⊂ IA",
+          "IA ⊂ Machine Learning",
+          "Não têm relação",
+        ],
+        answer: 1,
+        explanation:
+          "São camadas: Deep Learning é um tipo de Machine Learning, que por sua vez é uma forma de fazer IA.",
+      },
+      {
+        q: "O que é a 'janela de contexto' de um modelo?",
+        options: [
+          "O tamanho da tela",
+          "Quantos tokens ele 'lembra' de uma vez",
+          "A velocidade da resposta",
+          "O número de usuários",
+        ],
+        answer: 1,
+        explanation:
+          "É o limite de tokens (pergunta + histórico + resposta) que cabe de uma vez. Passou disso, o começo é esquecido.",
+      },
+      {
+        q: "Qual é a melhor prática ao receber código gerado por IA?",
+        options: [
+          "Commitar direto sem ler",
+          "Ler, entender e testar antes de usar",
+          "Confiar 100% sempre",
+          "Nunca usar",
+        ],
+        answer: 1,
+        explanation:
+          "Use a IA para acelerar, mas leia e teste o código. Código que você não entende vira dívida técnica.",
+      },
+    ],
+  },
 };
 
 /* ---------- Estado ---------- */

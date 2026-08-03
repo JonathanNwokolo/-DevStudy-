@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initializeBookmarks();
   initializeBreadcrumbs();
   initializeKeyboardShortcuts();
-  initializeReadingProgress();
   initializeTableOfContents();
   initializeMegaMenu();
   initializeScrollSpy();
@@ -678,23 +677,6 @@ function updateBreadcrumbs() {
   `;
 }
 
-// ==========================================
-// Reading Progress
-// ==========================================
-function initializeReadingProgress() {
-  const progressBar = document.getElementById('readingProgress');
-  if (!progressBar) return;
-  
-  window.addEventListener('scroll', () => {
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight - windowHeight;
-    const scrolled = window.scrollY;
-    const progress = (scrolled / documentHeight) * 100;
-    
-    progressBar.style.width = `${Math.min(progress, 100)}%`;
-    progressBar.setAttribute('aria-valuenow', Math.min(progress, 100));
-  });
-}
 
 // ==========================================
 // Mega Menu
