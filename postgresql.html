@@ -148,6 +148,7 @@
                   <h4>Back-end</h4>
                   <a href="backend.html" role="menuitem">&#x1F7E2; Node.js</a>
                   <a href="postgresql.html" role="menuitem">&#x1F418; PostgreSQL</a>
+                  <a href="sql.html" role="menuitem">&#x1F42C; SQL &amp; MySQL</a>
                   <a href="apis.html" role="menuitem">&#x1F310; APIs &amp; Fetch</a>
                 </div>
               </div>
@@ -517,6 +518,137 @@ INSERT INTO usuarios (nome) VALUES ('Ana') RETURNING id;</code></pre>
             </table>
           </div>
 
+          <!-- Subconsultas e CTE -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🪆</span> Subconsultas &amp; CTE (WITH)</h3>
+            <p class="topic-description">
+              Quebre consultas grandes em partes legíveis. A <code>CTE</code> dá
+              nome a um resultado temporário.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>-- Subconsulta
+SELECT nome FROM usuarios
+WHERE id IN (SELECT usuario_id FROM pedidos WHERE total &gt; 100);
+
+-- CTE: mesmo resultado, mais legível
+WITH grandes_pedidos AS (
+  SELECT usuario_id FROM pedidos WHERE total &gt; 100
+)
+SELECT u.nome
+FROM usuarios u
+JOIN grandes_pedidos g ON g.usuario_id = u.id;</code></pre>
+            </div>
+          </div>
+
+          <!-- ALTER / DROP -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🛠️</span> Alterar &amp; apagar estrutura</h3>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>ALTER TABLE usuarios ADD COLUMN telefone VARCHAR(20);
+ALTER TABLE usuarios DROP COLUMN telefone;
+ALTER TABLE usuarios RENAME COLUMN nome TO nome_completo;
+
+TRUNCATE TABLE pedidos;        -- esvazia a tabela
+DROP TABLE IF EXISTS pedidos;  -- apaga a tabela</code></pre>
+            </div>
+            <div class="callout callout-danger">
+              <span class="callout-icon">🚨</span>
+              <div class="callout-body">
+                <strong>Sem volta</strong>
+                <code>DROP</code> e <code>TRUNCATE</code> apagam tudo de uma vez.
+                Faça backup (<code>pg_dump</code>) antes de rodar em produção.
+              </div>
+            </div>
+          </div>
+
+          <!-- Índices -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">⚡</span> Índices &amp; EXPLAIN</h3>
+            <p class="topic-description">
+              Índices aceleram buscas em tabelas grandes, como o índice de um
+              livro.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>CREATE INDEX idx_usuarios_email ON usuarios(email);
+
+-- Índice para colunas JSONB
+CREATE INDEX idx_eventos_dados ON eventos USING GIN (dados);
+
+-- Veja o plano de execução e o tempo real
+EXPLAIN ANALYZE SELECT * FROM usuarios WHERE email = 'ana@email.com';</code></pre>
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div class="callout-body">
+                <strong>Seq Scan x Index Scan</strong>
+                No <code>EXPLAIN</code>, <em>Seq Scan</em> lê a tabela inteira;
+                <em>Index Scan</em> usa o índice. Indexe colunas de
+                <code>WHERE</code>, <code>JOIN</code> e <code>ORDER BY</code>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Transações -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">🔒</span> Transações (ACID)</h3>
+            <p class="topic-description">
+              Vários comandos viram uma operação só: ou todos funcionam, ou
+              nenhum.
+            </p>
+            <div class="code-example">
+              <div class="code-header">
+                <span class="code-label">PostgreSQL</span>
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+              </div>
+              <pre><code>BEGIN;
+
+UPDATE contas SET saldo = saldo - 100 WHERE id = 1;
+UPDATE contas SET saldo = saldo + 100 WHERE id = 2;
+
+COMMIT;      -- confirma
+-- ROLLBACK; -- desfaz tudo</code></pre>
+            </div>
+          </div>
+
+          <!-- psql -->
+          <div class="topic-card">
+            <h3 class="topic-title"><span class="topic-icon">⌨️</span> Comandos úteis do psql</h3>
+            <table class="ref-table">
+              <thead>
+                <tr><th>Comando</th><th>Faz</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>\l</code></td><td>Lista os bancos</td></tr>
+                <tr><td><code>\c meu_banco</code></td><td>Conecta a um banco</td></tr>
+                <tr><td><code>\dt</code></td><td>Lista as tabelas</td></tr>
+                <tr><td><code>\d usuarios</code></td><td>Mostra colunas e chaves da tabela</td></tr>
+                <tr><td><code>\q</code></td><td>Sai do psql</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-danger">
+            <span class="callout-icon">🛡️</span>
+            <div class="callout-body">
+              <strong>SQL Injection</strong>
+              Nunca concatene texto do usuário na query. Use consultas
+              parametrizadas (<code>$1</code>, <code>$2</code>...) ou um ORM
+              como Prisma. Veja também <a href="sql.html">SQL &amp; MySQL</a>.
+            </div>
+          </div>
+
           <div class="callout callout-info">
             <span class="callout-icon">🧠</span>
             <div class="callout-body">
@@ -531,6 +663,11 @@ INSERT INTO usuarios (nome) VALUES ('Ana') RETURNING id;</code></pre>
 
           <h2 class="section-title" style="margin-top: 3rem">Continue aprendendo</h2>
           <div class="related-grid">
+            <a class="related-card" href="sql.html">
+              <span class="emoji">🐬</span>
+              <h4>SQL &amp; MySQL</h4>
+              <p>A linguagem SQL e as diferenças para o MySQL.</p>
+            </a>
             <a class="related-card" href="backend.html">
               <span class="emoji">🟢</span>
               <h4>Backend</h4>
