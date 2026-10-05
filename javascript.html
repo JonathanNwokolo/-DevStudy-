@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/javascript.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/eventloop-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -1632,7 +1633,102 @@ form.addEventListener("submit", (e) => {
       <div class="container">
         <div class="section-header">
           <span class="section-badge js-badge">⏱️ Assíncrono</span>
-          <h2 class="section-title">Promises e Async/Await</h2>
+          <h2 class="section-title">O Event Loop, Promises e Async</h2>
+        </div>
+
+        <!-- Simulador Visual Interativo Event Loop -->
+        <div class="eventloop-simulator-card" id="eventLoopSimulator" aria-label="Simulador Visual do Event Loop">
+          <div class="el-header">
+            <div class="el-title-row">
+              <div class="el-title-group">
+                <h3><span>🔄</span> Simulador Visual: Como o Event Loop Funciona</h3>
+                <p class="el-subtitle">Entenda por que código assíncrono executa em uma ordem diferente do que parece.</p>
+              </div>
+              <div class="el-controls">
+                <button type="button" class="el-btn el-btn-play" id="elBtnPlay">
+                  <span>▶️</span> Executar Tudo
+                </button>
+                <button type="button" class="el-btn el-btn-step" id="elBtnStep">
+                  <span>⏭️</span> Próximo Passo
+                </button>
+                <button type="button" class="el-btn el-btn-reset" id="elBtnReset">
+                  <span>🔄</span> Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="el-stage">
+            <!-- Coluna 1: Código -->
+            <div class="el-code-box">
+              <div class="el-code-title"><span>💻</span> Código JavaScript</div>
+              <div class="el-code-line" data-line="1">console.log("1: Síncrono");</div>
+              <div class="el-code-line" data-line="2">setTimeout(() =&gt; {</div>
+              <div class="el-code-line" data-line="3">&nbsp;&nbsp;console.log("2: Timeout");</div>
+              <div class="el-code-line" data-line="4">}, 0);</div>
+              <div class="el-code-line" data-line="5">Promise.resolve().then(() =&gt; {</div>
+              <div class="el-code-line" data-line="6">&nbsp;&nbsp;console.log("3: Promise");</div>
+              <div class="el-code-line" data-line="7">});</div>
+              <div class="el-code-line" data-line="8">console.log("4: Síncrono");</div>
+            </div>
+
+            <!-- Coluna 2: Call Stack, Web APIs e Filas -->
+            <div class="el-middle-zones">
+              <div class="el-top-row">
+                <div class="el-box">
+                  <div class="el-box-header">
+                    <span>📚 Call Stack</span>
+                    <span class="el-box-tag">LIFO</span>
+                  </div>
+                  <div class="el-items-list" id="elCallStack"></div>
+                </div>
+
+                <div class="el-box">
+                  <div class="el-box-header">
+                    <span>🌐 Web APIs</span>
+                    <span class="el-box-tag">Browser</span>
+                  </div>
+                  <div class="el-items-list" id="elWebApis"></div>
+                </div>
+              </div>
+
+              <div class="el-queues-row">
+                <div class="el-box">
+                  <div class="el-box-header">
+                    <span>⚡ Microtask Queue</span>
+                    <span class="el-box-tag" style="color:#059669;">Prioridade 1</span>
+                  </div>
+                  <div class="el-items-list" id="elMicrotasks"></div>
+                </div>
+
+                <div class="el-box">
+                  <div class="el-box-header">
+                    <span>⏳ Callback Queue</span>
+                    <span class="el-box-tag" style="color:#d97706;">Prioridade 2</span>
+                  </div>
+                  <div class="el-items-list" id="elCallbacks"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna 3: Event Loop Spinner & Console -->
+            <div class="el-right-zone">
+              <div class="el-spinner-box">
+                <div class="el-gear" id="elGear">⚙️</div>
+                <div class="el-gear-label">Event Loop</div>
+              </div>
+
+              <div class="el-console-box">
+                <div class="el-console-title">🖥️ Console Output</div>
+                <div class="el-console-lines" id="elConsole"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="el-footer">
+            <div class="el-footer-icon">💡</div>
+            <div id="elExplanationText">Clique em <strong>"▶️ Executar Tudo"</strong> para ver a mágica do Event Loop acontecer!</div>
+          </div>
         </div>
 
         <div class="topic-card">
@@ -1860,6 +1956,7 @@ mat.somar(1, 1);</code></pre>
     <!-- Scripts -->
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/eventloop-simulator.js"></script>
     <script>
       // Demo Event Listeners
       document.addEventListener("DOMContentLoaded", function () {

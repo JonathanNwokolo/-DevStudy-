@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/advanced-navigation.css" />
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/middleware-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -376,8 +377,85 @@ app.delete("/tarefas/:id", (req, res) =&gt; {
             <h3 class="topic-title"><span class="topic-icon">🧩</span> Middleware na prática</h3>
             <p class="topic-description">
               Uma função que roda <em>entre</em> a requisição e a resposta. Use
-              <code>next()</code> para passar adiante.
+              <code>next()</code> para passar adiante na esteira.
             </p>
+
+            <!-- Simulador Visual Interativo da Esteira de Middlewares -->
+            <div class="middleware-simulator-card" id="middlewareSimulator" aria-label="Simulador Visual da Esteira de Middlewares">
+              <div class="mw-header">
+                <div class="mw-title-group">
+                  <h3><span>⚙️</span> Simulador Visual: A Esteira de Middlewares do Express</h3>
+                  <p class="mw-subtitle">Veja como cada middleware inspeciona a requisição e decide se chama <code>next()</code> ou interrompe o fluxo.</p>
+                </div>
+                <div class="mw-controls">
+                  <span style="font-size:0.8rem; font-weight:700; color:#64748b;">Simular com:</span>
+                  <button type="button" class="mw-toggle-btn active" id="mwBtnValidToken">
+                    <span>🔑</span> Com Token Válido
+                  </button>
+                  <button type="button" class="mw-toggle-btn" id="mwBtnInvalidToken">
+                    <span>🚫</span> Sem Token (Anônimo)
+                  </button>
+                  <button type="button" class="mw-btn-run" id="mwBtnRun">
+                    <span>▶️</span> Simular Passagem
+                  </button>
+                </div>
+              </div>
+
+              <div class="mw-stage">
+                <div class="mw-pipeline-track">
+                  <!-- Portão 1: Cliente -->
+                  <div class="mw-gate" id="mwGateClient">
+                    <div class="mw-gate-icon">💻</div>
+                    <div class="mw-gate-name">Cliente</div>
+                    <span class="mw-gate-status">Pronto</span>
+                  </div>
+
+                  <span class="mw-arrow-separator">➔</span>
+
+                  <!-- Portão 2: Logger -->
+                  <div class="mw-gate" id="mwGateLogger">
+                    <div class="mw-gate-icon">📝</div>
+                    <div class="mw-gate-name">Logger</div>
+                    <span class="mw-gate-status">Aguardando</span>
+                  </div>
+
+                  <span class="mw-arrow-separator">➔</span>
+
+                  <!-- Portão 3: Auth -->
+                  <div class="mw-gate" id="mwGateAuth">
+                    <div class="mw-gate-icon">🛡️</div>
+                    <div class="mw-gate-name">Auth / Token</div>
+                    <span class="mw-gate-status">Aguardando</span>
+                  </div>
+
+                  <span class="mw-arrow-separator">➔</span>
+
+                  <!-- Portão 4: Rate Limit -->
+                  <div class="mw-gate" id="mwGateRate">
+                    <div class="mw-gate-icon">⏱️</div>
+                    <div class="mw-gate-name">Rate Limiter</div>
+                    <span class="mw-gate-status">Aguardando</span>
+                  </div>
+
+                  <span class="mw-arrow-separator">➔</span>
+
+                  <!-- Portão 5: Rota / Controller -->
+                  <div class="mw-gate" id="mwGateRoute">
+                    <div class="mw-gate-icon">🎯</div>
+                    <div class="mw-gate-name">Rota VIP (Controller)</div>
+                    <span class="mw-gate-status">Aguardando</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mw-footer">
+                <div class="mw-terminal-log" id="mwTermLog">&gt; Pronto para enviar requisição: GET /api/v1/painel-vip</div>
+                <div class="mw-didactic-text" id="mwExplanation">
+                  Clique em <strong>"▶️ Simular Passagem"</strong> para ver a requisição passar pelos middlewares do Express!
+                </div>
+              </div>
+            </div>
+
             <div class="code-example">
               <div class="code-header">
                 <span class="code-label">JavaScript (Node)</span>
@@ -496,6 +574,7 @@ app.get("/perfil", autenticar, (req, res) =&gt; {
 
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/middleware-simulator.js"></script>
     <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>

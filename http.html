@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/http.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/http-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -316,6 +317,172 @@
           tem uma semântica específica.
         </p>
 
+        <!-- Simulador Visual Interativo HTTP -->
+        <div class="http-simulator-card" id="httpSimulator" aria-label="Simulador Interativo do Ciclo HTTP">
+          <!-- Header & Controls -->
+          <div class="sim-header">
+            <div class="sim-title-row">
+              <div class="sim-title-group">
+                <h3><span>📡</span> Simulador Visual: Ciclo de Vida HTTP</h3>
+                <p class="sim-subtitle">Veja como um método viaja do seu computador até o servidor e o que acontece no banco de dados.</p>
+              </div>
+              <div class="sim-badge-live">
+                <span class="sim-pulse-dot"></span>
+                <span>Interativo</span>
+              </div>
+            </div>
+
+            <div class="sim-controls-bar">
+              <div class="sim-methods-tabs" role="tablist" aria-label="Escolha o Método HTTP">
+                <button type="button" class="sim-method-btn m-get active" data-method="GET" role="tab" aria-selected="true">
+                  <span>📥</span> GET
+                </button>
+                <button type="button" class="sim-method-btn m-post" data-method="POST" role="tab" aria-selected="false">
+                  <span>📤</span> POST
+                </button>
+                <button type="button" class="sim-method-btn m-put" data-method="PUT" role="tab" aria-selected="false">
+                  <span>🔄</span> PUT
+                </button>
+                <button type="button" class="sim-method-btn m-patch" data-method="PATCH" role="tab" aria-selected="false">
+                  <span>🔧</span> PATCH
+                </button>
+                <button type="button" class="sim-method-btn m-delete" data-method="DELETE" role="tab" aria-selected="false">
+                  <span>🗑️</span> DELETE
+                </button>
+              </div>
+
+              <div class="sim-action-group">
+                <button type="button" class="sim-btn-speed" id="simBtnSpeed" title="Alterar velocidade da simulação">
+                  <span>⚡</span> 1x (Normal)
+                </button>
+                <button type="button" class="sim-btn-run" id="simBtnRun">
+                  <span>▶️</span> Disparar Requisição
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage (Visual Graphic) -->
+          <div class="sim-stage">
+            <div class="sim-nodes-row">
+              <!-- Client (Computador / Navegador) -->
+              <div class="sim-node" id="simClientNode">
+                <div class="sim-node-header">
+                  <span class="sim-node-role">💻 Seu Computador</span>
+                  <span class="sim-node-badge">Cliente</span>
+                </div>
+                <div class="sim-device-screen">
+                  <div class="sim-screen-bar">
+                    <span class="sim-screen-dot"></span>
+                    <span class="sim-screen-dot"></span>
+                    <span class="sim-screen-dot"></span>
+                  </div>
+                  <div class="sim-screen-url" id="simClientUrl">GET /api/usuarios/42</div>
+                  <div class="sim-screen-body-preview" id="simClientBodyPreview">(Sem body)</div>
+                </div>
+                <div class="sim-client-base"></div>
+                <div class="sim-node-footer-status" id="simClientStatus">Pronto para enviar</div>
+              </div>
+
+              <!-- Rede / Internet Pipe -->
+              <div class="sim-network-pipe">
+                <!-- Ida (Request) -->
+                <div class="sim-track-lane" id="simReqLane">
+                  <div class="sim-track-line"></div>
+                  <span class="sim-track-label">Requisição ➔</span>
+                  <div class="sim-packet req-packet" id="simReqPacket">📦 GET</div>
+                </div>
+
+                <!-- Volta (Response) -->
+                <div class="sim-track-lane" id="simResLane">
+                  <div class="sim-track-line"></div>
+                  <span class="sim-track-label">⬅ Resposta</span>
+                  <div class="sim-packet res-packet" id="simResPacket">↩️ 200 OK</div>
+                </div>
+              </div>
+
+              <!-- Servidor & Database -->
+              <div class="sim-node" id="simServerNode">
+                <div class="sim-node-header">
+                  <span class="sim-node-role">🖥️ Servidor &amp; DB</span>
+                  <span class="sim-node-badge">API REST</span>
+                </div>
+                <div class="sim-server-rack">
+                  <div class="sim-rack-unit">
+                    <span class="sim-rack-unit-label">API SERVER</span>
+                    <div class="sim-rack-leds">
+                      <span class="sim-led green"></span>
+                      <span class="sim-led blue"></span>
+                      <span class="sim-led orange"></span>
+                    </div>
+                  </div>
+                  <div class="sim-db-box">
+                    <span class="sim-db-cylinder" id="simDbCylinder">🗄️</span>
+                    <span>Database</span>
+                  </div>
+                </div>
+                <div class="sim-node-footer-status" id="simServerStatus">Aguardando requisição...</div>
+              </div>
+            </div>
+
+            <!-- Stepper de Progresso -->
+            <div class="sim-stepper">
+              <div class="sim-step-item active" data-step="1">
+                <span class="sim-step-num">1</span>
+                <span>Prepara Requisição</span>
+              </div>
+              <div class="sim-step-item" data-step="2">
+                <span class="sim-step-num">2</span>
+                <span>Viaja pela Rede</span>
+              </div>
+              <div class="sim-step-item" data-step="3">
+                <span class="sim-step-num">3</span>
+                <span>Servidor Processa</span>
+              </div>
+              <div class="sim-step-item" data-step="4">
+                <span class="sim-step-num">4</span>
+                <span>Resposta Retorna</span>
+              </div>
+              <div class="sim-step-item" data-step="5">
+                <span class="sim-step-num">5</span>
+                <span>Sucesso!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspector Panel (Request & Response) -->
+          <div class="sim-inspector">
+            <div class="sim-inspector-grid">
+              <!-- Request Details -->
+              <div class="sim-pane">
+                <div class="sim-pane-header">
+                  <span>📤 Requisição Enviada (HTTP Request)</span>
+                  <span style="font-size: 0.72rem; color: #64748b;">HTTP/1.1</span>
+                </div>
+                <div class="sim-pane-content" id="simReqInspector">
+                  <!-- Injetado via JS -->
+                </div>
+              </div>
+
+              <!-- Response Details -->
+              <div class="sim-pane">
+                <div class="sim-pane-header">
+                  <span>📥 Resposta da API (HTTP Response)</span>
+                  <span style="font-size: 0.72rem; color: #10b981;">Em tempo real</span>
+                </div>
+                <div class="sim-pane-content" id="simResInspector">
+                  <!-- Injetado via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Didactic Explanations -->
+            <div class="sim-didactic-box" id="simDidacticBox">
+              <!-- Injetado via JS -->
+            </div>
+          </div>
+        </div>
+
         <div class="methods-grid">
           <div class="method-card get">
             <div class="method-header">
@@ -326,6 +493,9 @@
             <div class="code-block">
               <code>GET /api/users/123</code>
             </div>
+            <button type="button" class="btn-simulate-in-card" onclick="selectSimulatorMethod('GET')">
+              ⚡ Testar no Simulador
+            </button>
           </div>
 
           <div class="method-card post">
@@ -340,6 +510,9 @@
                 }</code
               >
             </div>
+            <button type="button" class="btn-simulate-in-card" onclick="selectSimulatorMethod('POST')">
+              ⚡ Testar no Simulador
+            </button>
           </div>
 
           <div class="method-card put">
@@ -354,6 +527,9 @@
                 "joao@email.com" }</code
               >
             </div>
+            <button type="button" class="btn-simulate-in-card" onclick="selectSimulatorMethod('PUT')">
+              ⚡ Testar no Simulador
+            </button>
           </div>
 
           <div class="method-card patch">
@@ -365,6 +541,9 @@
             <div class="code-block">
               <code>PATCH /api/users/123 { "name": "João Carlos" }</code>
             </div>
+            <button type="button" class="btn-simulate-in-card" onclick="selectSimulatorMethod('PATCH')">
+              ⚡ Testar no Simulador
+            </button>
           </div>
 
           <div class="method-card delete">
@@ -376,6 +555,9 @@
             <div class="code-block">
               <code>DELETE /api/users/123</code>
             </div>
+            <button type="button" class="btn-simulate-in-card" onclick="selectSimulatorMethod('DELETE')">
+              ⚡ Testar no Simulador
+            </button>
           </div>
 
           <div class="method-card options">
@@ -1096,6 +1278,7 @@
     <!-- Scripts -->
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/http-simulator.js"></script>
     <script>
       // Copy to clipboard
       function copyCode(button) {

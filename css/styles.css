@@ -2430,10 +2430,7 @@ code {
 }
 
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
-  }
-
+  /* O menu lateral mobile é estilizado por mobile-enhanced.css */
   .mobile-menu-btn {
     display: flex;
   }

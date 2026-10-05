@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/advanced-navigation.css" />
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/sql-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -411,6 +412,79 @@ DELETE FROM usuarios WHERE id = 1;</code></pre>
           <!-- JOIN -->
           <div class="topic-card">
             <h3 class="topic-title"><span class="topic-icon">🔗</span> JOIN — juntando tabelas</h3>
+
+            <!-- Visualizador Interativo SQL JOINs -->
+            <div class="sql-joins-card" id="sqlSimulator" aria-label="Visualizador Interativo de SQL JOINs">
+              <div class="sql-header">
+                <div class="sql-title-group">
+                  <h3><span>📊</span> Visualizador Interativo: SQL JOINs em Ação</h3>
+                  <p class="sql-subtitle">Clique nos botões abaixo para ver como as tabelas <code>usuarios</code> e <code>pedidos</code> se combinam visualmente.</p>
+                </div>
+                <div class="sql-tabs-bar">
+                  <button type="button" class="sql-tab-btn active" data-join="INNER">INNER JOIN</button>
+                  <button type="button" class="sql-tab-btn" data-join="LEFT">LEFT JOIN</button>
+                  <button type="button" class="sql-tab-btn" data-join="RIGHT">RIGHT JOIN</button>
+                  <button type="button" class="sql-tab-btn" data-join="FULL">FULL OUTER JOIN</button>
+                </div>
+              </div>
+
+              <div class="sql-stage">
+                <!-- Tabelas Origem e Venn -->
+                <div class="sql-sources-row">
+                  <!-- Tabela A -->
+                  <div class="sql-table-box">
+                    <div class="sql-table-title">Tabela: usuarios (A)</div>
+                    <table class="sql-mini-table">
+                      <thead><tr><th>id</th><th>nome</th></tr></thead>
+                      <tbody id="sqlUsersTbody"></tbody>
+                    </table>
+                  </div>
+
+                  <!-- Diagrama de Venn -->
+                  <div class="sql-venn-container">
+                    <svg class="sql-venn-svg" viewBox="0 0 160 100">
+                      <!-- Circle A -->
+                      <circle id="vennCircleA" cx="60" cy="50" r="38" fill="#10b981" opacity="0.65" />
+                      <!-- Circle B -->
+                      <circle id="vennCircleB" cx="100" cy="50" r="38" fill="#10b981" opacity="0.65" />
+                      <!-- Intersection path -->
+                      <path id="vennIntersection" d="M 80 18 A 38 38 0 0 1 80 82 A 38 38 0 0 1 80 18 Z" fill="#10b981" />
+                    </svg>
+                    <span style="font-size:0.7rem; font-weight:700; color:#64748b; margin-top:4px;">Diagrama de Venn</span>
+                  </div>
+
+                  <!-- Tabela B -->
+                  <div class="sql-table-box">
+                    <div class="sql-table-title">Tabela: pedidos (B)</div>
+                    <table class="sql-mini-table">
+                      <thead><tr><th>id</th><th>usuario_id</th><th>valor</th></tr></thead>
+                      <tbody id="sqlOrdersTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Query gerada -->
+                <div class="sql-query-display" id="sqlQueryCode"></div>
+
+                <!-- Tabela Resultado -->
+                <div class="sql-result-box">
+                  <div class="sql-result-header">
+                    <span>Resultado da Consulta</span>
+                    <span id="sqlResultCount" style="font-size:0.75rem; font-weight:600;"></span>
+                  </div>
+                  <table class="sql-mini-table">
+                    <thead><tr><th>u.id</th><th>u.nome</th><th>p.id (pedido_id)</th><th>p.valor</th></tr></thead>
+                    <tbody id="sqlResultsTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="sql-footer">
+                <div style="font-size: 1.4rem;">💡</div>
+                <div id="sqlExplanation"></div>
+              </div>
+            </div>
+
             <div class="code-example">
               <div class="code-header">
                 <span class="code-label">SQL</span>
@@ -647,6 +721,7 @@ const [linhas] = await db.execute(
 
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/sql-simulator.js"></script>
     <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>

@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/git.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/git-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -459,10 +460,96 @@
     <!-- Comandos Básicos -->
     <section class="content-section alt-bg" id="basics">
       <div class="container">
-        <h2 class="section-title">
-          <span class="title-icon">🚀</span>
-          Comandos Básicos
-        </h2>
+        <p class="section-description">
+          Aprenda o ciclo de vida do Git visualizando onde seus arquivos e commits estão em tempo real.
+        </p>
+
+        <!-- Simulador Visual Interativo Git -->
+        <div class="git-simulator-card" id="gitSimulator" aria-label="Simulador Visual das 4 Áreas do Git">
+          <div class="git-sim-header">
+            <div class="git-sim-title-row">
+              <div class="git-sim-title-group">
+                <h3><span>🌿</span> Simulador Visual: As 4 Áreas do Git &amp; Branches</h3>
+                <p class="git-sim-subtitle">Veja arquivos se moverem do seu computador até o GitHub passo a passo.</p>
+              </div>
+              <div class="git-sim-actions">
+                <button type="button" class="git-cmd-btn btn-add" id="gitBtnAdd">
+                  <span>➕</span> git add .
+                </button>
+                <button type="button" class="git-cmd-btn btn-commit" id="gitBtnCommit">
+                  <span>📦</span> git commit
+                </button>
+                <button type="button" class="git-cmd-btn btn-push" id="gitBtnPush">
+                  <span>🚀</span> git push
+                </button>
+                <button type="button" class="git-cmd-btn btn-branch" id="gitBtnBranch">
+                  <span>🌿</span> git checkout -b feature
+                </button>
+                <button type="button" class="git-cmd-btn btn-reset" id="gitBtnReset" title="Reiniciar simulação">
+                  <span>🔄</span> Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="git-sim-stage">
+            <div class="git-areas-grid">
+              <!-- Area 1: Working Directory -->
+              <div class="git-area-box" id="gitWorkingBox">
+                <div class="git-area-header">
+                  <span class="git-area-title">📂 Working Dir</span>
+                  <span class="git-area-tag">Local</span>
+                </div>
+                <div class="git-files-container" id="gitWorkingFiles">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Area 2: Staging Area -->
+              <div class="git-area-box" id="gitStagingBox">
+                <div class="git-area-header">
+                  <span class="git-area-title">📋 Staging Area</span>
+                  <span class="git-area-tag">Index</span>
+                </div>
+                <div class="git-files-container" id="gitStagingFiles">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Area 3: Local Repository -->
+              <div class="git-area-box" id="gitLocalBox">
+                <div class="git-area-header">
+                  <span class="git-area-title">📦 Local Repo</span>
+                  <span class="git-area-tag">.git</span>
+                </div>
+                <div class="git-commits-stream" id="gitLocalCommits">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Area 4: Remote Repository -->
+              <div class="git-area-box" id="gitRemoteBox">
+                <div class="git-area-header">
+                  <span class="git-area-title">☁️ Remote Repo</span>
+                  <span class="git-area-tag">GitHub</span>
+                </div>
+                <div class="git-commits-stream" id="gitRemoteCommits">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="git-sim-footer">
+            <div class="git-terminal" id="gitTerminalOutput">
+              <div class="git-term-line"><span class="git-term-prompt">$</span> git status</div>
+              <div class="git-term-line git-term-out">On branch main - 2 files modified, 1 untracked.</div>
+            </div>
+            <div class="git-sim-explanation" id="gitExplanation">
+              💡 Clique em <strong>git add .</strong> para mover as alterações locais para a <em>Staging Area</em> (o palco de preparação)!
+            </div>
+          </div>
+        </div>
 
         <div class="commands-grid">
           <!-- Init -->
@@ -1157,6 +1244,7 @@
     <!-- Scripts -->
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/git-simulator.js"></script>
     <script>
       // Copy to clipboard
       function copyCode(button) {

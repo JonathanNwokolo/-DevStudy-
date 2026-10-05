@@ -103,13 +103,22 @@ function animateValue(element, start, end, duration) {
 // ==========================================
 function initializeMobileMenu() {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileOverlay = document.getElementById('mobileOverlay');
+  let mobileOverlay = document.getElementById('mobileOverlay');
   const navLinks = document.querySelector('.nav-links');
   
   if (!mobileMenuBtn || !navLinks) return;
+
+  // Create mobile overlay if not already in DOM
+  if (!mobileOverlay) {
+    mobileOverlay = document.createElement('div');
+    mobileOverlay.id = 'mobileOverlay';
+    mobileOverlay.className = 'mobile-overlay';
+    document.body.appendChild(mobileOverlay);
+  }
   
   // Toggle menu
-  mobileMenuBtn.addEventListener('click', () => {
+  mobileMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     const isActive = navLinks.classList.contains('active');
     
     if (isActive) {
@@ -120,12 +129,13 @@ function initializeMobileMenu() {
   });
   
   // Close on overlay click
-  mobileOverlay?.addEventListener('click', closeMenu);
+  mobileOverlay.addEventListener('click', closeMenu);
   
-  // Close on link click
-  navLinks.querySelectorAll('.nav-link').forEach(link => {
+  // Close on link click only for actual destination links, NOT dropdown headers!
+  navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
-      if (window.innerWidth <= 968) {
+      const isDropdownToggle = link.parentElement.classList.contains('nav-item-dropdown') && link.classList.contains('nav-link');
+      if (!isDropdownToggle && window.innerWidth <= 968) {
         closeMenu();
       }
     });
