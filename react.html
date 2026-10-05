@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/mobile-enhanced.css" />
     <link rel="stylesheet" href="css/react.css" />
     <link rel="stylesheet" href="css/conteudos.css" />
+    <link rel="stylesheet" href="css/react-simulator.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
       rel="stylesheet"
@@ -426,12 +427,81 @@
           <div class="concept-card">
             <div class="concept-header">
               <span class="concept-icon">🔄</span>
-              <h3>Estado (State)</h3>
+              <h3>Estado (State) &amp; Virtual DOM</h3>
             </div>
             <p>
               O estado permite que componentes mantenham e atualizem dados que
-              mudam ao longo do tempo. Use o Hook useState.
+              mudam ao longo do tempo com o Hook <code>useState</code>. O React usa o <strong>Virtual DOM</strong> para descobrir o que mudou e atualizar apenas aquele elemento na tela.
             </p>
+
+            <!-- Simulador Visual Interativo React -->
+            <div class="react-simulator-card" id="reactSimulator" aria-label="Simulador de Virtual DOM e Estado">
+              <div class="rsim-header">
+                <div class="rsim-title-group">
+                  <h3><span>⚛️</span> Simulador Visual: Virtual DOM Diffing em Ação</h3>
+                  <p class="rsim-subtitle">Clique no botão para alterar o estado e observe como o React atualiza apenas o nó modificado no DOM real.</p>
+                </div>
+                <div class="rsim-controls">
+                  <button type="button" class="rsim-btn rsim-btn-inc" id="rsimBtnInc">
+                    <span>➕</span> setCount(count + 1)
+                  </button>
+                  <button type="button" class="rsim-btn rsim-btn-dec" id="rsimBtnDec">
+                    <span>➖</span> setCount(count - 1)
+                  </button>
+                  <button type="button" class="rsim-btn rsim-btn-reset" id="rsimBtnReset">
+                    <span>🔄</span> Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="rsim-stage">
+                <!-- Coluna 1: Árvore do Virtual DOM -->
+                <div class="rsim-pane">
+                  <div class="rsim-pane-title">
+                    <span>🌳 Árvore Virtual DOM (Na Memória)</span>
+                    <span id="rsimDiffStatus" style="font-size:0.7rem; font-weight:700; color:#10b981;">Sem alterações</span>
+                  </div>
+
+                  <div class="rsim-tree-node">
+                    &lt;App /&gt;
+                  </div>
+                  <div class="rsim-tree-node rsim-indent-1">
+                    &lt;Header title="DevStudy" /&gt; <span style="font-size:0.65rem; color:#94a3b8;">(estático)</span>
+                  </div>
+                  <div class="rsim-tree-node rsim-indent-1" id="rsimNodeCounter">
+                    &lt;Contador /&gt;
+                  </div>
+                  <div class="rsim-tree-node rsim-indent-2" id="rsimNodeText">
+                    &lt;p&gt;Cliques: <strong>0</strong>&lt;/p&gt;
+                  </div>
+                  <div class="rsim-tree-node rsim-indent-1">
+                    &lt;Footer /&gt; <span style="font-size:0.65rem; color:#94a3b8;">(estático)</span>
+                  </div>
+                </div>
+
+                <!-- Coluna 2: DOM Real Renderizado -->
+                <div class="rsim-pane">
+                  <div class="rsim-pane-title">
+                    <span>🖥️ DOM Real (Navegador)</span>
+                    <span style="font-size:0.7rem; color:#0284c7; font-weight:700;">Reconciliação Eficiente</span>
+                  </div>
+
+                  <div class="rsim-rendered-card">
+                    <div style="font-size: 0.85rem; color:#64748b; font-weight: 600;">Resultado Visual do Componente:</div>
+                    <span class="rsim-state-badge" id="rsimRealDomNumber">0</span>
+                    <div style="font-size: 0.75rem; color:#94a3b8;">Apenas o número acima é repintado no DOM real pelo React!</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rsim-footer">
+                <div style="font-size: 1.4rem;">💡</div>
+                <div id="rsimExplanation">
+                  Clique em <strong>setCount(count + 1)</strong> acima para ver o processo de <em>Diffing</em> em ação na árvore do Virtual DOM!
+                </div>
+              </div>
+            </div>
+
             <div class="code-example">
               <pre><code><span class="react-keyword">import</span> { <span class="react-var">useState</span> } <span class="react-keyword">from</span> <span class="react-string">'react'</span>;
 
@@ -1463,6 +1533,7 @@
 
     <script src="js/advanced-navigation.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/react-simulator.js"></script>
     <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>

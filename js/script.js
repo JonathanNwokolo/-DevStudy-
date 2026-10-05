@@ -92,14 +92,7 @@ function initializeNavigation() {
             }
         });
     });
-    
-    // Menu mobile
-    if (mobileMenuBtn && navLinksContainer) {
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinksContainer.classList.toggle('mobile-open');
-            mobileMenuBtn.classList.toggle('active');
-        });
-    }
+    // Menu mobile é gerenciado centralmente por advanced-navigation.js
 }
 
 // ==========================================
