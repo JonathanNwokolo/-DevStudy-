@@ -50,6 +50,11 @@ const DONE_ICON = `
 export function initCopyButtons() {
   window.copyCode = copyCode;
 
+  // Blocos com rolagem horizontal precisam receber foco para uso por teclado.
+  document.querySelectorAll('.code-block code, .page-study table').forEach((scrollArea) => {
+    if (scrollArea.scrollWidth > scrollArea.clientWidth) scrollArea.tabIndex = 0;
+  });
+
   document.querySelectorAll('pre code').forEach((codeBlock) => {
     const pre = codeBlock.parentElement;
 

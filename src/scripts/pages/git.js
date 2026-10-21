@@ -8,3 +8,14 @@ document.querySelectorAll('.install-tab').forEach((tab) => {
     document.getElementById(tab.getAttribute('data-os'))?.classList.add('active');
   });
 });
+
+// Let keyboard users scroll long command examples when they actually overflow.
+function updateScrollableCodeFocus() {
+  document.querySelectorAll('.code-block code, .example code').forEach((code) => {
+    if (code.scrollWidth > code.clientWidth + 1) code.tabIndex = 0;
+    else code.removeAttribute('tabindex');
+  });
+}
+window.addEventListener('resize', updateScrollableCodeFocus);
+document.fonts.ready.then(updateScrollableCodeFocus);
+updateScrollableCodeFocus();

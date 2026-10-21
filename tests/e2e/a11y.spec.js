@@ -3,24 +3,52 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Baseline de acessibilidade automatizada (axe-core). NÃO é uma auditoria WCAG completa:
-// axe cobre só uma fração dos critérios; leitor de tela, ordem de foco real e contraste
-// em todos os estados continuam NOT VERIFIED.
-//
-// Política: falha se houver violações com impacto "critical" em qualquer página.
-// Violações "serious"/"moderate" são registradas em test-results/a11y-baseline.json.
+// Axe covers automated WCAG checks; keyboard and screen reader review remain manual.
 const PAGES = ['index', 'css', 'javascript', 'git', 'roadmap', 'glossario', 'cheatsheets'];
-const summary = {};
+const SIZES = { desktop: 1440, tablet: 768, mobile: 390 };
 
-for (const p of PAGES) {
-  test(`axe: ${p}.html sem violações críticas`, async ({ page }) => {
-    await page.goto(`/${p}.html`);
-    await page.waitForTimeout(800);
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    summary[p] = results.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
-    fs.mkdirSync('test-results', { recursive: true });
-    fs.writeFileSync(path.join('test-results', `a11y-${p}.json`), JSON.stringify(summary[p], null, 2));
-    const critical = results.violations.filter((v) => v.impact === 'critical');
-    expect(critical.map((v) => `${v.id} (${v.nodes.length})`)).toEqual([]);
-  });
+async function audit(page, name, theme, size, state = 'default') {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  const violations = results.violations.map(({ id, impact, nodes }) => ({
+    id, impact, nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+  }));
+  const dir = path.join('docs', 'a11y-evidence', 'runs');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}-${theme}-${size}-${state}.json`), JSON.stringify(violations, null, 2));
+  const blockers = violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+  expect(blockers.map(({ id, impact, nodes }) => `${id} ${impact}: ${nodes.length} nodes\n${nodes.map(({ target, failureSummary }) => `${target.join(' ')}: ${failureSummary}`).join('\n')}`)).toEqual([]);
+}
+
+for (const name of PAGES) {
+  for (const theme of ['light', 'dark']) {
+    const sizes = ['desktop', ...(name === 'index' || name === 'javascript' ? ['tablet', 'mobile'] : [])];
+    for (const size of sizes) {
+      test(`axe: ${name} ${theme} ${size} sem critical/serious`, async ({ page }) => {
+        await page.setViewportSize({ width: SIZES[size], height: 980 });
+        await page.goto(`/${name}.html`);
+        if (theme === 'dark') await page.locator('#themeToggle').click();
+        await page.waitForTimeout(800);
+        await audit(page, name, theme, size);
+      });
+    }
+  }
+}
+
+for (const name of ['index', 'javascript']) {
+  for (const theme of ['light', 'dark']) {
+    test(`axe: ${name} ${theme} hover/foco`, async ({ page }) => {
+      await page.goto(`/${name}.html`);
+      if (theme === 'dark') await page.locator('#themeToggle').click();
+      await page.waitForTimeout(800);
+      if (name === 'javascript') {
+        await expect(page.locator('.study-rail-left a[aria-current="page"]')).toHaveCount(1);
+      }
+      await page.locator(name === 'index' ? '.adventure-card' : '.js-hero .btn').first().hover();
+      await audit(page, name, theme, 'desktop', 'hover');
+      await page.locator('#themeToggle').focus();
+      await audit(page, name, theme, 'desktop', 'focus');
+    });
+  }
 }

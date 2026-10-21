@@ -1,6 +1,7 @@
 {# Cabeçalho + navegação principal (único para as 23 páginas). Na home, links para index.html#x viram âncoras locais (#x). #}
 {% set homeBase = "" if home else "index.html" %}
 <header class="header">
+      <div class="announcement"><strong>✳ DEVSTUDY</strong><span> // UM LUGAR PARA APRENDER, TESTAR E DESCOBRIR · 100% OPEN SOURCE</span></div>
       <nav class="navbar" role="navigation" aria-label="Navegação principal">
         <a href="{{ "#home" if home else "index.html" }}" class="logo" aria-label="DevStudy - Página inicial">
           <span class="logo-icon" aria-hidden="true">&#60;/&#62;</span>
@@ -163,6 +164,7 @@
         </ul>
 
         <div class="nav-actions">
+          <a class="open-source-link" href="https://github.com/JonathanNwokolo/-DevStudy-" target="_blank" rel="noopener noreferrer">✦ OPEN SOURCE ↗</a>
           <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre tema claro e escuro" title="Alternar tema (T)">
             <span class="sun-icon" aria-hidden="true">&#x2600;&#xFE0F;</span>
             <span class="moon-icon" aria-hidden="true">&#x1F319;</span>

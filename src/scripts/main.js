@@ -25,6 +25,8 @@ import { initTagDemo } from './features/tag-demo.js';
 import { initReveal, initStatCounters } from './features/reveal.js';
 import { initProgressTracker } from './features/progress-tracker.js';
 import { initHighlight } from './features/highlight.js';
+import { initPlaygroundMotion } from './features/playground-motion.js';
+import { initStudyNavigation } from './features/study-navigation.js';
 
 function init() {
   // Aparência e navegação
@@ -57,6 +59,8 @@ function init() {
   initReveal();
   initStatCounters();
   initHighlight();
+  initPlaygroundMotion();
+  initStudyNavigation();
 }
 
 onReady(init);

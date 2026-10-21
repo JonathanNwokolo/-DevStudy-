@@ -7,17 +7,18 @@ scripts: ["eventloop-simulator.js","javascript.js"]
 footer: {"variant":"marca"}
 ---
     <main id="main-content">
+    <nav class="breadcrumbs study-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">DEVSTUDY</a><span class="breadcrumb-separator">/</span><a href="index.html#html">FUNDAMENTOS</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current">JAVASCRIPT</span></nav>
 
     <!-- Hero Section -->
     <section class="hero js-hero">
       <div class="hero-content">
-        <div class="hero-badge">⚡ Interatividade e Dinamismo</div>
+        <div class="hero-badge">⚡ JAVASCRIPT 101</div>
         <h1 class="hero-title">
-          Aprenda <span class="highlight-js">JavaScript</span>
+          Introdução ao <br><span class="highlight-js">JavaScript<span class="hero-period">.</span></span>
         </h1>
         <p class="hero-description">
-          A linguagem de programação que dá vida às páginas web. Aprenda a criar
-          interações, manipular dados e construir aplicações completas.
+          A linguagem que faz a web sair do papel. Aprenda os fundamentos com exemplos práticos,
+          explicações objetivas e um visual feito para você focar.
         </p>
         <div class="hero-buttons">
           <a href="#fundamentos" class="btn btn-primary btn-js"
@@ -390,7 +391,7 @@ console.log(Array.isArray([1, 2, 3])); <span class="comment">// true</span></cod
               A ordem em que os operadores são avaliados (do maior para o menor):
             </p>
             
-            <div class="precedence-table">
+            <div class="precedence-table" tabindex="0" aria-label="Tabela de precedência de operadores; role horizontalmente para ver todas as colunas">
               <table>
                 <thead>
                   <tr>
@@ -1394,7 +1395,7 @@ form.addEventListener("submit", (e) => {
               />
               <p
                 id="demoOutput"
-                style="margin-top: 15px; color: var(--text-muted)"
+                style="margin-top: 15px"
               >
                 Resultado aparece aqui...
               </p>
@@ -1472,7 +1473,7 @@ form.addEventListener("submit", (e) => {
                 <div class="el-box">
                   <div class="el-box-header">
                     <span>⚡ Microtask Queue</span>
-                    <span class="el-box-tag" style="color:#059669;">Prioridade 1</span>
+                    <span class="el-box-tag" style="color:#176748;">Prioridade 1</span>
                   </div>
                   <div class="el-items-list" id="elMicrotasks"></div>
                 </div>
@@ -1480,7 +1481,7 @@ form.addEventListener("submit", (e) => {
                 <div class="el-box">
                   <div class="el-box-header">
                     <span>⏳ Callback Queue</span>
-                    <span class="el-box-tag" style="color:#d97706;">Prioridade 2</span>
+                    <span class="el-box-tag" style="color:#8b4909;">Prioridade 2</span>
                   </div>
                   <div class="el-items-list" id="elCallbacks"></div>
                 </div>

@@ -170,7 +170,12 @@ export function openGlobalSearch() {
   elements.panel.classList.add('active');
   elements.toggle?.setAttribute('aria-expanded', 'true');
   loadIndex().catch(() => {}); // pré-carrega; erros são tratados ao pesquisar
-  setTimeout(() => elements.input?.focus(), 100);
+  // Some browsers cannot focus descendants while the visibility transition is
+  // completing. Retry once after the panel animation if it is still open.
+  requestAnimationFrame(() => elements.input?.focus());
+  setTimeout(() => {
+    if (isGlobalSearchOpen() && document.activeElement !== elements.input) elements.input?.focus();
+  }, 350);
 }
 
 export function closeGlobalSearch({ restoreFocus = false } = {}) {

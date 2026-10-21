@@ -19,9 +19,8 @@ export function initReveal() {
   );
 
   document.querySelectorAll(CARD_SELECTOR).forEach((card) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    // Cards must remain readable before they enter the viewport, including
+    // full-page captures and assistive technology scans.
     observer.observe(card);
   });
 }

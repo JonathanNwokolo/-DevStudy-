@@ -117,10 +117,10 @@
     if (index < 0 || index >= STEPS.length) {
       // Reset state
       dom.codeLines.forEach(l => l.classList.remove('current-executing'));
-      dom.callStack.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Pilha vazia</div>';
-      dom.webApis.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Nenhuma API ativa</div>';
-      dom.microtasks.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
-      dom.callbacks.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
+      dom.callStack.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Pilha vazia</div>';
+      dom.webApis.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Nenhuma API ativa</div>';
+      dom.microtasks.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
+      dom.callbacks.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
       dom.consoleOut.innerHTML = '<div style="color: #64748b; font-style:italic;">Aguardando execução...</div>';
       dom.gear.classList.remove('spinning');
       dom.explanation.innerHTML = 'Clique em <strong>"▶️ Executar Passo a Passo"</strong> para ver as funções viajando entre a Pilha, Web APIs e as Filas!';
@@ -141,7 +141,7 @@
 
     // Call stack
     if (data.callStack.length === 0) {
-      dom.callStack.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Pilha vazia</div>';
+      dom.callStack.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Pilha vazia</div>';
     } else {
       dom.callStack.innerHTML = data.callStack.map(item => `
         <div class="el-item callstack-item"><span>📚 ${item}</span></div>
@@ -150,7 +150,7 @@
 
     // Web APIs
     if (data.webApis.length === 0) {
-      dom.webApis.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Nenhuma API ativa</div>';
+      dom.webApis.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Nenhuma API ativa</div>';
     } else {
       dom.webApis.innerHTML = data.webApis.map(item => `
         <div class="el-item webapi-item"><span>⏱️ ${item}</span></div>
@@ -159,7 +159,7 @@
 
     // Microtasks
     if (data.microtasks.length === 0) {
-      dom.microtasks.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
+      dom.microtasks.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
     } else {
       dom.microtasks.innerHTML = data.microtasks.map(item => `
         <div class="el-item microtask-item"><span>⚡ ${item}</span></div>
@@ -168,7 +168,7 @@
 
     // Callbacks
     if (data.callbacks.length === 0) {
-      dom.callbacks.innerHTML = '<div style="font-size:0.75rem; color:#94a3b8; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
+      dom.callbacks.innerHTML = '<div style="font-size:0.75rem; color:#526174; font-style:italic; margin:auto 0; text-align:center;">Fila vazia</div>';
     } else {
       dom.callbacks.innerHTML = data.callbacks.map(item => `
         <div class="el-item callback-item"><span>⏳ ${item}</span></div>

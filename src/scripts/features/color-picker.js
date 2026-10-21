@@ -12,7 +12,9 @@ export function initColorPicker() {
         
         // Atualiza o preview
         colorResult.style.background = color;
-        colorResult.style.color = isLightColor(color) ? '#333' : '#fff';
+        const darkInk = '#191922';
+        const lightInk = '#ffffff';
+        colorResult.style.color = contrastRatio(color, darkInk) >= contrastRatio(color, lightInk) ? darkInk : lightInk;
         
         // Converte para diferentes formatos
         const rgb = hexToRgb(color);
@@ -69,10 +71,18 @@ function hexToHsl(hex) {
     };
 }
 
-function isLightColor(hex) {
-    const { r, g, b } = hexToRgb(hex);
-    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-    return brightness > 128;
+function contrastRatio(first, second) {
+    const luminance = (hex) => {
+        const { r, g, b } = hexToRgb(hex);
+        const linear = [r, g, b].map((value) => {
+            const channel = value / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+    };
+    const a = luminance(first);
+    const b = luminance(second);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
 // ==========================================
