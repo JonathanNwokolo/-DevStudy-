@@ -1,121 +1,96 @@
-# 📚 DevStudy - Plataforma de Estudos para Desenvolvedores
+# 📚 DevStudy — Plataforma de Estudos para Desenvolvedores
 
-Uma plataforma interativa de aprendizado para desenvolvimento web, criada por um grupo de amigos da faculdade com o objetivo de estudar e desenvolver habilidades em programação.
+Site estático, em português do Brasil, para estudar desenvolvimento web: explicações, exemplos de código, quiz e uma trilha de estudos. Projeto de código aberto, feito para estudantes e aberto a contribuições.
 
-![DevStudy](https://img.shields.io/badge/DevStudy-Plataforma%20de%20Estudos-blue?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)
+[![CI](https://github.com/JonathanNwokolo/-DevStudy-/actions/workflows/ci.yml/badge.svg)](https://github.com/JonathanNwokolo/-DevStudy-/actions/workflows/ci.yml)
 
-## 🎯 Sobre o Projeto
+**Site publicado:** <https://dev-study-rho.vercel.app/index.html>
 
-O **DevStudy** foi desenvolvido por um grupo de amigos da faculdade como uma ferramenta colaborativa para estudar e aprimorar habilidades em desenvolvimento web. O projeto nasceu da necessidade de ter um material de estudo organizado, interativo e gamificado.
+<img width="1550" height="899" alt="Tela inicial do DevStudy" src="https://github.com/user-attachments/assets/b4c78c67-f1a7-4245-8770-d843cc94fb90" />
 
+## 🎯 O que é (e o que ainda não é)
 
+O DevStudy é uma **referência de estudo e leitura** com alguns recursos interativos. Para não prometer o que não existe:
 
-### 📖 Conteúdo Educacional
+| Existe hoje | Ainda não existe |
+|---|---|
+| 23 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, IA, acessibilidade…) | Exercícios com correção automática |
+| Quiz com perguntas em 7 temas, com feedback imediato | Salvar o resultado/progresso do quiz |
+| Busca global (`Ctrl+K`) com índice gerado no build | Execução de código JavaScript do usuário |
+| Editor HTML/CSS ao vivo, playground de Flexbox e 6 simuladores explicativos | Trilha com progresso persistente |
+| Glossário, cheat sheets, erros comuns, favoritos e tema claro/escuro | Versão offline |
 
-**Fundamentos**
-- **HTML** - Elementos, atributos, semântica, formulários e mais
-- **CSS** - Seletores, Flexbox, Grid, animações e responsividade
-- **JavaScript** - Fundamentos, DOM, funções, arrays, objetos e assíncrono
-- **TypeScript** - Tipos, interfaces, funções tipadas e generics
+O plano de evolução está em [`docs/audits/ROADMAP.md`](docs/audits/ROADMAP.md).
 
-**Ferramentas & Web**
-- **Git** - Comandos, branches, merge, rebase e boas práticas
-- **Terminal & npm** - Linha de comando, package.json e scripts
-- **HTTP** - Métodos, status codes, headers e exemplos práticos
-- **APIs, Fetch & Async** - Consumo de APIs REST, JSON e `async/await`
+## 🚀 Como rodar localmente
 
-**Frameworks & Back-end**
-- **React** e **Vue.js** - Componentes, estado e reatividade
-- **Backend (Node.js)** - Servidor HTTP, API REST com Express
-- **PostgreSQL** - SELECT, INSERT, JOIN, SERIAL, JSONB e o conceito de CRUD
-
-**Boas práticas & Recursos**
-- **Acessibilidade (a11y)** - HTML semântico, contraste e navegação por teclado
-- **Quiz Interativo** - Perguntas com feedback imediato por tema
-- **Trilha de Aprendizado** - A ordem ideal para estudar do zero ao avançado
-- **Glossário** - Termos essenciais do dev explicados de forma simples
-- **Cheat Sheets**, **Erros Comuns** e **Tópicos Complementares**
-
-## 🚀 Como Usar
-
-1. Clone o repositório:
+Requisitos: **Node.js 20+** e Git.
 
 ```bash
-git clone https://github.com/seu-usuario/devstudy.git
+git clone https://github.com/JonathanNwokolo/-DevStudy-.git
+cd -DevStudy-
+npm install
+npm run dev
 ```
 
-2. Abra o arquivo `index.html` no navegador
+Abra <http://localhost:5500/index.html>. O Eleventy recompila e recarrega a página a cada alteração.
 
-3. Ou use uma extensão como Live Server no VS Code
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento com recarga automática (porta 5500) |
+| `npm run build` | Gera o site final em `_site/` |
+| `npm run serve` | Serve o `_site/` já gerado, sem recarga (usado pelos testes) |
+| `npm test` | Build + testes estáticos + testes de navegador |
+| `npm run metrics` | Métricas locais de referência (peso, DOM) |
 
-## 📁 Estrutura do Projeto
+## 🧪 Testes
 
-```
-DevStudy/
-├── index.html            # Página principal (HTML/CSS + hub)
-├── javascript.html       # Conteúdo JavaScript
-├── typescript.html       # Conteúdo TypeScript
-├── react.html            # Conteúdo React
-├── vuejs.html            # Conteúdo Vue.js
-├── backend.html          # Backend com Node.js
-├── postgresql.html       # PostgreSQL & Bancos de Dados
-├── terminal.html         # Terminal & npm
-├── apis.html             # APIs, Fetch & Async
-├── git.html              # Conteúdo Git
-├── http.html             # Conteúdo HTTP
-├── acessibilidade.html   # Acessibilidade (a11y)
-├── quiz.html             # Quiz interativo
-├── roadmap.html          # Trilha de aprendizado
-├── glossario.html        # Glossário de termos
-├── cheatsheets.html      # Cheat Sheets
-├── erros-comuns.html     # Erros comuns
-├── topicos.html          # Tópicos complementares
-├── css/
-│   ├── styles.css        # Estilos principais (+ tema escuro)
-│   ├── conteudos.css     # Estilos das páginas novas, quiz, roadmap, glossário
-│   ├── advanced-navigation.css  # Mega-menu, busca e sidebar
-│   ├── animations.css    # Animações e micro-interações
-│   └── ...               # CSS por página (javascript.css, git.css, etc.)
-└── js/
-    ├── script.js         # Script principal (tema, copiar código, navegação)
-    ├── advanced-navigation.js  # Busca global, mega-menu, favoritos
-    └── quiz.js           # Lógica do quiz interativo
+```bash
+npx playwright install chromium  # uma vez
+npm test                         # estáticos + e2e
+npm run test:static              # rápido, sem navegador
+npm run test:e2e                 # fluxos no navegador (Playwright + axe-core)
 ```
 
-## 🛠️ Tecnologias Utilizadas
+O CI (GitHub Actions) roda os mesmos testes em todo Pull Request. Detalhes em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-- **HTML5** - Estrutura semântica
-- **CSS3** - Variáveis CSS, Flexbox, Grid, Animações
-- **JavaScript Vanilla** - Sem frameworks, código moderno ES6+
-- **LocalStorage** - Persistência de preferências (ex: tema claro/escuro)
+## 📁 Estrutura
 
+```
+src/
+├── pages/        # Conteúdo: 1 arquivo .html por página (front matter + <main>)
+├── layouts/      # base.njk — <head>, skip-link e esqueleto comum
+├── components/   # header (navegação), footer, quick-access, prism — escritos uma única vez
+├── styles/       # styles.css (base/tema) + CSS por página e por simulador
+├── scripts/      # ES Modules: main.js (ponto de entrada), core/, features/, pages/
+├── content/      # Dados (ex.: quiz.json)
+└── assets/       # Imagens e arquivos estáticos
+scripts/          # build-search-index.js, serve.js, metrics.js
+tests/            # static/ (Node test runner) e e2e/ (Playwright)
+docs/             # Arquitetura, guia de conteúdo, auditorias e roadmap
+eleventy.config.js
+```
+
+A saída do build (`_site/`) mantém as URLs públicas (`/git.html`, `/css/…`, `/js/…`). Veja [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## ⚠️ Limitações conhecidas
+
+- Prism e fontes vêm de CDNs (sem SRI); não há versão offline.
+- Acessibilidade **não foi auditada por completo** (axe-core automatizado, sem teste com leitor de tela). Não afirmamos conformidade com WCAG.
+- Testes de navegador só em Chromium; sem testes em Safari/Firefox nem em dispositivos reais.
 
 ## 🤝 Contribuindo
 
-Contribuições são bem-vindas! Se você tem sugestões de melhorias:
-
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/NovaFeature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona NovaFeature'`)
-4. Push para a branch (`git push origin feature/NovaFeature`)
-5. Abra um Pull Request
+Contribuições são bem-vindas — de uma correção de typo a uma nova página. Leia o [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [`guia de conteúdo`](docs/CONTENT_GUIDE.md). Procure issues com o rótulo `good first issue`. Todos devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Para vulnerabilidades, veja [`SECURITY.md`](SECURITY.md).
 
 ## 📝 Licença
 
-Este projeto é de código aberto e foi criado para fins educacionais.
+[MIT](LICENSE) © 2026 Jonathan Nwokolo.
 
 ---
 
-<p align="center">
-  Feito com ❤️ para estudantes, por estudantes.
-</p>
-
-
-<img width="1550" height="899" alt="image" src="https://github.com/user-attachments/assets/b4c78c67-f1a7-4245-8770-d843cc94fb90" />
-
-
-https://dev-study-rho.vercel.app/index.html
-
+<p align="center">Feito com ❤️ para estudantes, por estudantes.</p>
