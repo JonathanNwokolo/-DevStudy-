@@ -2,15 +2,10 @@ const { test, expect } = require('@playwright/test');
 
 // Fluxos principais existentes (baseline funcional da PHASE 0, mantidos na PHASE 1A).
 
-// Dados do quiz: fonte única em src/content/quiz.json, publicada em /content/quiz.json.
-async function quizData(page) {
-  return page.evaluate(() => fetch('content/quiz.json').then((r) => r.json()));
-}
-
 test('navegação: links do menu levam às páginas e o menu não usa ARIA de aplicação', async ({ page }) => {
   await page.goto('/index.html');
   expect(await page.locator('nav.navbar [role="menubar"], nav.navbar [role="menuitem"]').count()).toBe(0);
-  for (const [href, title] of [['css.html', /CSS/], ['javascript.html', /JavaScript/], ['quiz.html', /Quiz/i], ['roadmap.html', /Trilha|Roadmap/i]]) {
+  for (const [href, title] of [['css.html', /CSS/], ['javascript.html', /JavaScript/], ['roadmap.html', /Trilha|Roadmap/i]]) {
     await page.goto('/index.html');
     const link = page.locator(`nav.navbar a[href="${href}"]`).first();
     expect(await link.count(), `link ${href} ausente`).toBeGreaterThan(0);
@@ -23,7 +18,7 @@ test('navegação: links do menu levam às páginas e o menu não usa ARIA de ap
 test('navegação: nenhum erro de JavaScript ao carregar cada página', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  const pages = ['index', 'css', 'javascript', 'typescript', 'git', 'http', 'quiz', 'roadmap', 'glossario', 'cheatsheets', 'erros-comuns', 'sql'];
+  const pages = ['index', 'css', 'javascript', 'typescript', 'git', 'http', 'roadmap', 'glossario', 'cheatsheets', 'erros-comuns', 'sql'];
   for (const p of pages) await page.goto(`/${p}.html`);
   expect(errors).toEqual([]);
 });
@@ -37,43 +32,6 @@ test('tema: alternar persiste em localStorage e sobrevive ao reload', async ({ p
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(after);
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe(after);
-});
-
-test('quiz: escolher tema, responder, avançar até o resultado', async ({ page }) => {
-  await page.goto('/quiz.html');
-  const topic = page.locator('.quiz-topic-btn').first();
-  await topic.click();
-  const topicKey = await topic.getAttribute('data-topic');
-  const total = (await quizData(page))[topicKey].questions.length;
-  expect(total).toBeGreaterThan(0);
-  for (let i = 0; i < total; i++) {
-    await expect(page.locator('.quiz-meta')).toContainText(`Questão ${i + 1} de ${total}`);
-    await page.locator('.quiz-option').first().click();
-    await expect(page.locator('#quizExplanation')).toHaveClass(/show/);
-    await expect(page.locator('.quiz-option.correct')).toHaveCount(1);
-    await page.locator('#quizActions button').click();
-  }
-  await expect(page.locator('.quiz-result .score')).toHaveText(new RegExp(`^\\d+/${total}$`));
-  await page.locator('#backBtn').click();
-  await expect(page.locator('#quizTopics')).toBeVisible();
-});
-
-test('quiz: marcar a opção correta pontua e a errada não', async ({ page }) => {
-  await page.goto('/quiz.html');
-  const topic = page.locator('.quiz-topic-btn').first();
-  const topicKey = await topic.getAttribute('data-topic');
-  await topic.click();
-  const answer = (await quizData(page))[topicKey].questions[0].answer;
-  await page.locator('.quiz-option').nth(answer).click();
-  await expect(page.locator('#quizExplanation')).toContainText('Correto');
-});
-
-test('quiz: não persiste resultado (comportamento atual documentado)', async ({ page }) => {
-  await page.goto('/quiz.html');
-  await page.locator('.quiz-topic-btn').first().click();
-  await page.locator('.quiz-option').first().click();
-  const keys = await page.evaluate(() => Object.keys(localStorage));
-  expect(keys.filter((k) => /quiz/i.test(k))).toEqual([]);
 });
 
 test('erros-comuns: marcar "visto" persiste em localStorage', async ({ page }) => {
@@ -120,7 +78,7 @@ test('acessibilidade: skip-link é o primeiro item focável e leva ao <main>', a
 
 test('mobile (375px): sem rolagem horizontal nas páginas principais', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const p of ['index', 'css', 'quiz', 'git', 'cheatsheets']) {
+  for (const p of ['index', 'css', 'git', 'cheatsheets']) {
     await page.goto(`/${p}.html`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${p}.html overflow`).toBeLessThanOrEqual(0);

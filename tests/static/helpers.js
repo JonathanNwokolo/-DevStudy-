@@ -10,12 +10,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const SITE = path.join(ROOT, '_site');
 const SRC = path.join(ROOT, 'src');
 
-/** As 23 rotas públicas (URLs que NÃO podem mudar). */
+/** As 19 rotas públicas (URLs que NÃO podem mudar). */
 const ROUTES = [
   'acessibilidade.html', 'apis.html', 'backend.html', 'cheatsheets.html', 'css.html',
-  'erros-comuns.html', 'git.html', 'glossario.html', 'http.html', 'ia-apis.html',
-  'ia-devs.html', 'ia-fundamentos.html', 'index.html', 'javascript.html', 'postgresql.html',
-  'quiz.html', 'react.html', 'roadmap.html', 'sql.html', 'terminal.html', 'topicos.html',
+  'erros-comuns.html', 'git.html', 'glossario.html', 'http.html', 'index.html', 'javascript.html', 'postgresql.html',
+  'react.html', 'roadmap.html', 'sql.html', 'terminal.html', 'topicos.html',
   'typescript.html', 'vuejs.html',
 ];
 

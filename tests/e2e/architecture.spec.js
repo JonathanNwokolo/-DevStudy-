@@ -5,11 +5,11 @@ const { test, expect } = require('@playwright/test');
 
 const ALL = [
   'acessibilidade', 'apis', 'backend', 'cheatsheets', 'css', 'erros-comuns', 'git', 'glossario',
-  'http', 'ia-apis', 'ia-devs', 'ia-fundamentos', 'index', 'javascript', 'postgresql', 'quiz',
+  'http', 'index', 'javascript', 'postgresql',
   'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vuejs',
 ];
 
-test.describe('23 rotas públicas', () => {
+test.describe('19 rotas públicas', () => {
   for (const name of ALL) {
     test(`${name}.html: responde 200, sem erros de JS, sem recursos locais quebrados`, async ({ page }) => {
       const errors = [];
@@ -54,7 +54,7 @@ test('index.html: âncoras do menu (#css-flexbox etc.) existem na própria pági
 });
 
 test.describe('tema (todas as páginas): alternar, persistir e aplicar no carregamento', () => {
-  for (const name of ['index', 'git', 'quiz', 'sql', 'vuejs']) {
+  for (const name of ['index', 'git', 'sql', 'vuejs']) {
     test(`${name}.html`, async ({ page }) => {
       await page.goto(`/${name}.html`);
       const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));

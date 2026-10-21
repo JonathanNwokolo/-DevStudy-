@@ -9,7 +9,7 @@ const path = require('node:path');
 //
 // Política: falha se houver violações com impacto "critical" em qualquer página.
 // Violações "serious"/"moderate" são registradas em test-results/a11y-baseline.json.
-const PAGES = ['index', 'css', 'javascript', 'git', 'quiz', 'roadmap', 'glossario', 'cheatsheets'];
+const PAGES = ['index', 'css', 'javascript', 'git', 'roadmap', 'glossario', 'cheatsheets'];
 const summary = {};
 
 for (const p of PAGES) {

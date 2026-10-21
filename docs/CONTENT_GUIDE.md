@@ -22,10 +22,6 @@ Como escrever e revisar conteúdo no DevStudy.
 - Confira comportamento e sintaxe na documentação oficial (MDN, docs do framework) e cite a fonte no PR.
 - Não use dados reais de pessoas nem chaves/tokens, nem de brincadeira.
 
-## Quiz
-
-Em `src/content/quiz.json`: `q`, `options`, `answer` (índice), `explanation`. Uma resposta inequivocamente correta, alternativas plausíveis, posição da correta variada, explicação que ensina.
-
 ## Acessibilidade e HTML
 
 Um `<h1>` por página, hierarquia de títulos sem saltos, `alt` em imagens informativas, `aria-label` em botões só com ícone, contraste suficiente nos temas claro e escuro.

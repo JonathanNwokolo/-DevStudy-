@@ -7,7 +7,7 @@ O DevStudy é um site **estático** gerado pelo [Eleventy](https://www.11ty.dev/
 `eleventy.config.js`:
 
 - Cada `src/pages/*.html` vira uma página. O front matter define `title`, `description`, `permalink`, `styles` (CSS extra), `scripts` (módulos de `src/scripts/pages/`) e a variante do rodapé. O layout padrão está em `src/pages/pages.json`.
-- `src/styles` → `_site/css`, `src/scripts` → `_site/js`, `src/assets` → `_site/assets`, `src/content` → `_site/content` (cópia direta).
+- `src/styles` → `_site/css`, `src/scripts` → `_site/js`, `src/assets` → `_site/assets`.
 - Após o build, `scripts/build-search-index.js` gera o índice da busca global a partir das páginas publicadas.
 - As páginas são HTML puro: o conteúdo não passa por Nunjucks/Markdown (exemplos com `{{ }}` são preservados). Só o layout e os componentes usam Nunjucks.
 

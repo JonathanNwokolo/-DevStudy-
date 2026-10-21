@@ -8,7 +8,7 @@ const { chromium } = require('@playwright/test');
 
 const ROOT = path.resolve(__dirname, '..', '_site'); // saída do build (npm run build)
 const PORT = process.env.PORT || '5598';
-const PAGES = ['index', 'css', 'javascript', 'git', 'quiz', 'roadmap'];
+const PAGES = ['index', 'css', 'javascript', 'git', 'roadmap'];
 
 (async () => {
   const server = spawn(process.execPath, [path.join(__dirname, 'serve.js')], { env: { ...process.env, PORT }, stdio: 'ignore' });

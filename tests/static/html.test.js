@@ -6,8 +6,8 @@ const { SITE, ROUTES, pages, read, readRepo, stripCode, ids, count } = require('
 
 const PAGES = pages();
 
-test('as 23 rotas públicas existem, com exatamente os mesmos endereços', () => {
-  assert.equal(PAGES.length, 23, `páginas: ${PAGES.join(', ')}`);
+test('as 19 rotas públicas existem, com exatamente os mesmos endereços', () => {
+  assert.equal(PAGES.length, 19, `páginas: ${PAGES.join(', ')}`);
   assert.deepEqual(PAGES, [...ROUTES].sort());
 });
 
@@ -103,10 +103,6 @@ test('estatísticas dos heróis batem com o conteúdo medido', () => {
     assert.ok(m, `${file}: estatística "${label}" não encontrada`);
     return parseInt(m[1], 10);
   };
-  const quizData = JSON.parse(readRepo('src/content/quiz.json'));
-  const quizTotal = Object.values(quizData).reduce((n, t) => n + t.questions.length, 0);
-  assert.equal(stat('index.html', 'Perguntas no quiz'), quizTotal);
-
   const js = read('javascript.html');
   assert.equal(stat('javascript.html', 'Tópicos'), (js.match(/class="topic-card/g) || []).length);
   assert.equal(stat('javascript.html', 'Exemplos de código'), (js.match(/<pre[\s>]/g) || []).length);

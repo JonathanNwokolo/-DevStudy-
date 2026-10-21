@@ -24,7 +24,6 @@ npm run dev                          # http://localhost:5500/index.html
 | Menu de navegação | `src/components/header.njk` (vale para todas as páginas) |
 | Rodapé | `src/components/footer.njk` |
 | `<head>` comum (meta, fontes, CSS base) | `src/layouts/base.njk` |
-| Perguntas do quiz | `src/content/quiz.json` |
 | Estilo | `src/styles/` |
 | Comportamento (JS) | `src/scripts/features/` (global) ou `src/scripts/pages/` (por página) |
 
@@ -39,7 +38,7 @@ npm test
 | Comando | O que faz |
 |---|---|
 | `npm run test:static` | Valida as páginas geradas: metadados, ids únicos, `<main>`/`<h1>`/`<footer>`, skip-link, links e âncoras, arquitetura, índice de busca e regressões de segurança. Rápido, sem navegador. |
-| `npm run test:e2e` | Fluxos no navegador real (Playwright): navegação, tema, quiz, favoritos, busca, editor ao vivo, segurança e axe-core. |
+| `npm run test:e2e` | Fluxos no navegador real (Playwright): navegação, tema, favoritos, busca, editor ao vivo, segurança e axe-core. |
 | `npm run metrics` | Mede peso, requisições e nós de DOM em localhost (referência, não é Lighthouse). |
 
 O CI roda os mesmos testes em todo PR.
@@ -47,8 +46,6 @@ O CI roda os mesmos testes em todo PR.
 ## O que fazer em cada caso
 
 **Corrigir texto ou exemplo de código** — edite o `.html` em `src/pages/`. Mudanças pequenas e focadas são as mais fáceis de revisar. Confira com a documentação oficial (MDN, docs do framework) e cite a fonte no PR.
-
-**Adicionar ou corrigir perguntas do quiz** — edite `src/content/quiz.json`. Cada pergunta tem `q`, `options`, `answer` (índice da correta) e `explanation`. Varie a posição da resposta correta e evite que ela seja sempre a opção mais longa.
 
 **Criar uma página nova** — copie uma página existente em `src/pages/`, ajuste o front matter (`title`, `description`, `permalink`, `styles`, `scripts`) e adicione o link no `header.njk`. O teste de arquitetura e o índice de busca cobrem a página automaticamente.
 

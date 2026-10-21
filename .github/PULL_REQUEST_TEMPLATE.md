@@ -4,7 +4,7 @@
 
 ## Tipo
 
-- [ ] Conteúdo (texto, exemplo de código, quiz, glossário)
+- [ ] Conteúdo (texto, exemplo de código, glossário)
 - [ ] Código (JS/CSS/HTML estrutural)
 - [ ] Documentação / infraestrutura
 

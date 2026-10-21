@@ -2,41 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { read, readRepo, walk, stripCode } = require('./helpers');
 
-// ---- Dados do quiz (src/content/quiz.json) ----
-function loadQuizzes() {
-  return JSON.parse(readRepo('src/content/quiz.json'));
-}
-
-test('quiz: estrutura dos dados é válida', () => {
-  const quizzes = loadQuizzes();
-  const topics = Object.keys(quizzes);
-  assert.ok(topics.length >= 7, `esperado ≥ 7 temas, achou ${topics.length}`);
-  for (const t of topics) {
-    const { questions } = quizzes[t];
-    assert.ok(Array.isArray(questions) && questions.length > 0, `${t}: sem perguntas`);
-    questions.forEach((q, i) => {
-      const where = `${t}[${i}]`;
-      assert.equal(typeof q.q, 'string', `${where}: enunciado`);
-      assert.ok(Array.isArray(q.options) && q.options.length >= 2, `${where}: opções`);
-      assert.equal(new Set(q.options).size, q.options.length, `${where}: opções repetidas`);
-      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `${where}: answer fora do intervalo`);
-      assert.equal(typeof q.explanation, 'string', `${where}: explicação`);
-    });
-  }
-});
-
-test('quiz: todo botão de tema em quiz.html tem dados correspondentes', () => {
-  const quizzes = loadQuizzes();
-  const html = read('quiz.html');
-  const topics = [...html.matchAll(/class="quiz-topic-btn"[^>]*data-topic="([^"]+)"|data-topic="([^"]+)"[^>]*class="quiz-topic-btn"/g)].map((m) => m[1] || m[2]);
-  assert.ok(topics.length > 0);
-  for (const t of topics) assert.ok(quizzes[t], `quiz.html referencia tema inexistente: ${t}`);
-});
-
-test('quiz: o JSON é publicado no build (content/quiz.json) e é o mesmo da fonte', () => {
-  assert.deepEqual(JSON.parse(read('content/quiz.json')), loadQuizzes());
-});
-
 // ---- Regressões de segurança (padrões inseguros que foram removidos) ----
 const sources = Object.fromEntries(walk('src/scripts', (f) => f.endsWith('.js')).map((f) => [f, readRepo(f)]));
 const all = Object.values(sources).join('\n');

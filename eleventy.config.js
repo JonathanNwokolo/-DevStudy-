@@ -8,7 +8,6 @@ module.exports = function (eleventyConfig) {
     'src/styles': 'css',
     'src/scripts': 'js',
     'src/assets': 'assets',
-    'src/content': 'content',
   });
 
   // Depois de cada build: índice da busca global e limpeza de arquivos que só servem ao desenvolvimento.

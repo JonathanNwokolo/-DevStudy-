@@ -1,6 +1,6 @@
 # 📚 DevStudy — Plataforma de Estudos para Desenvolvedores
 
-Site estático, em português do Brasil, para estudar desenvolvimento web: explicações, exemplos de código, quiz e uma trilha de estudos. Projeto de código aberto, feito para estudantes e aberto a contribuições.
+Site estático, em português do Brasil, para estudar desenvolvimento web: explicações, exemplos de código e uma trilha de estudos. Projeto de código aberto, feito para estudantes e aberto a contribuições.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -18,8 +18,7 @@ O DevStudy é uma **referência de estudo e leitura** com alguns recursos intera
 
 | Existe hoje | Ainda não existe |
 |---|---|
-| 23 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, IA, acessibilidade…) | Exercícios com correção automática |
-| Quiz com perguntas em 7 temas, com feedback imediato | Salvar o resultado/progresso do quiz |
+| 19 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, acessibilidade…) | Exercícios com correção automática |
 | Busca global (`Ctrl+K`) com índice gerado no build | Execução de código JavaScript do usuário |
 | Editor HTML/CSS ao vivo, playground de Flexbox e 6 simuladores explicativos | Trilha com progresso persistente |
 | Glossário, cheat sheets, erros comuns, favoritos e tema claro/escuro | Versão offline |
@@ -67,7 +66,6 @@ src/
 ├── components/   # header (navegação), footer, quick-access, prism — escritos uma única vez
 ├── styles/       # styles.css (base/tema) + CSS por página e por simulador
 ├── scripts/      # ES Modules: main.js (ponto de entrada), core/, features/, pages/
-├── content/      # Dados (ex.: quiz.json)
 └── assets/       # Imagens e arquivos estáticos
 scripts/          # build-search-index.js, serve.js, metrics.js
 tests/            # static/ (Node test runner) e e2e/ (Playwright)

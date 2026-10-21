@@ -32,7 +32,7 @@ test('o código-fonte das páginas não duplica header, navegação nem footer',
   }
 });
 
-test('a navegação renderizada é idêntica nas 23 páginas (exceto âncoras locais da home)', () => {
+test('a navegação renderizada é idêntica nas 19 páginas (exceto âncoras locais da home)', () => {
   const navOf = (file) => {
     const m = read(file).match(/<nav class="navbar"[\s\S]*?<\/nav>/);
     assert.ok(m, `${file}: sem <nav class="navbar">`);
