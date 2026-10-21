@@ -239,14 +239,14 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                 <div class="rsim-pane">
                   <div class="rsim-pane-title">
                     <span>🌳 Árvore Virtual DOM (Na Memória)</span>
-                    <span id="rsimDiffStatus" style="font-size:0.7rem; font-weight:700; color:#10b981;">Sem alterações</span>
+                    <span id="rsimDiffStatus" class="rsim-status">Sem alterações</span>
                   </div>
 
                   <div class="rsim-tree-node">
                     &lt;App /&gt;
                   </div>
                   <div class="rsim-tree-node rsim-indent-1">
-                    &lt;Header title="DevStudy" /&gt; <span style="font-size:0.65rem; color:#94a3b8;">(estático)</span>
+                    &lt;Header title="DevStudy" /&gt; <span class="rsim-static-note">(estático)</span>
                   </div>
                   <div class="rsim-tree-node rsim-indent-1" id="rsimNodeCounter">
                     &lt;Contador /&gt;
@@ -255,7 +255,7 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                     &lt;p&gt;Cliques: <strong>0</strong>&lt;/p&gt;
                   </div>
                   <div class="rsim-tree-node rsim-indent-1">
-                    &lt;Footer /&gt; <span style="font-size:0.65rem; color:#94a3b8;">(estático)</span>
+                    &lt;Footer /&gt; <span class="rsim-static-note">(estático)</span>
                   </div>
                 </div>
 
@@ -263,13 +263,13 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                 <div class="rsim-pane">
                   <div class="rsim-pane-title">
                     <span>🖥️ DOM Real (Navegador)</span>
-                    <span style="font-size:0.7rem; color:#0284c7; font-weight:700;">Reconciliação Eficiente</span>
+                    <span class="rsim-reconciliation-label">Reconciliação Eficiente</span>
                   </div>
 
                   <div class="rsim-rendered-card">
-                    <div style="font-size: 0.85rem; color:#64748b; font-weight: 600;">Resultado Visual do Componente:</div>
+                    <div class="rsim-rendered-label">Resultado Visual do Componente:</div>
                     <span class="rsim-state-badge" id="rsimRealDomNumber">0</span>
-                    <div style="font-size: 0.75rem; color:#94a3b8;">Apenas o número acima é repintado no DOM real pelo React!</div>
+                    <div class="rsim-rendered-note">Apenas o número acima é repintado no DOM real pelo React!</div>
                   </div>
                 </div>
               </div>
@@ -1196,7 +1196,7 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                   <a
                     href="https://react.dev"
                     target="_blank"
-                    style="color: #61dafb; text-decoration: none"
+                    class="study-resource-link"
                   >
                     → React Docs (Nova)</a
                   >
@@ -1205,7 +1205,7 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                   <a
                     href="https://react.dev/learn"
                     target="_blank"
-                    style="color: #61dafb; text-decoration: none"
+                    class="study-resource-link"
                   >
                     → Tutorial Interativo</a
                   >
@@ -1214,7 +1214,7 @@ footer: {"variant":"colunas","tagline":"Aprenda desenvolvimento web de forma pr�
                   <a
                     href="https://react.dev/reference/react"
                     target="_blank"
-                    style="color: #61dafb; text-decoration: none"
+                    class="study-resource-link"
                   >
                     → API Reference</a
                   >

@@ -4,7 +4,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Axe covers automated WCAG checks; keyboard and screen reader review remain manual.
-const PAGES = ['index', 'css', 'javascript', 'git', 'roadmap', 'glossario', 'cheatsheets'];
+const PAGES = [
+  'index', 'css', 'javascript', 'git', 'http', 'react', 'vuejs',
+  'backend', 'apis', 'acessibilidade', 'postgresql', 'typescript',
+  'sql', 'terminal', 'erros-comuns', 'topicos', 'roadmap',
+  'glossario', 'cheatsheets',
+];
 const SIZES = { desktop: 1440, tablet: 768, mobile: 390 };
 
 async function audit(page, name, theme, size, state = 'default') {

@@ -682,3 +682,280 @@ body { font-family: "DM Sans", Inter, sans-serif; background-size: 7px 7px; }
 [data-theme="dark"].page-study .loop-type h4 { color: var(--play-demo-accent); }
 [data-theme="dark"].page-study .method-name { color: #cbbdff; }
 .page-study .precedence-table table { overflow: visible; }
+
+/* Study landing pages share the same quiet editorial opening as JavaScript. */
+:is(.page-home, .page-study) .section-hero,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) {
+  background: transparent;
+  background-image: none;
+  color: var(--play-ink);
+  text-align: left;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+:is(.page-home, .page-study) .section-hero::before,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero))::before {
+  display: none;
+}
+
+:is(.page-home, .page-study) .section-hero {
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding: 0 0 2rem;
+  border-bottom: 1px solid var(--play-line);
+  border-radius: 0;
+}
+
+.page-study main > .css-section { padding-top: 152px; background: transparent; }
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) {
+  padding: 152px clamp(2rem, 4.5vw, 5rem) 3rem;
+  min-height: 0;
+}
+.page-study main > :is(.git-hero, .http-hero, .page-hero) > .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+.page-study main > :is(.git-hero, .http-hero, .page-hero) .hero-badge {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid #191922;
+  border-radius: 999px;
+  background: #ffe56e;
+  color: #191922;
+  padding: .6rem .9rem;
+  font: 700 .7rem "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+}
+:is(.page-home, .page-study) .section-hero .section-badge {
+  display: inline-flex;
+  border: 1px solid #191922;
+  border-radius: 999px;
+  background: #ffe56e;
+  color: #191922;
+  padding: .55rem .85rem;
+  font: 700 .7rem "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+}
+:is(.page-home, .page-study) .html-hero .section-badge { background: #ffe0ce; }
+:is(.page-home, .page-study) .css-hero .section-badge { background: #dceaff; }
+
+:is(.page-home, .page-study) .section-hero-title,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1 {
+  display: block;
+  max-width: 790px;
+  margin: 1.2rem 0 1.1rem;
+  color: var(--play-ink);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(2.7rem, 4.4vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.05;
+  -webkit-text-fill-color: currentColor;
+}
+:is(.page-home, .page-study) .section-hero-title::after,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1::after {
+  content: ".";
+  color: #6947ff;
+  -webkit-text-fill-color: #6947ff;
+}
+:is(.page-home, .page-study) .section-hero .hero-icon {
+  display: inline-block;
+  margin-right: .35rem;
+  font-size: .65em;
+  vertical-align: .08em;
+}
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1 [class^="highlight-"],
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1 [class^="accent-"] {
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+:is(.page-home, .page-study) .section-hero-description,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .hero-description {
+  max-width: 720px;
+  margin: 0 0 1.5rem;
+  color: var(--play-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  opacity: 1;
+}
+:is(.page-home, .page-study) .section-hero-stats,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .hero-stats {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 1.2rem;
+  margin: .5rem 0 0;
+  opacity: 1;
+}
+:is(.page-home, .page-study) .section-hero .mini-stat,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+:is(.page-home, .page-study) .section-hero .mini-stat-number,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat-number {
+  display: inline;
+  color: var(--play-demo-accent);
+  font-size: .82rem;
+  font-weight: 800;
+  -webkit-text-fill-color: currentColor;
+}
+:is(.page-home, .page-study) .section-hero .mini-stat-label,
+.page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat-label {
+  color: var(--play-muted);
+  font-size: .72rem;
+  opacity: 1;
+}
+
+/* JavaScript already uses an editorial opening without the decorative code panel. */
+:is(.page-home, .page-study) .section-hero-visual { display: none; }
+.page-study main > .hero:not(.js-hero) .hero-content { max-width: 760px; margin-inline: 0; }
+.page-study main > .hero:not(.js-hero) .hero-buttons { margin: 1.2rem 0; gap: .7rem; }
+.page-study main > .hero:not(.js-hero) .hero-buttons .btn {
+  width: auto;
+  padding: .65rem .85rem;
+  border: 1px solid #ded9dd;
+  border-radius: 99px;
+  background: white;
+  box-shadow: none;
+  color: #514e60;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.page-study main > .hero:not(.js-hero) .hero-buttons .btn:hover,
+.page-study main > .hero:not(.js-hero) .hero-buttons .btn:focus-visible { border-color: #6947ff; color: #4b35a3; }
+
+[data-theme="dark"].page-home .section-hero,
+[data-theme="dark"].page-study .section-hero,
+[data-theme="dark"].page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) {
+  background: transparent;
+  color: #f0f2ff;
+  border-color: #38435b;
+}
+:is([data-theme="dark"].page-home, [data-theme="dark"].page-study) .section-hero-title,
+[data-theme="dark"].page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1 { color: #f0f2ff; }
+:is([data-theme="dark"].page-home, [data-theme="dark"].page-study) .section-hero-description,
+[data-theme="dark"].page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .hero-description,
+:is([data-theme="dark"].page-home, [data-theme="dark"].page-study) .section-hero .mini-stat-label,
+[data-theme="dark"].page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat-label { color: #c6cbd8; }
+:is([data-theme="dark"].page-home, [data-theme="dark"].page-study) .section-hero .mini-stat-number,
+[data-theme="dark"].page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat-number { color: #cbbdff; }
+[data-theme="dark"].page-study main > .hero:not(.js-hero) .hero-buttons .btn { background: #2b314e; border-color: #57617e; color: #e7ddff; }
+[data-theme="dark"].page-study main > .hero:not(.js-hero) .hero-buttons .btn:is(:hover, :focus-visible) { border-color: #cbbdff; color: #f0f2ff; }
+
+@media (max-width: 768px) {
+  .page-study main > .css-section { padding-top: 130px; }
+  :is(.page-home, .page-study) .section-hero { padding: 0 0 1.6rem !important; text-align: left !important; flex-direction: column; align-items: flex-start; }
+  .page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) { padding: 130px 1.3rem 2rem !important; text-align: left !important; }
+  :is(.page-home, .page-study) .section-hero-title,
+  .page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) h1 { font-size: clamp(2.35rem, 7vw, 3.4rem) !important; line-height: 1.06 !important; }
+  :is(.page-home, .page-study) .section-hero-stats,
+  .page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .hero-stats { justify-content: flex-start !important; gap: .7rem 1rem !important; }
+  :is(.page-home, .page-study) .section-hero .mini-stat,
+  .page-study main > :is(.git-hero, .http-hero, .page-hero, .hero:not(.js-hero)) .stat { flex: 0 1 auto !important; }
+  .page-study main > .hero:not(.js-hero) .hero-buttons { justify-content: flex-start !important; flex-direction: row !important; flex-wrap: wrap; }
+  .page-study main > .hero:not(.js-hero) .hero-buttons .btn { width: auto !important; }
+}
+
+/* Contrast in study tools: keep their own surfaces and hue families. */
+.page-study :is(.react-comment, .vue-comment) { color: #aeb8cb; }
+[data-theme="dark"].page-study :is(.react-comment, .vue-comment) { color: #aeb8cb; }
+[data-theme="dark"].page-study .section-badge.react-badge { color: #a9eaff; background: #1f3e54; }
+[data-theme="dark"].page-study .section-badge.vue-badge { color: #adf0ce; background: #19373c; }
+.page-study .info-content a.study-resource-link { color: #4b35a3; text-decoration: underline; }
+[data-theme="dark"].page-study .info-content a.study-resource-link { color: #cbbdff; }
+.page-study .rsim-static-note { font-size: .65rem; color: #475569; }
+.page-study .rsim-reconciliation-label { font-size: .7rem; font-weight: 700; color: #075985; }
+.page-study .rsim-rendered-note { font-size: .75rem; color: #475569; }
+.page-study .rsim-rendered-label { font-size: .85rem; font-weight: 600; color: #475569; }
+.page-study .rsim-status { font-size: .7rem; font-weight: 700; color: #176b52; }
+.page-study .rsim-status.is-diffing,
+.page-study .rsim-changed-note { color: #925000; }
+.page-study .rsim-changed-note { font-size: .65rem; font-weight: 700; }
+[data-theme="dark"].page-study .rsim-static-note,
+[data-theme="dark"].page-study .rsim-rendered-note,
+[data-theme="dark"].page-study .rsim-rendered-label { color: #c6cbd8; }
+[data-theme="dark"].page-study .rsim-reconciliation-label { color: #7dd3fc; }
+[data-theme="dark"].page-study .rsim-status { color: #6ee7b7; }
+[data-theme="dark"].page-study .rsim-status.is-diffing,
+[data-theme="dark"].page-study .rsim-changed-note { color: #fbbf24; }
+
+.page-study .sim-code-line.dim { color: #475569; }
+.page-study .sim-code-line .token-method { color: #047857; }
+.page-study .sim-pane-header span { color: #334155; }
+.page-study .sim-pane-header :is(.sim-protocol-label, .sim-live-label) { font-size: .72rem; }
+.page-study .sim-pane-header .sim-live-label { color: #047857; }
+.page-study .method-safe { color: #146b50; }
+.page-study .method-unsafe { color: #925000; }
+.page-study .usage-tag { color: #45388e; }
+.page-study .cheat-row.success .cheat-code { color: #047857; }
+.page-study .cheat-row.error-client .cheat-code { color: #925000; }
+.page-study .status-example code { color: #6ee7b7; }
+[data-theme="dark"].page-study .sim-code-line.dim { color: #aeb8cb; }
+[data-theme="dark"].page-study .sim-code-line .token-method { color: #6ee7b7; }
+[data-theme="dark"].page-study .sim-pane-header span { color: #c6cbd8; }
+[data-theme="dark"].page-study .sim-pane-header .sim-live-label { color: #6ee7b7; }
+[data-theme="dark"].page-study .method-card .code-block code { color: #d5c7ff; }
+[data-theme="dark"].page-study .usage-tag { color: #cbbdff; }
+[data-theme="dark"].page-study main:has(> .http-hero) #cheatsheet > .container > h2 { color: #f0f2ff; }
+[data-theme="dark"].page-study .method-safe { color: #6ee7b7; }
+[data-theme="dark"].page-study .method-unsafe { color: #fbbf24; }
+[data-theme="dark"].page-study .cheat-row.success .cheat-code { color: #6ee7b7; }
+[data-theme="dark"].page-study .cheat-row.error-client .cheat-code { color: #fbbf24; }
+
+.page-study .mw-gate-status { color: #475569; }
+.page-study .sql-row-dim { opacity: 1; color: #626977; }
+.page-study .sql-row-dim td { color: #626977; }
+[data-theme="dark"].page-study .mw-gate-status { color: #c6cbd8; }
+[data-theme="dark"].page-study .sql-row-dim td,
+[data-theme="dark"].page-study .sql-venn-container > span { color: #c6cbd8; }
+.page-study .sql-venn-label { margin-top: 4px; font-size: .7rem; font-weight: 700; color: #475569; }
+[data-theme="dark"].page-study .sql-venn-label { color: #c6cbd8; }
+
+.page-study .category-btn.active { background: #4b35a3; border-color: #4b35a3; }
+.page-study .erro-numero { color: #5142a1; opacity: 1; }
+.page-study .erro-severity.high { color: #a52c32; }
+.page-study .erro-severity.medium { color: #925000; }
+.page-study .erro-severity.low { color: #176b36; }
+.page-study .debug-badge { color: #6c2aab; }
+.page-study .error-type-card h4 { color: #a52c53; }
+[data-theme="dark"].page-study .erro-numero { color: #cbbdff; }
+[data-theme="dark"].page-study .erro-title,
+[data-theme="dark"].page-study .debug-card h3 { color: #f0f2ff; }
+[data-theme="dark"].page-study .erro-exemplo code { color: #e8ecfa; }
+[data-theme="dark"].page-study :is(.erro-dica p, .error-type-card p) { color: #c6cbd8; }
+[data-theme="dark"].page-study .debug-badge { color: #cbbdff; }
+[data-theme="dark"].page-study .erro-severity.high { color: #ff9da7; }
+[data-theme="dark"].page-study .erro-severity.medium { color: #ffd08a; }
+[data-theme="dark"].page-study .erro-severity.low { color: #9be7ae; }
+[data-theme="dark"].page-study .error-type-card h4 { color: #ff9db7; }
+
+.page-study .vital .target,
+.page-study .deploy-pros .pro { color: #176b36; }
+.page-study .contrast-bad { color: #595568; }
+.page-study .perf-badge { color: #9c4100; }
+.page-study .method.get { color: #176b52; }
+.page-study .note { color: #626977; }
+[data-theme="dark"].page-study .topic-card { color: #d7ddeb; }
+[data-theme="dark"].page-study .topic-card h3,
+[data-theme="dark"].page-study :is(.principle, .vital) h4,
+[data-theme="dark"].page-study .topic-card li strong { color: #f0f2ff; }
+[data-theme="dark"].page-study :is(.topic-card .deploy-desc, .topic-card .tip, .principle p, .vital p) { color: #c6cbd8; }
+[data-theme="dark"].page-study main:has(> .topicos-hero) .methods-table td { color: #c6cbd8; }
+[data-theme="dark"].page-study .vital .target,
+[data-theme="dark"].page-study .deploy-pros .pro { color: #9be7ae; }
+[data-theme="dark"].page-study :is(.ts-badge, .a11y-badge, .seo-badge, .api-badge) { color: #cbbdff; }
+[data-theme="dark"].page-study .contrast-bad,
+[data-theme="dark"].page-study .note { color: #c6cbd8; }
+[data-theme="dark"].page-study .perf-badge { color: #ffd08a; }
+[data-theme="dark"].page-study footer a:is([href^="https://react.dev"], [href^="https://vuejs.org"]) { color: #cbbdff; }

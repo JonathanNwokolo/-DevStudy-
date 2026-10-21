@@ -20,16 +20,33 @@ Data: 21/10/2026. Escopo: site local gerado por Eleventy, Chromium, axe-core e i
 | JavaScript | 18 nós `serious` de contraste | 0 `critical`/`serious` | 0 `critical`/`serious` |
 | CSS, Git, Roadmap, Glossário, Cheatsheets | Sem contagem equivalente nesta fase | 0 `critical`/`serious` | 0 `critical`/`serious` |
 
-As contagens de 50/18 vieram da auditoria anterior em `docs/visual-audit/README.md`, com build e gate anteriores. A nova matriz cobre 1440, 768 e 390 px para Home/JavaScript e 1440 px para as outras cinco páginas. Também audita hover em um card da home ou botão de JavaScript, foco no controle de tema e link selecionado `aria-current` na sidebar de JavaScript. Os JSON por estado estão em `runs/`. Não houve isenção ou alteração de severidade. A execução axe mede estados estáveis após 800 ms; o contraste visual durante quadros intermediários de animação não foi medido quadro a quadro.
+As contagens de 50/18 vieram da auditoria anterior em `docs/visual-audit/README.md`, com build e gate anteriores. A matriz atual cobre 1440, 768 e 390 px para Home/JavaScript e 1440 px para todas as outras 17 páginas. Também audita hover em um card da home ou botão de JavaScript, foco no controle de tema e link selecionado `aria-current` na sidebar de JavaScript. Os JSON por estado estão em `runs/`. Não houve isenção ou alteração de severidade. A execução axe mede estados estáveis após 800 ms; o contraste visual durante quadros intermediários de animação não foi medido quadro a quadro.
+
+### Ampliação para as demais páginas
+
+O primeiro gate ampliado encontrou os seguintes nós `serious` antes das correções desta rodada. As contagens somam violações de contraste e, quando indicado, áreas roláveis sem foco. São medições do build local após a revisão visual dos heróis, não uma medição do site publicado.
+
+| Página | Antes claro | Antes escuro | Depois claro/escuro |
+| --- | ---: | ---: | ---: |
+| HTTP | 28 contraste + 2 foco | 19 contraste + 2 foco | 0 / 0 |
+| React | 36 contraste | 40 contraste | 0 / 0 |
+| Vue.js | 61 contraste | 68 contraste | 0 / 0 |
+| Backend | 4 contraste + 1 foco | 1 foco | 0 / 0 |
+| SQL | 4 contraste | 5 contraste | 0 / 0 |
+| Erros comuns | 88 contraste | 208 contraste | 0 / 0 |
+| Tópicos | 16 contraste | 83 contraste | 0 / 0 |
+| APIs, Acessibilidade, PostgreSQL, TypeScript e Terminal | 0 | 0 | 0 / 0 |
+
+As causas eram cores de comentários sobre código escuro, cores saturadas em texto pequeno sobre pastel, opacidade aplicada a linhas inteiras e herança de texto escuro em cards do tema escuro. Os contrastes foram corrigidos em cada superfície. Em HTTP e Backend, regiões com rolagem horizontal receberam `tabindex="0"` e rótulos; nenhuma regra axe foi desativada. Não foi identificado falso positivo entre esses nós: os alvos e pares de cores nos relatórios reproduziam a falha em cada fundo computado.
 
 ## Gate e verificação
 
 `tests/e2e/a11y.spec.js` agora falha em qualquer regra axe com impacto `critical` ou `serious`, inclusive `color-contrast`, com tags WCAG 2.0/2.1/2.2 A/AA. Nenhuma regra foi desativada. O gate salva alvo e resumo de falha por estado em `runs/`.
 
 - Testes estáticos: 164/164.
-- Axe: 26/26 estados.
-- E2E completo: 114/114, incluindo os 88 cenários funcionais anteriores. Os outros 26 são o gate axe ampliado.
-- Inspeção visual: home e JavaScript em 1440, 768 e 390 px, sem overflow horizontal ou erro de página. Capturas atuais em `../visual-audit/screenshots/after/`; referência anterior em `../visual-audit/screenshots/before/`. Essas capturas anteriores são da auditoria visual precedente e não isolam apenas a correção de contraste F2.1; a comparação específica de contraste é dada pelos relatórios axe.
+- Axe: 50/50 cenários, com 54 relatórios de estado em `runs/`.
+- E2E funcional: 88/88; junto aos 50 cenários axe, a suíte atual totaliza 138/138.
+- Inspeção visual: 19 páginas em 1440, 768 e 390 px, sem overflow horizontal ou título sob o cabeçalho. Capturas anteriores fornecidas pelo usuário e novas capturas em `../visual-audit/landing-finish/`.
 - `git diff --check`: sem erro de whitespace.
 
 O host não fornece o executável `npm`. Por isso, os scripts foram executados com o runtime Node/Playwright e o build com `pnpm run build`, equivalentes aos comandos do projeto; não há alegação de execução literal de `npm test` ou `npm run test:a11y` neste host.

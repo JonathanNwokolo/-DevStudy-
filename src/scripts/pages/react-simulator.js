@@ -32,12 +32,12 @@
     // Trigger Virtual DOM Diff highlight
     if (dom.nodeText) {
       dom.nodeText.classList.add('node-diff');
-      dom.nodeText.innerHTML = `&lt;p&gt;Cliques: <strong>${count}</strong>&lt;/p&gt; <span style="font-size:0.65rem; color:#d97706; font-weight:700;">(MODIFICADO NO VDOM)</span>`;
+      dom.nodeText.innerHTML = `&lt;p&gt;Cliques: <strong>${count}</strong>&lt;/p&gt; <span class="rsim-changed-note">(MODIFICADO NO VDOM)</span>`;
     }
 
     if (dom.diffStatus) {
       dom.diffStatus.textContent = `⚡ Diffing: 1 alteração detectada (de ${oldCount} para ${count})`;
-      dom.diffStatus.style.color = '#d97706';
+      dom.diffStatus.classList.add('is-diffing');
     }
 
     if (dom.explanation) {
@@ -56,7 +56,7 @@
 
       if (dom.diffStatus) {
         dom.diffStatus.textContent = '✅ DOM Real reconciliado: apenas 1 mutação executada!';
-        dom.diffStatus.style.color = '#10b981';
+        dom.diffStatus.classList.remove('is-diffing');
       }
 
       setTimeout(() => {
