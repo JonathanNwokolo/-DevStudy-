@@ -643,14 +643,3 @@ button,
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-
-/* Back to top button on mobile */
-@media (max-width: 576px) {
-  .back-to-top {
-    bottom: 20px !important;
-    right: 20px !important;
-    width: 42px !important;
-    height: 42px !important;
-    font-size: 1.2rem !important;
-  }
-}

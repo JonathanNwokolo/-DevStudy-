@@ -82,13 +82,8 @@ test('atalhos: t alterna o tema; não dispara ao digitar em campos', async ({ pa
   await expect(page.locator('#globalSearch')).toHaveValue('tt');
 });
 
-test('atalhos na home: s alterna a barra lateral, ? abre a ajuda e Esc fecha', async ({ page }) => {
+test('atalhos na home: ? abre a ajuda e Esc fecha', async ({ page }) => {
   await page.goto('/index.html');
-  await page.keyboard.press('s');
-  await expect(page.locator('#quickAccessSidebar')).toHaveClass(/active/);
-  await page.keyboard.press('s');
-  await expect(page.locator('#quickAccessSidebar')).not.toHaveClass(/active/);
-
   await page.keyboard.press('?');
   await expect(page.locator('#shortcutsHelp')).toHaveClass(/active/);
   await page.keyboard.press('Escape');
@@ -101,9 +96,8 @@ test('atalho b abre o painel de favoritos na home', async ({ page }) => {
   await expect(page.locator('#bookmarksPanel')).toHaveClass(/active/);
 });
 
-test('sumário da home é gerado e o scrollspy marca a seção atual no menu', async ({ page }) => {
+test('scrollspy da home marca a seção atual no menu', async ({ page }) => {
   await page.goto('/index.html');
-  expect(await page.locator('#tableOfContents .toc-item').count()).toBeGreaterThan(3);
   await page.evaluate(() => document.getElementById('html').scrollIntoView());
   await expect(page.locator('.nav-link.active')).toHaveAttribute('href', '#html');
   await page.evaluate(() => document.getElementById('home').scrollIntoView());
@@ -129,21 +123,11 @@ test('inicialização única: um clique alterna o tema uma vez e abre a busca um
   await page.goto('/index.html');
   const counts = await page.evaluate(() => ({
     toasts: document.querySelectorAll('#toast-container').length,
-    backToTop: document.querySelectorAll('#backToTop').length,
     copyBtnsOnFirstPre: document.querySelector('pre') ? document.querySelector('pre').querySelectorAll('.copy-btn').length : 0,
     bookmarkBtnsPerHeader: Math.max(0, ...[...document.querySelectorAll('.section-header, .topic-card h3')].map((h) => h.querySelectorAll('.bookmark-btn').length)),
   }));
-  expect(counts.backToTop).toBe(1);
   expect(counts.copyBtnsOnFirstPre).toBeLessThanOrEqual(1);
   expect(counts.bookmarkBtnsPerHeader).toBeLessThanOrEqual(1);
-});
-
-test('voltar ao topo: aparece após rolar e retorna ao topo', async ({ page }) => {
-  await page.goto('/git.html');
-  await page.evaluate(() => window.scrollTo(0, 1500));
-  await expect(page.locator('#backToTop')).toHaveClass(/visible/);
-  await page.locator('#backToTop').click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 });
 
 test('mobile (375px): nav compartilhada abre/fecha e a busca global funciona', async ({ page }) => {

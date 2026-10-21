@@ -1,67 +1,3 @@
-    <!-- Quick Access Sidebar -->
-    <aside class="quick-access-sidebar" id="quickAccessSidebar" role="complementary" aria-label="Acesso rápido">
-      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Alternar barra lateral" title="Atalhos (S)">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M3 3h14M3 7h14M3 11h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      
-      <div class="sidebar-content" id="sidebarContent">
-        <div class="sidebar-header">
-          <h3>Índice</h3>
-          <button class="sidebar-close" id="sidebarClose" aria-label="Fechar barra lateral">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
-        
-        <div class="sidebar-tabs">
-          <button class="sidebar-tab active" data-tab="toc" aria-label="Tabela de conteúdos">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M5 4h8M5 8h8M5 12h8M2 4h.01M2 8h.01M2 12h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            Índice
-          </button>
-          <button class="sidebar-tab" data-tab="bookmarks" aria-label="Favoritos">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M4 2h8a1 1 0 0 1 1 1v12l-5-3-5 3V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none"/>
-            </svg>
-            Favoritos
-          </button>
-        </div>
-        
-        <div class="sidebar-body">
-          <div class="sidebar-tab-content active" id="tocContent">
-            <nav id="tableOfContents" aria-label="Tabela de conteúdos"></nav>
-          </div>
-          <div class="sidebar-tab-content" id="bookmarksContent">
-            <div id="bookmarksList" class="bookmarks-list">
-              <p class="empty-state">Nenhum favorito adicionado ainda.</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="sidebar-footer">
-          <div class="reading-stats">
-            <div class="stat-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span id="sectionCount">0</span> seções
-            </div>
-            <div class="stat-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
-                <path d="M7 4v3l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span id="readingTime">0</span> min
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
     <!-- Bookmarks Panel -->
     <div class="bookmarks-panel" id="bookmarksPanel" role="dialog" aria-label="Painel de favoritos">
       <div class="panel-overlay" id="panelOverlay"></div>
@@ -114,10 +50,6 @@
             <div class="shortcut-item">
               <kbd>Ctrl</kbd> + <kbd>K</kbd>
               <span>Abrir busca</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>S</kbd>
-              <span>Alternar sidebar</span>
             </div>
             <div class="shortcut-item">
               <kbd>T</kbd>

@@ -2372,39 +2372,9 @@ code {
   text-transform: uppercase;
 }
 
-/* ==========================================
-   Back to Top Button
-   ========================================== */
-.back-to-top {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 14px;
-  font-size: 1.3rem;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.35);
-  z-index: 1000;
-  transform: translateY(20px);
-}
 
-.back-to-top.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
 
-.back-to-top:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
-}
+
 
 /* ==========================================
    Media Queries
@@ -2547,7 +2517,6 @@ code {
 /* Print Styles */
 @media print {
   .header,
-  .back-to-top,
   .theme-toggle,
   .copy-btn,
   .live-editor {

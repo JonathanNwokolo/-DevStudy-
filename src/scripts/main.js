@@ -8,9 +8,9 @@
 import { onReady } from './core/dom.js';
 import './core/toast.js'; // expõe window.Toast
 import { initTheme } from './features/theme.js';
-import { initHeader, initBackToTop, initSmoothScroll } from './features/header.js';
+import { initHeader, initSmoothScroll } from './features/header.js';
 import { initMobileMenu, initDropdowns, initMegaMenu } from './features/mobile-menu.js';
-import { initSidebar, initTableOfContents, initScrollSpy } from './features/sidebar.js';
+import { initScrollSpy } from './features/scrollspy.js';
 import { initStickyBreadcrumbs, initPageBreadcrumbs } from './features/breadcrumbs.js';
 import { initBookmarks } from './features/bookmarks.js';
 import { initGlobalSearch } from './features/global-search.js';
@@ -30,15 +30,12 @@ function init() {
   // Aparência e navegação
   initTheme();
   initHeader();
-  initBackToTop();
   initSmoothScroll();
   initMobileMenu();
   initDropdowns();
   initMegaMenu();
 
   // Estrutura da página
-  initSidebar();
-  initTableOfContents();
   initScrollSpy();
   initStickyBreadcrumbs();
   initPageBreadcrumbs();

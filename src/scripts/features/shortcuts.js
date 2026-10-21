@@ -7,14 +7,13 @@ import { closeGlobalSearch, isGlobalSearchOpen, openGlobalSearch } from './globa
  *
  *   Ctrl/Cmd+K  busca (na página com busca local de cards — cheatsheets, erros, tópicos — foca
  *               esse campo, como a própria página anuncia; nas demais abre a busca global)
- *   s           barra lateral        t  tema        b  favoritos        ?  ajuda de atalhos
+ *   t           tema        b  favoritos        ?  ajuda de atalhos
  *   Esc         fecha busca/ajuda/favoritos; limpa a busca local
  *
  * As teclas simples são ignoradas ao digitar em campos e com Ctrl/Alt/Cmd pressionados.
  */
 
 const SINGLE_KEY_ACTIONS = {
-  s: () => document.getElementById('sidebarToggle')?.click(),
   t: () => document.getElementById('themeToggle')?.click(),
   b: () => document.getElementById('bookmarkToggle')?.click(),
   '?': () => document.getElementById('shortcutsHelp')?.classList.toggle('active'),

@@ -286,42 +286,13 @@ pre:hover .copy-btn {
 /* ==========================================
    SCROLL TO TOP BUTTON
    ========================================== */
-.back-to-top {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 50px;
-  height: 50px;
-  background: var(--primary-color, #667eea);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  font-size: 24px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.3s ease;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.back-to-top.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
 
-.back-to-top:hover {
-  background: #5568d3;
-  transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-}
 
-.back-to-top:active {
-  transform: translateY(-2px);
-}
+
+
+
+
 
 /* ==========================================
    PROGRESS TRACKER
@@ -474,13 +445,7 @@ pre:hover .copy-btn {
     font-size: 0.85rem;
   }
   
-  .back-to-top {
-    width: 45px;
-    height: 45px;
-    bottom: 20px;
-    right: 20px;
-    font-size: 20px;
-  }
+  
   
   .search-container {
     padding: 0 1rem;
@@ -549,7 +514,6 @@ pre:hover .copy-btn {
   .header,
   .footer,
   .hero,
-  .back-to-top,
   .toast-container,
   .search-container,
   .progress-tracker,

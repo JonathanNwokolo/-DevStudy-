@@ -2,7 +2,7 @@ import { readJSON, writeJSON } from '../core/storage.js';
 
 /**
  * Favoritos (localStorage "devstudy_bookmarks"): botões nas seções, painel (#bookmarksPanel)
- * e lista da barra lateral. Dados do storage não são confiáveis: tudo é montado com DOM/textContent.
+ * e contador no cabeçalho. Dados do storage não são confiáveis: tudo é montado com DOM/textContent.
  */
 
 const STORAGE_KEY = 'devstudy_bookmarks';
@@ -35,7 +35,6 @@ export function initBookmarks() {
 
   addBookmarkButtons();
   updateBookmarkCount();
-  renderSidebarBookmarks();
 }
 
 function addBookmarkButtons() {
@@ -75,7 +74,6 @@ function refresh() {
   save();
   updateBookmarkCount();
   renderBookmarks();
-  renderSidebarBookmarks();
 }
 
 function toggleBookmark(id, title) {
@@ -164,24 +162,5 @@ function renderBookmarks() {
     });
 
     container.appendChild(item);
-  });
-}
-
-function renderSidebarBookmarks() {
-  const container = document.getElementById('bookmarksList');
-  if (!container) return;
-
-  if (bookmarks.length === 0) {
-    container.innerHTML = '<p class="empty-state">Nenhum favorito adicionado ainda.</p>';
-    return;
-  }
-
-  container.innerHTML = '';
-  bookmarks.forEach((bookmark) => {
-    const link = document.createElement('a');
-    link.href = `#${bookmark.id}`;
-    link.className = 'toc-item';
-    link.textContent = bookmark.title;
-    container.appendChild(link);
   });
 }

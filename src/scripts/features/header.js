@@ -1,4 +1,4 @@
-/** Comportamentos do cabeçalho e da rolagem: sombra ao rolar, voltar ao topo, rolagem suave. */
+/** Comportamentos do cabeçalho e da rolagem: sombra ao rolar e rolagem suave. */
 
 export function initHeader() {
   const header = document.querySelector('.header');
@@ -7,19 +7,6 @@ export function initHeader() {
       header.classList.toggle('scrolled', window.pageYOffset > 50);
     });
   }
-}
-
-export function initBackToTop() {
-  const button = document.getElementById('backToTop');
-  if (!button) return;
-
-  window.addEventListener('scroll', () => {
-    button.classList.toggle('visible', window.pageYOffset > 500);
-  });
-
-  button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
 }
 
 const HEADER_OFFSET = 80;
