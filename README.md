@@ -8,9 +8,9 @@ Site estático, em português do Brasil, para estudar desenvolvimento web: expli
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)
 [![CI](https://github.com/JonathanNwokolo/-DevStudy-/actions/workflows/ci.yml/badge.svg)](https://github.com/JonathanNwokolo/-DevStudy-/actions/workflows/ci.yml)
 
-**Site publicado:** <https://dev-study-rho.vercel.app/index.html>
+**Site publicado:** <https://dev-study-rho.vercel.app/>
 
-<img width="1550" height="899" alt="Tela inicial do DevStudy" src="https://github.com/user-attachments/assets/b4c78c67-f1a7-4245-8770-d843cc94fb90" />
+<img width="1550" alt="Tela inicial do DevStudy" src="docs/screenshot-home.png" />
 
 ## 🎯 O que é (e o que ainda não é)
 
@@ -18,10 +18,10 @@ O DevStudy é uma **referência de estudo e leitura** com alguns recursos intera
 
 | Existe hoje | Ainda não existe |
 |---|---|
-| 19 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, acessibilidade…) | Exercícios com correção automática |
-| Busca global (`Ctrl+K`) com índice gerado no build | Execução de código JavaScript do usuário |
-| Editor HTML/CSS ao vivo, playground de Flexbox e 6 simuladores explicativos | Trilha com progresso persistente |
-| Glossário, cheat sheets, erros comuns, favoritos e tema claro/escuro | Versão offline |
+| 20 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, acessibilidade…) | Exercícios com correção automática |
+| Editor HTML/CSS ao vivo, playground de Flexbox e 6 simuladores explicativos | Execução de código JavaScript do usuário |
+| Glossário (com filtro por categoria), cheat sheets, erros comuns, Vitrine de Design (sites e bibliotecas de UI), favoritos e tema claro/escuro | Trilha com progresso persistente |
+| Faixa animada na home com os tópicos do menu e menu mobile em gaveta | Busca no site e versão offline |
 
 O plano de evolução está em [`docs/audits/ROADMAP.md`](docs/audits/ROADMAP.md).
 
@@ -31,7 +31,7 @@ Requisitos: **Node.js 20+** e Git.
 
 ```bash
 git clone https://github.com/JonathanNwokolo/-DevStudy-.git
-cd -DevStudy-
+cd -- -DevStudy-
 npm install
 npm run dev
 ```
@@ -66,14 +66,26 @@ src/
 ├── components/   # header (navegação), footer, quick-access, prism — escritos uma única vez
 ├── styles/       # styles.css (base/tema) + CSS por página e por simulador
 ├── scripts/      # ES Modules: main.js (ponto de entrada), core/, features/, pages/
-└── assets/       # Imagens e arquivos estáticos
-scripts/          # build-search-index.js, serve.js, metrics.js
+├── assets/       # Imagens e arquivos estáticos (inclui og-image.png)
+├── root/         # Copiados para a raiz do site: robots.txt, sitemap.xml
+└── _data/        # site.json (URL do site, repositório e imagem de compartilhamento)
+scripts/          # serve.js, metrics.js
 tests/            # static/ (Node test runner) e e2e/ (Playwright)
 docs/             # Arquitetura, guia de conteúdo, auditorias e roadmap
 eleventy.config.js
 ```
 
 A saída do build (`_site/`) mantém as URLs públicas (`/git.html`, `/css/…`, `/js/…`). Veja [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## ☁️ Deploy
+
+O site é 100% estático e está publicado na [Vercel](https://vercel.com/) (configuração em [`vercel.json`](vercel.json)):
+
+- **Build command:** `npm run build`
+- **Output directory:** `_site`
+- **Node.js:** 20 ou superior
+
+Qualquer host estático (Netlify, GitHub Pages, Cloudflare Pages) funciona com as mesmas configurações. Se publicar em outro domínio, atualize `url` em [`src/_data/site.json`](src/_data/site.json) e as URLs de [`src/root/sitemap.xml`](src/root/sitemap.xml) e [`robots.txt`](src/root/robots.txt).
 
 ## ⚠️ Limitações conhecidas
 
@@ -83,7 +95,16 @@ A saída do build (`_site/`) mantém as URLs públicas (`/git.html`, `/css/…`,
 
 ## 🤝 Contribuindo
 
-Contribuições são bem-vindas — de uma correção de typo a uma nova página. Leia o [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [`guia de conteúdo`](docs/CONTENT_GUIDE.md). Procure issues com o rótulo `good first issue`. Todos devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Para vulnerabilidades, veja [`SECURITY.md`](SECURITY.md).
+Contribuições são bem-vindas — de uma correção de typo a uma nova página. Leia o [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [`guia de conteúdo`](docs/CONTENT_GUIDE.md). Procure issues com o rótulo `good first issue`.
+
+Fluxo resumido:
+
+1. Faça um fork e crie uma branch (`git checkout -b conteudo/minha-melhoria`).
+2. Rode `npm run dev` e faça sua alteração.
+3. Rode `npm test` e confirme que tudo passa.
+4. Abra um Pull Request descrevendo o que mudou (o template do PR ajuda).
+
+ Todos devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Para vulnerabilidades, veja [`SECURITY.md`](SECURITY.md).
 
 ## 📝 Licença
 

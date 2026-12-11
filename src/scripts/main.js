@@ -13,15 +13,12 @@ import { initMobileMenu, initDropdowns, initMegaMenu } from './features/mobile-m
 import { initScrollSpy } from './features/scrollspy.js';
 import { initStickyBreadcrumbs, initPageBreadcrumbs } from './features/breadcrumbs.js';
 import { initBookmarks } from './features/bookmarks.js';
-import { initGlobalSearch } from './features/global-search.js';
-import { initCardSearch } from './features/card-search.js';
 import { initShortcuts } from './features/shortcuts.js';
 import { initCopyButtons } from './features/copy-code.js';
 import { initColorPicker } from './features/color-picker.js';
 import { initFlexPlayground } from './features/flex-playground.js';
 import { initLiveEditor } from './features/live-editor.js';
 import { initEditorAutocomplete } from './features/editor-autocomplete.js';
-import { initTagDemo } from './features/tag-demo.js';
 import { initReveal, initStatCounters } from './features/reveal.js';
 import { initProgressTracker } from './features/progress-tracker.js';
 import { initHighlight } from './features/highlight.js';
@@ -43,9 +40,7 @@ function init() {
   initPageBreadcrumbs();
   initBookmarks();
 
-  // Busca e atalhos
-  initGlobalSearch();
-  initCardSearch();
+  // Atalhos
   initShortcuts();
 
   // Conteúdo interativo
@@ -54,7 +49,6 @@ function init() {
   initFlexPlayground();
   initLiveEditor();
   initEditorAutocomplete();
-  initTagDemo();
   initProgressTracker();
   initReveal();
   initStatCounters();

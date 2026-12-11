@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}" />
+    {%- if base %}
+    <base href="{{ base }}" />
+    {%- endif %}
+    {%- if noindex %}
+    <meta name="robots" content="noindex" />
+    {%- else %}
+    <link rel="canonical" href="{{ site.url }}/{{ '' if permalink == 'index.html' else permalink }}" />
+    {%- endif %}
+    <meta property="og:site_name" content="DevStudy" />
+    <meta property="og:url" content="{{ site.url }}/{{ '' if permalink == 'index.html' else permalink }}" />
+    <meta property="og:image" content="{{ site.url }}/{{ site.image }}" />
+    <meta name="twitter:card" content="summary_large_image" />
     {%- if keywords %}
     <meta name="keywords" content="{{ keywords }}" />
     {%- endif %}
