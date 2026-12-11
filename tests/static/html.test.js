@@ -6,8 +6,8 @@ const { SITE, ROUTES, pages, read, readRepo, stripCode, ids, count } = require('
 
 const PAGES = pages();
 
-test('as 19 rotas públicas existem, com exatamente os mesmos endereços', () => {
-  assert.equal(PAGES.length, 19, `páginas: ${PAGES.join(', ')}`);
+test('as 20 rotas públicas existem, com exatamente os mesmos endereços', () => {
+  assert.equal(PAGES.length, 20, `páginas: ${PAGES.join(', ')}`);
   assert.deepEqual(PAGES, [...ROUTES].sort());
 });
 

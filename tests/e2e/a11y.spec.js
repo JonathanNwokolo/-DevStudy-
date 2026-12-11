@@ -8,7 +8,7 @@ const PAGES = [
   'index', 'css', 'javascript', 'git', 'http', 'react', 'vuejs',
   'backend', 'apis', 'acessibilidade', 'postgresql', 'typescript',
   'sql', 'terminal', 'erros-comuns', 'topicos', 'roadmap',
-  'glossario', 'cheatsheets',
+  'glossario', 'cheatsheets', 'vitrine',
 ];
 const SIZES = { desktop: 1440, tablet: 768, mobile: 390 };
 

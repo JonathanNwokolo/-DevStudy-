@@ -13,7 +13,7 @@ async function loadSearch() {
   return import(pathToFileURL(path.join(ROOT, 'src/scripts/features/global-search.js')).href);
 }
 
-test('índice: formato válido e cobre as 19 páginas', () => {
+test('índice: formato válido e cobre as 20 páginas', () => {
   assert.ok(Array.isArray(index) && index.length > 300, `índice pequeno: ${index.length}`);
   for (const e of index) {
     assert.equal(typeof e.t, 'string');

@@ -1,11 +1,11 @@
 const { test, expect } = require('@playwright/test');
 
-// Busca global (cabeçalho): testes funcionais da interface, nas páginas onde é oferecida (todas as 19).
+// Busca global (cabeçalho): testes funcionais da interface, nas páginas onde é oferecida (todas as 20).
 
 const ALL = [
   'acessibilidade', 'apis', 'backend', 'cheatsheets', 'css', 'erros-comuns', 'git', 'glossario',
   'http', 'index', 'javascript', 'postgresql',
-  'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vuejs',
+  'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vitrine', 'vuejs',
 ];
 
 test.describe('busca global em todas as páginas', () => {

@@ -6,10 +6,10 @@ const { test, expect } = require('@playwright/test');
 const ALL = [
   'acessibilidade', 'apis', 'backend', 'cheatsheets', 'css', 'erros-comuns', 'git', 'glossario',
   'http', 'index', 'javascript', 'postgresql',
-  'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vuejs',
+  'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vitrine', 'vuejs',
 ];
 
-test.describe('19 rotas públicas', () => {
+test.describe('20 rotas públicas', () => {
   for (const name of ALL) {
     test(`${name}.html: responde 200, sem erros de JS, sem recursos locais quebrados`, async ({ page }) => {
       const errors = [];

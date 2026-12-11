@@ -1,0 +1,232 @@
+/* ============================================================
+   vitrine.css — Vitrine de Design (sites de componentes,
+   animação, efeitos e inspiração). Reaproveita o hero e os
+   filtros do glossário (conteudos.css).
+   ============================================================ */
+
+.vit-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Hero ---------- */
+.vit-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+.vit-stats div {
+  min-width: 140px;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e6e8f0;
+}
+.vit-stats dt { font-size: 0.8rem; color: #5a6478; text-transform: uppercase; letter-spacing: 0.06em; }
+.vit-stats dd { margin: 0.2rem 0 0; font-size: 2rem; font-weight: 800; }
+.vit-stats div:nth-child(1) dd { color: #b4235a; }
+.vit-stats div:nth-child(2) dd { color: #4553c7; }
+.vit-stats div:nth-child(3) dd { color: #5a6478; }
+[data-theme="dark"] .vit-stats div { background: #1c2138; border-color: #2c3357; }
+[data-theme="dark"] .vit-stats dt { color: #aab2c8; }
+[data-theme="dark"] .vit-stats div:nth-child(1) dd { color: #ff8fb7; }
+[data-theme="dark"] .vit-stats div:nth-child(2) dd { color: #a9b3ff; }
+[data-theme="dark"] .vit-stats div:nth-child(3) dd { color: #c7cde0; }
+
+/* ---------- "Preciso de…" ---------- */
+.vit-picks-title { font-size: 1.4rem; margin: 0 0 1rem; }
+.vit-picks-title span { font-size: 0.95rem; font-weight: 400; color: #5a6478; margin-left: 0.4rem; }
+[data-theme="dark"] .vit-picks-title span { color: #aab2c8; }
+.vit-picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.6rem;
+}
+.vit-picks li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed #c9cfe3;
+}
+.vit-need { font-weight: 600; }
+.vit-arrow { color: #4553c7; font-weight: 700; }
+.vit-go { grid-column: 1 / -1; font-size: 0.92rem; }
+.vit-go a { color: #4553c7; font-weight: 600; }
+[data-theme="dark"] .vit-picks li { border-color: #3a426b; }
+[data-theme="dark"] .vit-arrow,
+[data-theme="dark"] .vit-go a { color: #a9b3ff; }
+
+/* ---------- Toolbar ---------- */
+.vit-toolbar-section { padding-top: 0; padding-bottom: 0; }
+.vit-search { margin: 0 auto 1rem; }
+.vit-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.vit-tier-filter {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px dashed #9aa3c0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.vit-tier-filter.active,
+.vit-tier-filter:hover { border-style: solid; border-color: #1a1f37; background: #1a1f37; color: #fff; }
+[data-theme="dark"] .vit-tier-filter.active,
+[data-theme="dark"] .vit-tier-filter:hover { background: #e6e8f0; border-color: #e6e8f0; color: #161a2e; }
+.glossary-filter:focus-visible,
+.vit-tier-filter:focus-visible,
+.vit-card a:focus-visible,
+.vit-picks a:focus-visible { outline: 3px solid #667eea; outline-offset: 2px; }
+.vit-status { text-align: center; font-size: 0.9rem; color: #5a6478; margin: 0.5rem 0 0; }
+[data-theme="dark"] .vit-status { color: #aab2c8; }
+
+/* ---------- Seções ---------- */
+.vit-section-head {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.vit-num {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #9aa3c0;
+}
+.vit-section-head h2 { margin: 0 0 0.35rem; font-size: 1.6rem; }
+.vit-section-head p { margin: 0; color: #5a6478; max-width: 640px; line-height: 1.6; }
+[data-theme="dark"] .vit-section-head p { color: #aab2c8; }
+.vit-count {
+  font-size: 0.8rem;
+  vertical-align: middle;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: #eef1ff;
+  color: #4553c7;
+}
+[data-theme="dark"] .vit-count { background: #2c3357; color: #c9d0ff; }
+
+/* ---------- Cards ---------- */
+.vit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+.vit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e6e8f0;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vit-card:hover { transform: translateY(-3px); border-color: #667eea; box-shadow: 0 10px 24px -14px rgba(69, 83, 199, 0.5); }
+[data-theme="dark"] .vit-card { background: #1c2138; border-color: #2c3357; }
+.vit-card[data-tier="essencial"] { border-top: 3px solid #e0457b; }
+
+.vit-card-top { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.vit-domain { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: #5a6478; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-theme="dark"] .vit-domain { color: #aab2c8; }
+
+.vit-tier { font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.vit-tier-essencial { background: #ffe3ee; color: #9b1c4b; }
+.vit-tier-complementar { background: #eef1ff; color: #3a47b3; }
+.vit-tier-referencia { background: #eef0f4; color: #4a5366; }
+[data-theme="dark"] .vit-tier-essencial { background: #4a1d31; color: #ffc2d8; }
+[data-theme="dark"] .vit-tier-complementar { background: #2c3357; color: #c9d0ff; }
+[data-theme="dark"] .vit-tier-referencia { background: #2a2f45; color: #c7cde0; }
+
+.vit-card h3 { margin: 0.7rem 0 0.35rem; font-size: 1.15rem; }
+.vit-card h3 a { color: inherit; text-decoration: none; }
+/* o card inteiro é clicável pelo link do título */
+.vit-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.vit-card p { margin: 0 0 0.8rem; color: #5a6478; font-size: 0.92rem; line-height: 1.55; flex: 1; }
+[data-theme="dark"] .vit-card p { color: #aab2c8; }
+
+.vit-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.vit-tags li { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 6px; background: #f3f4f8; color: #4a5366; }
+[data-theme="dark"] .vit-tags li { background: #252b47; color: #c7cde0; }
+
+/* ---------- Nota final ---------- */
+.vit-note {
+  padding: 1.5rem 1.75rem;
+  border-radius: 16px;
+  border-left: 4px solid #e8a317;
+  background: #fff8e6;
+}
+.vit-note h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.vit-note ul { margin: 0; padding-left: 1.2rem; line-height: 1.7; }
+[data-theme="dark"] .vit-note { background: #2b2614; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vit-card { transition: none; }
+  .vit-card:hover { transform: none; }
+}
+@media (max-width: 600px) {
+  .vit-num { font-size: 2rem; }
+  .vit-picks { grid-template-columns: 1fr; }
+}
+
+/* ---------- Miniatura do site (scripts/capture-vitrine.cjs) ---------- */
+.vit-card { overflow: hidden; }
+.vit-thumb {
+  display: block;
+  width: calc(100% + 2.4rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin: -1.15rem -1.2rem 1rem;
+  border-bottom: 1px solid #e6e8f0;
+  background: #f3f4f8;
+  transition: transform 0.35s ease;
+}
+.vit-card:hover .vit-thumb { transform: scale(1.03); }
+.vit-thumb-empty {
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #4553c7;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe3ee 0, transparent 55%),
+    radial-gradient(circle at 80% 80%, #dfe4ff 0, transparent 55%),
+    #f5f7ff;
+}
+[data-theme="dark"] .vit-thumb { border-bottom-color: #2c3357; background: #252b47; }
+[data-theme="dark"] .vit-thumb-empty {
+  color: #c9d0ff;
+  background:
+    radial-gradient(circle at 20% 20%, #4a1d31 0, transparent 55%),
+    radial-gradient(circle at 80% 80%, #2c3357 0, transparent 55%),
+    #1c2138;
+}
+.vit-card[data-tier="essencial"] .vit-thumb { margin-top: calc(-1.15rem); }
+@media (prefers-reduced-motion: reduce) {
+  .vit-card:hover .vit-thumb { transform: none; }
+}
