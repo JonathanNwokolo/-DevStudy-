@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Mesmo desenho do .logo-icon (playground.css): bloco escuro inclinado, sombra limão deslocada, "</>" limão -->
+  <g transform="rotate(-8 32 32)">
+    <rect x="9" y="11" width="50" height="46" rx="12" fill="#d5ff55"/>
+    <rect x="5" y="7" width="50" height="46" rx="12" fill="#191922"/>
+    <g fill="none" stroke="#d5ff55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 22l-8 8 8 8"/>
+      <path d="M39 22l8 8-8 8"/>
+      <path d="M33.5 19l-7 22"/>
+    </g>
+  </g>
+</svg>
