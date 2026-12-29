@@ -18,7 +18,7 @@ O DevStudy é uma **referência de estudo e leitura** com alguns recursos intera
 
 | Existe hoje | Ainda não existe |
 |---|---|
-| 20 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, acessibilidade…) | Exercícios com correção automática |
+| 21 páginas de conteúdo (HTML, CSS, JavaScript, TypeScript, React, Vue, Git, HTTP, Node.js, PostgreSQL/SQL, acessibilidade, preparação para entrevistas…) | Exercícios com correção automática |
 | Editor HTML/CSS ao vivo, playground de Flexbox e 6 simuladores explicativos | Execução de código JavaScript do usuário |
 | Glossário (com filtro por categoria), cheat sheets, erros comuns, Vitrine de Design (sites e bibliotecas de UI), favoritos e tema claro/escuro | Trilha com progresso persistente |
 | Faixa animada na home com os tópicos do menu e menu mobile em gaveta | Busca no site e versão offline |

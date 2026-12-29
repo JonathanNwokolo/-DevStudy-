@@ -6,8 +6,8 @@ const { SITE, ROUTES, ALL_PAGES, pages, read, readRepo, stripCode, ids, count } 
 
 const PAGES = pages();
 
-test('as 20 rotas públicas (+ 404) existem, com exatamente os mesmos endereços', () => {
-  assert.equal(PAGES.length, 21, `páginas: ${PAGES.join(', ')}`);
+test('as 21 rotas públicas (+ 404) existem, com exatamente os mesmos endereços', () => {
+  assert.equal(PAGES.length, 22, `páginas: ${PAGES.join(', ')}`);
   assert.deepEqual(PAGES, [...ALL_PAGES].sort());
 });
 
@@ -130,7 +130,7 @@ test('todo <iframe> do site declara sandbox e title', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('SEO: sitemap lista as 20 rotas, robots aponta para ele e cada página tem canonical (exceto 404)', () => {
+test('SEO: sitemap lista as 21 rotas, robots aponta para ele e cada página tem canonical (exceto 404)', () => {
   const sitemap = read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const expected = ROUTES.map((r) => 'https://dev-study-rho.vercel.app/' + (r === 'index.html' ? '' : r)).sort();

@@ -4,12 +4,12 @@ const { test, expect } = require('@playwright/test');
 // tema, atalhos, favoritos, copiar código e integridade de rotas/assets em navegador real.
 
 const ALL = [
-  'acessibilidade', 'apis', 'backend', 'cheatsheets', 'css', 'erros-comuns', 'git', 'glossario',
+  'acessibilidade', 'apis', 'backend', 'cheatsheets', 'css', 'entrevistas', 'erros-comuns', 'git', 'glossario',
   'http', 'index', 'javascript', 'postgresql',
   'react', 'roadmap', 'sql', 'terminal', 'topicos', 'typescript', 'vitrine', 'vuejs',
 ];
 
-test.describe('20 rotas públicas', () => {
+test.describe('21 rotas públicas', () => {
   for (const name of ALL) {
     test(`${name}.html: responde 200, sem erros de JS, sem recursos locais quebrados`, async ({ page }) => {
       const errors = [];
